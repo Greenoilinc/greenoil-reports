@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Green Oil 스페셜 리포트 — C-43 예산 시행법안 회계·세무 분석</title>
+<style>
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: #f0f4f0;
+  color: #1c2e1c;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Report Switch Badge ── */
+.report-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.report-switch:hover { background: rgba(255,255,255,0.25); }
+.report-switch .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #fbbf24; flex-shrink: 0;
+}
+
+/* ── PDF Button ── */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.pdf-btn:hover { background: rgba(255,255,255,0.22); }
+.pdf-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Print styles ── */
+@media print {
+  .week-nav, .report-switch, .pdf-btn, .nav-dots { display: none !important; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: white; }
+  .container { padding: 0; }
+  .card { break-inside: avoid; }
+  a { text-decoration: none; color: inherit; }
+}
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #1a5c1a 0%, #2e8b2e 100%);
+  color: white;
+  padding: 18px 24px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.header-left h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 7px; }
+.header-left .sub { font-size: 11px; opacity: 0.75; margin-top: 3px; letter-spacing: 0.3px; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.updated-badge { font-size: 10px; opacity: 0.65; }
+
+/* ── Week Navigator ── */
+.week-nav {
+  background: white;
+  border-bottom: 1px solid #e0e8e0;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  background: none;
+  border: 1px solid #c8dcc8;
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e8b2e;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+.nav-btn:hover { background: #eaf4ea; border-color: #2e8b2e; }
+.nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+.nav-week-label { font-size: 14px; font-weight: 700; color: #1c2e1c; }
+.nav-week-sub { font-size: 10px; color: #999; }
+.nav-dots { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #d0e4d0; cursor: pointer; transition: background 0.15s;
+  display: block; text-decoration: none;
+}
+.nav-dot.active { background: #2e8b2e; }
+.nav-dot:hover { background: #7cb87c; }
+
+/* ── Container ── */
+.container { max-width: 920px; margin: 0 auto; padding: 18px 16px 32px; }
+
+/* ── Alert bar ── */
+/* ── One-line "Why" Summary (맨 위 한 줄 요약) ── */
+/* 방향 클래스: .up = 지표 상승(빨강) / .down = 지표 하락(파랑). 색을 직접 쓰지 말 것. */
+.why-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+.why-line.up   { border-color: #fecaca; border-left-color: #dc2626; background: linear-gradient(135deg, #fef2f2 0%, #fff7f7 100%); }
+.why-line.down { border-color: #bfdbfe; border-left-color: #1d4ed8; background: linear-gradient(135deg, #eff6ff 0%, #f7fbff 100%); }
+.why-move {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: white;
+  background: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.why-line.up   .why-move { background: #dc2626; }
+.why-line.down .why-move { background: #1d4ed8; }
+.why-text { font-size: 14px; line-height: 1.55; color: #1a2a4a; flex: 1; min-width: 240px; }
+.why-text strong { font-weight: 700; }
+.why-line.up   .why-text strong { color: #b91c1c; }
+.why-line.down .why-text strong { color: #1d4ed8; }
+@media (max-width: 560px) { .why-text { font-size: 13px; } }
+
+.alert-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  background: white; border-radius: 20px; padding: 5px 13px;
+  font-size: 11px; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.pill.red   { border-left: 3px solid #e53e3e; color: #c53030; }
+.pill.amber { border-left: 3px solid #d69e2e; color: #975a16; }
+.pill.green { border-left: 3px solid #38a169; color: #22543d; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.red   { background: #e53e3e; }
+.dot.amber { background: #d69e2e; }
+.dot.green { background: #38a169; }
+
+/* ── Card ── */
+.card { background: white; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card-header { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; padding-bottom: 10px; border-bottom: 1px solid #eaf2ea; }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.icon-summary { background: #edfaed; }
+.icon-canada  { background: #fff0f0; }
+.icon-export  { background: #eef2ff; }
+.icon-market  { background: #fff8ec; }
+.icon-risk    { background: #fff5f5; }
+.icon-sources { background: #f5f5f5; }
+.icon-prov    { background: #fff3e0; }
+.card-title { font-size: 14px; font-weight: 700; color: #1c2e1c; }
+.card-title span { font-size: 10px; font-weight: 400; color: #888; margin-left: 5px; }
+
+/* ── Two-col ── */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 620px) { .row2 { grid-template-columns: 1fr; } }
+
+/* ── Summary ── */
+.summary-list { list-style: none; }
+.summary-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid #f4f4f4; color: #2d3e2d; font-size: 13px; }
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before { content: '▸'; position: absolute; left: 0; top: 8px; color: #2e8b2e; font-size: 10px; }
+
+/* ── Sub-label ── */
+.sub-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #999; margin-bottom: 9px; }
+
+/* ── News item ── */
+.news-item { padding: 9px 0; border-bottom: 1px solid #f4f4f4; }
+.news-item:last-child { border-bottom: none; }
+a.news-item { text-decoration: none; color: inherit; display: block; border-radius: 7px; padding: 9px 8px; margin: 0 -8px; transition: background 0.15s; }
+a.news-item:hover { background: #edf6ed; }
+a.news-item .news-title::after { content: ' ↗'; font-size: 10px; color: #2e8b2e; opacity: 0.6; }
+.tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+.tag-cfr      { background: #e6f4ea; color: #137333; }
+.tag-carbon   { background: #e8f0fe; color: #1558d6; }
+.tag-prov     { background: #fce8e6; color: #c5221f; }
+.tag-prov-politics { background: #fce8e6; color: #c5221f; }
+.tag-eu       { background: #ede7f6; color: #5e35b1; }
+.tag-us       { background: #e8eaed; color: #3c4043; }
+.tag-market   { background: #fff3e0; color: #e65100; }
+.tag-cert     { background: #e0f7fa; color: #006064; }
+.tag-trade    { background: #fce4ec; color: #880e4f; }
+.tag-politics { background: #e8eaf6; color: #283593; }
+.news-title { font-size: 12px; font-weight: 600; color: #1c2e1c; margin-bottom: 2px; }
+.news-body  { font-size: 11px; color: #5a6e5a; line-height: 1.5; }
+
+/* ── Risk radar ── */
+.risk-grid { display: flex; flex-direction: column; gap: 10px; }
+.risk-col { border-radius: 9px; padding: 12px 16px; }
+.risk-col.red   { background: #fff5f5; border: 1px solid #fed7d7; }
+.risk-col.amber { background: #fffbf0; border: 1px solid #fefcbf; }
+.risk-col.green { background: #f0fff4; border: 1px solid #c6f6d5; }
+.risk-col-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.risk-col.red   .risk-col-title { color: #c53030; }
+.risk-col.amber .risk-col-title { color: #975a16; }
+.risk-col.green .risk-col-title { color: #22543d; }
+.risk-entry { font-size: 12px; color: #4a5568; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; }
+.risk-entry:last-child { border-bottom: none; }
+
+/* ── Sources ── */
+.source-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f4f4f4; align-items: flex-start; }
+.source-row:last-child { border-bottom: none; }
+.src-num { width: 20px; height: 20px; flex-shrink: 0; background: #eaf2ea; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #2e8b2e; margin-top: 1px; }
+.src-link { font-size: 12px; font-weight: 600; color: #1a6b3c; text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+.src-meta { font-size: 10px; color: #aaa; margin-top: 1px; }
+
+/* ── Empty ── */
+.empty { background: #f9f9f9; border-radius: 7px; padding: 14px; text-align: center; color: #bbb; font-size: 12px; font-style: italic; }
+
+/* ── Footer ── */
+.footer { text-align: center; font-size: 10px; color: #bbb; padding: 8px 0 4px; letter-spacing: 0.2px; }
+
+/* ── 10/14 작성 기준: 근거 표시·개정 상자·표 ── */
+.lb { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:4px; vertical-align:1px; white-space:nowrap; }
+.lb-fact { background:#e6f4ea; color:#137333; } .lb-prop { background:#e8f0fe; color:#1558d6; }
+.lb-ind { background:#fff3e0; color:#b45309; } .lb-anal { background:#f3e8ff; color:#6b21a8; } .lb-ai { background:#eef0f3; color:#475569; }
+.legend { font-size:11px; color:#5a6e5a; margin:0 0 12px; line-height:1.9; }
+.upd-box { background:#fffbeb; border:1px solid #fde68a; border-left:5px solid #d97706; border-radius:10px; padding:12px 15px; margin-bottom:12px; }
+.upd-title { font-weight:800; font-size:13px; color:#92400e; margin-bottom:4px; } .upd-body { font-size:12px; color:#4a3b14; line-height:1.65; }
+.upd-body a, .kv a, .item a, .short a { color:#1a6b3c; }
+ol.judge, ol.chg { margin:0 0 12px 18px; font-size:13px; color:#2d3e2d; } ol.judge li, ol.chg li { padding:4px 0; line-height:1.6; }
+table.act, table.kv { width:100%; border-collapse:collapse; font-size:12px; } .act th, .act td, .kv th, .kv td { border-bottom:1px solid #eef2ee; padding:8px 7px; vertical-align:top; text-align:left; line-height:1.6; }
+.act th { font-size:10.5px; color:#667; background:#f7faf7; } .kv th { width:96px; color:#2d3e2d; font-size:11.5px; white-space:nowrap; }
+.act.plan td:nth-child(2), .act.plan td:nth-child(3) { white-space:nowrap; }
+.act.review td:nth-child(1) { width:32%; } .act.review td:nth-child(2) { width:13%; white-space:nowrap; }
+@media (max-width:640px){ .act.plan td:nth-child(2), .act.plan td:nth-child(3), .act.review td:nth-child(2){ white-space:normal; } .kv th{ white-space:normal; width:70px; } }
+.note { font-size:11px; color:#777; margin-top:8px; line-height:1.6; }
+.item { padding:10px 0; border-bottom:1px solid #f1f1f1; } .item:last-child{ border-bottom:none; }
+.item-h { font-weight:700; font-size:12.5px; color:#1c2e1c; margin-bottom:4px; } .item p { font-size:12px; color:#4a5568; line-height:1.65; margin:4px 0; }
+ul.short { list-style:none; font-size:12px; color:#4a5568; } ul.short li { padding:6px 0; border-bottom:1px solid #f4f4f4; line-height:1.65; } ul.short li:last-child{ border-bottom:none; }
+.card { overflow-x:auto; }
+</style>
+<style>
+table.act th, table.act td { border:1px solid #e5ece5; padding:6px 8px; text-align:left; vertical-align:top; }
+table.act th { background:#f3f8f3; font-weight:700; color:#2d3e2d; }
+table.act a { color:#1a6b3c; }
+details ul.short { margin-top:4px; }
+@media (max-width:640px){ table.act { font-size:11px; } table.act th, table.act td { padding:4px 5px; } }
+@media print { details > *:not(summary) { display:block !important; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <h1>🌿 Green Oil Inc.</h1>
+    <div class="sub">스페셜 리포트 · Special Report No. 1</div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pdf-btn" onclick="downloadPDF()">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="13" width="12" height="8" rx="1"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/></svg>
+        <span id="pdfBtnLabel">PDF 저장</span>
+      </button>
+      <a class="report-switch" href="../index.html">&#8592; 인덱스</a>
+    </div>
+    <div class="updated-badge">작성: 2026.12.01</div>
+  </div>
+</div>
+
+<div class="week-nav">
+  <span></span>
+  <div class="nav-center">
+    <div class="nav-week-label">예산 시행법안 C-43 — 회계·세무 분석</div>
+    <div class="nav-week-sub">독자: 회계 부서 · 2026.12.01 기준 · 법안은 하원 2독 단계(아직 법 아님)</div>
+  </div>
+  <span></span>
+</div>
+
+<div class="container">
+<div class="legend">근거 표시: <span class="lb lb-fact">확정</span> 법안 원문·현행 법령으로 확인 · <span class="lb lb-prop">제안</span> 아직 통과되지 않은 법안 내용 · <span class="lb lb-anal">분석가 의견</span> 해설 · <span class="lb lb-ai">AI<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-1" style="color:#6b7f6b;text-decoration:none;">1</a></sup> 추론</span> 이 리포트의 판단(세무 자문 아님)</div>
+
+<!-- ── 법안 상태 ── -->
+<div class="why-line">
+  <div class="why-move">법안 상태 · 2독 심의 중</div>
+  <div class="why-text"><strong>요점</strong> C-43은 11/26 하원에 제출된 2026 예산 시행법안(542쪽)으로 아직 법이 아니지만, 회사에 가장 큰 항목인 「즉시 비용처리」는 통과되면 <strong>2026-09-15 이후 취득한 설비</strong>부터 소급 적용되므로 지금 취득 기록을 모아 두어야 2026 과세연도 신고에 반영할 수 있습니다.</div>
+</div>
+
+<!-- ── 결정 요약 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-summary">📋</div>
+    <div class="card-title">결정 요약 <span>판단 · 회사 관련 항목 한눈에</span></div>
+  </div>
+  <div class="sub-label">판단</div>
+  <ol class="judge">
+    <li>새 감가상각 시행규칙 1100(0.1)은 비상장 개인회사(CCPC<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-2" style="color:#6b7f6b;text-decoration:none;">2</a></sup>)만 쓰던 「연 150만 달러 한도」의 즉시 비용처리를 <strong>모든 법인에, 금액 한도 없이, 기한 없이</strong> 넓힙니다. 대상은 2026-09-15 이후 취득해 그해 사용할 수 있게 된 감가상각 자산이고, 건물·영업권 등은 빠집니다. <span class="lb lb-prop">제안</span> 수거 차량·저장탱크·처리 설비 투자가 많은 회사일수록 세금 납부 시기를 크게 늦출 수 있는 항목입니다. <span class="lb lb-ai">AI 추론</span></li>
+    <li>다만 <strong>중고이거나 캐나다 밖에서 조립된 업무용 밴·픽업과 승용차</strong>는 「제외 차량」으로 즉시 비용처리를 받지 못합니다. 조립국은 차대번호(VIN<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-3" style="color:#6b7f6b;text-decoration:none;">3</a></sup>)로 판단합니다. <span class="lb lb-prop">제안</span> 미국·멕시코 조립 픽업이 많은 차량 구성이라면 기대보다 혜택이 줄어듭니다. <span class="lb lb-ai">AI 추론</span></li>
+    <li>그 밖에 회사와 닿는 항목은 법인 분할납부 기준 상향(3,000 → 7,500달러, 2028년부터), 해외자산 신고(T1135<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-4" style="color:#6b7f6b;text-decoration:none;">4</a></sup>) 기준 상향(10만 → 20만 달러), 해외 관계사 거래가 있을 때 이전가격 문서 간소화, 차량 관련 한도의 재무장관 지정 방식 전환입니다. <span class="lb lb-prop">제안</span> 앞의 두 가지는 부담을 줄이는 쪽이고, 뒤의 두 가지는 회사 사정(해외 관계사·차량 운용)에 따라 해당 여부가 갈립니다. <span class="lb lb-ai">AI 추론</span></li>
+  </ol>
+  <div class="sub-label">회사 관련 항목</div>
+  <table class="act">
+    <thead><tr><th>항목</th><th>무엇이 바뀌나</th><th>시작 시점</th><th>근거 조항</th><th>회사 관련성</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#s1">① 즉시 비용처리</a></td><td>모든 법인, 한도 없음, 영구</td><td>2026-09-15 이후 취득분</td><td>C-43 §<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-5" style="color:#6b7f6b;text-decoration:none;">5</a></sup>75·§78<br>시행규칙 1100(0.1)~(0.3), 1104(3.1)</td><td><strong>높음</strong></td></tr>
+      <tr><td><a href="#s2">② 제외 차량</a></td><td>중고·해외 조립 밴·픽업·승용차 제외</td><td>같음</td><td>C-43 §78(5)<br>시행규칙 1104(3.1)</td><td><strong>높음</strong></td></tr>
+      <tr><td><a href="#s3">③ 차량 한도 지정</a></td><td>승용차 원가·이자·리스 한도를 재무장관이 지정</td><td>2026 과세연도부터</td><td>C-43 §71·§72<br>소득세법 248(1), 262.1</td><td>중간</td></tr>
+      <tr><td><a href="#s4">④ 분할납부 기준</a></td><td>법인 3,000 → 7,500달러</td><td>2028-01-01 이후 시작 연도</td><td>C-43 §62<br>소득세법 157(2.1)</td><td>낮음</td></tr>
+      <tr><td><a href="#s5">⑤ 해외자산 신고</a></td><td>T1135 기준 10만 → 20만 달러</td><td>2026 이후 끝나는 연도</td><td>C-43 §70<br>소득세법 233.3(1)</td><td>조건부</td></tr>
+      <tr><td><a href="#s6">⑥ 이전가격 문서</a></td><td>소규모 관계사 거래 간소 기록 선택</td><td>2026-01-01 이후 시작 연도</td><td>C-43 §84<br>시행규칙 9800~9805</td><td>조건부</td></tr>
+      <tr><td><a href="#s7">⑦ GST/HST<sup style="font-size:9px;line-height:0;color:#6b7f6b;">6</sup> 역발행</a></td><td>VoIP<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-7" style="color:#6b7f6b;text-decoration:none;">7</a></sup> 통신 용량부터 구매자가 세금 납부</td><td>재가 후 둘째 달 1일과 2028-01-01 중 빠른 날</td><td>C-43 §88<br>소비세법 123(1)</td><td>낮음</td></tr>
+    </tbody>
+  </table>
+  <div class="note">법안 원문: <a href="https://www.parl.ca/DocumentViewer/en/45-1/bill/C-43/first-reading" target="_blank" rel="noopener noreferrer">웹 전문</a> · <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF" target="_blank" rel="noopener noreferrer">PDF<sup style="font-size:9px;line-height:0;color:#6b7f6b;">8</sup>(542쪽, 영·불 대역)</a> · <a href="https://www.parl.ca/legisinfo/en/bill/45-1/c-43" target="_blank" rel="noopener noreferrer">심의 진행 상황</a>. 아래 「조문 보기」의 쪽수는 PDF 파일의 쪽 번호(인쇄된 쪽 번호와 다름)이며, 링크를 누르면 그 쪽으로 열립니다.</div>
+</div>
+
+<!-- ── 법안 상태·일정 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-canada">🏛️</div>
+    <div class="card-title">법안 상태와 구성 <span>LEGISinfo · 재무부 발표</span></div>
+  </div>
+  <ul class="short">
+    <li><span class="lb lb-fact">확정</span> <strong>정식 이름</strong> — 「2026년 11월 5일 의회에 제출된 예산의 일부 조항을 시행하는 법」, 약칭 「Budget 2026 Implementation Act, No. 1」입니다. 재무장관이 11/26 하원에 제출했고(1독), 현재 단계는 「하원 2독」입니다(<a href="https://www.parl.ca/legisinfo/en/bill/45-1/c-43" target="_blank" rel="noopener noreferrer">LEGISinfo</a>, 12/01 확인). 법이 되려면 하원 2독·위원회·3독, 상원 심의, 왕실 재가를 거쳐야 합니다.</li>
+    <li><span class="lb lb-fact">확정</span> <strong>구성</strong> — 1부 소득세법·시행규칙(§2~§87), 2부 GST/HST·소비세(§88~§164), 3부 기타 42개 분과(은행법, 스테이블코인, 연금, 환경 벌금, 주요 사업 추진 법인, 농업대출 등)입니다. 이 리포트는 회사 회계·세무와 닿는 1·2부 항목과 3부 일부만 다룹니다.</li>
+    <li><span class="lb lb-fact">확정</span> <strong>정부 설명</strong> — 재무부는 즉시 비용처리를 「생산성 메가 공제(Productivity Mega Deduction)」라 부르며 「모든 규모 기업이 대부분의 신규 자본 투자 비용을 즉시 전액 공제」하고 「영구」라고 밝혔습니다(<a href="https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-introduces-legislation-to-implement-budget-2026-masters-of-our-destiny.html" target="_blank" rel="noopener noreferrer">재무부 11/26</a>).</li>
+    <li><span class="lb lb-ai">AI 추론</span> <strong>통과 전 회계 처리</strong> — 세법 개정을 재무제표의 이연법인세에 반영하는 시점(「실질적 제정」 여부)은 의회 구성과 적용 회계기준에 따라 판단이 달라질 수 있어, 회계연도 말이 통과 전이라면 감사인과 먼저 확인할 사항입니다.</li>
+  </ul>
+</div>
+
+<!-- ── ① 즉시 비용처리 ── -->
+<div class="card" id="s1" style="border-left:5px solid #1a6b3c;">
+  <div class="card-header">
+    <div class="card-icon icon-market">①</div>
+    <div class="card-title">즉시 비용처리 — 「생산성 메가 공제」 <span>C-43 §75·§78 · 시행규칙 1100·1104</span></div>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="lb lb-prop">제안</span> 2026-09-15 이후 취득한 감가상각 자산의 취득원가 전액을 그해 공제</div>
+    <p><strong>조문 내용:</strong> 새 시행규칙 1100(0.1)은 납세자가 그해 「즉시 비용처리 자산」으로서 사용 가능해진 자산의 미상각잔액 전액을 공제할 수 있게 합니다. 법인이 아닌 납세자(개인 등)만 그 자산을 쓰는 사업 소득을 넘지 못하는 상한이 붙고, <strong>법인에는 금액 상한이 없습니다.</strong> 1100(0.2)에 따라 이 공제를 받은 자산은 그해 다른 감가상각을 함께 받을 수 없습니다. 「즉시 비용처리 자산」(1104(3.1) 새 정의)은 2026-09-15 이후 취득하고, 새것이거나 이전 소유자·특수관계인이 감가상각을 받은 적 없는 자산입니다.</p>
+    <table class="act" style="margin:8px 0;">
+      <thead><tr><th>구분</th><th>현행(2021~)</th><th>C-43 이후</th></tr></thead>
+      <tbody>
+        <tr><td>대상자</td><td>CCPC·캐나다 거주 개인·그들로만 된 조합</td><td><strong>모든 납세자</strong>(법인·법인으로만 된 조합은 소득 상한도 없음)</td></tr>
+        <tr><td>연 한도</td><td>150만 달러(관계회사 나눠 씀) — 1104(3.2)</td><td><strong>없음</strong>(1104(3.2)~(3.6) 교체)</td></tr>
+        <tr><td>기간</td><td>법인: 2024년 전 사용 가능분까지</td><td><strong>기한 없음</strong>, 2026-09-15 이후 취득분</td></tr>
+        <tr><td>제외 분류</td><td>Class 1~6, 14.1, 17, 47, 49, 51 전부</td><td>Class 1(q) 건물, 3(k) 건물 증축, 14·14.1·51, 제외 차량, LNG<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-9" style="color:#6b7f6b;text-decoration:none;">9</a></sup> 설비 등</td></tr>
+        <tr><td>신청 방식</td><td>정해진 서식으로 지정 신고</td><td>지정 신고 정의 폐지(「designated immediate expensing property」 삭제)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 수거 트럭(보통 Class 10, 화물 운송업 요건을 채우는 총중량 11,788kg 초과 트럭은 Class 16), 트레일러(Class 10), 저장탱크·정제 설비(제조·가공 설비 분류) 같은 투자는 대상이 될 가능성이 큽니다. 건물(Class 1(q))과 건물 증축(Class 3(k))은 여전히 제외입니다. 세무상 공제가 앞당겨질 뿐 장부상 감가상각은 그대로이므로, 투자 연도에 <strong>현금 세금은 줄고 이연법인세부채는 늘어나는</strong> 구조입니다. 공제가 이익보다 크면 결손금이 생겨 이월 공제로 넘어갑니다(법인은 소득 상한이 없기 때문). 회사가 CCPC인지, 회계연도 말이 언제인지, 2026-09-15 이후 취득·사용 개시한 자산이 얼마인지 자료가 있어야 실제 효과를 계산할 수 있습니다.</p>
+    <p><strong>주의할 조건:</strong> ① 그 과세연도 안에 「사용 가능」해져야 합니다(취득만으로는 부족). ② 부분 취득 비용이 2026-09-15 전후에 나뉘면 9/15 전 부분은 별도 자산으로 봅니다(1104(3.2)). ③ 기존 자산의 증축·개조는 별도 자산으로 봅니다(1104(3.3)). ④ 특수관계인에게서 산 중고 자산은 대상이 아닙니다.</p>
+    <details style="margin-top:6px;font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기 — 원문 위치와 현행 조문</summary>
+      <ul class="short">
+        <li>C-43 §75 — 시행규칙 1100(0.1)~(0.3) 교체: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=111" target="_blank" rel="noopener noreferrer">법안 PDF 111~112쪽</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/section-1100.html" target="_blank" rel="noopener noreferrer">시행규칙 1100</a></li>
+        <li>C-43 §78(3)~(6) — 1104(3.1) 정의 교체·추가(즉시 비용처리 자산, 제외 자산, 제외 차량, 적격 조합), 1104(3.2)~(3.3): <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=118" target="_blank" rel="noopener noreferrer">법안 PDF 118~120쪽</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/section-1104.html" target="_blank" rel="noopener noreferrer">시행규칙 1104</a></li>
+        <li>C-43 §85·§86 — 별표 III·IV(임차권 개량·임산 자원) 계산에 새 1100(0.1) 반영, 2026-09-15 이후 취득분: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=132" target="_blank" rel="noopener noreferrer">법안 PDF 132~133쪽</a></li>
+        <li>분류 확인용 — 현행 <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/FullText.html" target="_blank" rel="noopener noreferrer">시행규칙 전문(별표 II 감가상각 분류)</a>: Class 1(q) = 건물·구조물과 그 부속 설비, Class 3(k) = 건물 증축·개조, Class 14.1 = 영업권 등, Class 16(g) = 총중량 11,788kg 초과 화물 트럭·트랙터.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<!-- ── ② 제외 차량 ── -->
+<div class="card" id="s2" style="border-left:5px solid #dc2626;">
+  <div class="card-header">
+    <div class="card-icon icon-risk">②</div>
+    <div class="card-title">제외 차량 — 중고·해외 조립 차량은 즉시 비용처리 불가 <span>C-43 §78(5) · §77</span></div>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="lb lb-prop">제안</span> Class 10·10.1 차량 가운데 「승용차」와 「업무용 밴·픽업」이 중고이거나 캐나다 밖에서 조립되면 제외</div>
+    <p><strong>조문 내용:</strong> 새 정의 「제외 차량(excluded vehicle)」은 Class 10 또는 10.1에 속하는 차량 가운데 (a) 승용차, 택시용 차량, 또는 소득세법 248(1) 「자동차」 정의의 (d)·(e)호에 해당하는 차량이면서 (b) 취득 전에 사용된 적이 있거나 <strong>차대번호(VIN)로 보아 캐나다 밖에서 조립된</strong> 차량입니다. 248(1) 「자동차」 정의 (e)호는 좌석이 운전자 포함 3석 이하이고 취득 연도에 주로 물품·장비 운반에 쓰는 밴·픽업 등 업무용 차량을 말합니다. 또 §77은 Class 10.1 승용차를 즉시 비용처리에서 빼겠다는 선택(시행규칙 1103(2k))을 신고서에 할 수 있게 합니다.</p>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 수거·영업용 픽업과 밴은 미국·멕시코 조립 모델이 많아, 새 차라도 VIN 상 해외 조립이면 즉시 비용처리를 받지 못하고 기존 감가상각(Class 10, 30%)으로 처리됩니다. 대형 수거 트럭은 「사람을 태우도록 설계된 차량」이 아니어서 이 정의에 걸리지 않을 가능성이 크지만, 차종별 판단은 세무 자문으로 확인할 사항입니다. 차량을 살 때 VIN과 조립국을 기록해 두면 연말 분류가 쉬워집니다(VIN 첫 글자가 제조국을 나타내며, 정확한 판정 기준은 국세청 지침이 나와야 확정됩니다).</p>
+    <details style="margin-top:6px;font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기 — 원문 위치와 현행 조문</summary>
+      <ul class="short">
+        <li>C-43 §78(5) — 「제외 자산」·「제외 차량」 정의 추가: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=119" target="_blank" rel="noopener noreferrer">법안 PDF 119~120쪽</a></li>
+        <li>C-43 §77 — 시행규칙 1103(2k) Class 10.1 선택: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=116" target="_blank" rel="noopener noreferrer">법안 PDF 116쪽</a></li>
+        <li>현행 <a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-248.html" target="_blank" rel="noopener noreferrer">소득세법 248(1) 「automobile」 정의</a> — (d)호 판매·임대용 차량 등, (e)호 업무용 밴·픽업</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<!-- ── ③~⑦ ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-export">📑</div>
+    <div class="card-title">그 밖의 회사 관련 항목 <span>③~⑦ · 사실 → 회사 영향</span></div>
+  </div>
+  <div class="item" id="s3">
+    <div class="item-h">③ <span class="lb lb-prop">제안</span> 차량 관련 한도 금액을 재무장관이 「지정」 — 2026 과세연도부터</div>
+    <p><strong>조문 내용:</strong> 소득세법에 「지정 자동차 금액(designated automobile amount)」 정의(248(1))와 재무장관의 지정 권한(새 262.1조)을 넣고, 승용차 원가 한도(13(7)(g), 85(1)(e.4)), 차량 대출 이자 한도(67.2), 리스료 한도(67.3), 차량 수당 공제 한도(18(1)(r)), 차량 운영 편익(6(1)(k)) 금액을 이 지정 금액으로 바꿉니다. 지금까지는 시행규칙(7307조 등)을 고쳐야 바꿀 수 있던 금액입니다.</p>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 계산 방식은 같고 금액을 정하는 절차만 바뀝니다. 다만 한도가 연중에 바뀔 수 있으므로, 직원 차량 수당·리스 계약의 공제 한도는 재무부 발표를 해마다 확인해야 합니다.</p>
+    <details style="font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기</summary>
+      <ul class="short"><li>C-43 §2·§5·§6·§17·§18·§24·§71·§72: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=28" target="_blank" rel="noopener noreferrer">법안 PDF 28쪽부터</a>, 정의·지정 권한 <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=110" target="_blank" rel="noopener noreferrer">110쪽</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-67.2.html" target="_blank" rel="noopener noreferrer">소득세법 67.2</a></li></ul>
+    </details>
+  </div>
+  <div class="item" id="s4">
+    <div class="item-h">④ <span class="lb lb-prop">제안</span> 법인 분할납부 면제 기준 3,000 → 7,500달러 — 2028-01-01 이후 시작하는 과세연도</div>
+    <p><strong>조문 내용:</strong> 소득세법 157(2.1)의 「3,000달러」를 「7,500달러」로 바꿉니다. 당해 또는 직전 연도 세액이 이 금액 이하이면 법인은 월별·분기별 분할납부를 하지 않아도 됩니다. 2028년 뒤 시작하는 과세연도부터는 물가에 연동하고 500달러 단위로 반올림합니다(117.1(2)(s.2)·(3.1)).</p>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 연간 법인세가 7,500달러를 넘는 회사라면 달라지는 것이 없습니다.</p>
+    <details style="font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기</summary>
+      <ul class="short"><li>C-43 §62: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=104" target="_blank" rel="noopener noreferrer">법안 PDF 104쪽</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-157.html" target="_blank" rel="noopener noreferrer">소득세법 157</a></li></ul>
+    </details>
+  </div>
+  <div class="item" id="s5">
+    <div class="item-h">⑤ <span class="lb lb-prop">제안</span> 해외자산 신고(T1135) 기준 10만 → 20만 달러 — 2026 이후 끝나는 과세연도</div>
+    <p><strong>조문 내용:</strong> 소득세법 233.3(1) 「신고 대상자」의 기준을, 연중 한 번이라도 「특정 해외 재산」의 취득원가 합계가 <strong>20만 달러</strong>를 넘는 경우로 올립니다.</p>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 해외 은행 계좌·해외 주식 등을 10만~20만 달러 사이로 갖고 있는 경우 2026 과세연도부터 신고 부담이 없어집니다. 해외 계열사 주식은 별도 신고(T1134) 대상이라 이 기준과 다르며, 회사의 해외 보유 자산 자료로 해당 여부를 확인해야 합니다.</p>
+    <details style="font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기</summary>
+      <ul class="short"><li>C-43 §70: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=110" target="_blank" rel="noopener noreferrer">법안 PDF 110쪽</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-233.3.html" target="_blank" rel="noopener noreferrer">소득세법 233.3</a></li></ul>
+    </details>
+  </div>
+  <div class="item" id="s6">
+    <div class="item-h">⑥ <span class="lb lb-prop">제안</span> 이전가격 문서 간소화 — 2026-01-01 이후 시작하는 과세연도</div>
+    <p><strong>조문 내용:</strong> 새 시행규칙 9800~9805는 해외 특수관계인과의 거래에 대해, 정해진 조건을 만족하고 기한(문서 제출 기한) 안에 선택 신고를 하면 거래 조건·당사자·금액 등을 적은 간소한 기록으로 소득세법 247(4.1)의 문서 요건을 채운 것으로 봅니다. 조건은 다음 중 하나입니다.</p>
+    <table class="act" style="margin:6px 0;">
+      <tbody>
+        <tr><td>9801 소규모 납세자</td><td>캐나다 내 그룹 총매출 직전 연도 <strong>2,500만 달러 이하</strong>, 무형자산 처분·로열티 없음</td></tr>
+        <tr><td>9802 유형자산 매매</td><td>해외 특수관계인과의 연간 매매 <strong>500만 달러 이하</strong></td></tr>
+        <tr><td>9803 용역</td><td>연간 용역 대가 <strong>200만 달러 이하</strong></td></tr>
+        <tr><td>9804 자금 대여·차입</td><td>대여 원금 <strong>5,000만 달러 이하</strong></td></tr>
+      </tbody>
+    </table>
+    <p>9805는 이 간소화 혜택을 주된 목적으로 거래를 짠 경우 적용을 막습니다.</p>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 해외 관계사(모회사·자회사)와 UCO<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-10" style="color:#6b7f6b;text-decoration:none;">10</a></sup> 매매·용역·대여 거래가 있는 경우에만 해당합니다. 해당하면 문서 작성 비용을 줄일 수 있는 선택지이며, 관계사 거래 금액 자료로 판단해야 합니다.</p>
+    <details style="font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기</summary>
+      <ul class="short"><li>C-43 §84: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=127" target="_blank" rel="noopener noreferrer">법안 PDF 127~132쪽</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-247.html" target="_blank" rel="noopener noreferrer">소득세법 247</a></li></ul>
+    </details>
+  </div>
+  <div class="item" id="s7">
+    <div class="item-h">⑦ <span class="lb lb-prop">제안</span> GST/HST 역발행 — 우선 인터넷 전화(VoIP) 회선 용량부터</div>
+    <p><strong>조문 내용:</strong> 소비세법 123(1)에 「역발행 대상 품목」을 정의해, 북미 번호 체계 전화번호나 일반 전화망 접속을 쓰는 VoIP 음성 서비스용 데이터 전송 용량과 시행령으로 정하는 품목은 공급자가 아니라 사업자 구매자가 GST/HST를 계산해 납부하게 합니다. 시행일은 왕실 재가 뒤 둘째 달 1일과 2028-01-01 가운데 빠른 날입니다. 재무부는 「통신 분야 일부 거래부터」 회전 사기(carousel fraud)를 막기 위한 것이라고 설명했습니다.</p>
+    <p><strong>회사 영향:</strong> <span class="lb lb-ai">AI 추론</span> 회사가 통신 사업자가 아니면 당장 영향은 작습니다. 다만 대상 품목은 시행령으로 늘릴 수 있게 되어 있어, 다른 품목이 추가되는지 지켜볼 항목입니다.</p>
+    <details style="font-size:12px;"><summary style="cursor:pointer;color:#1a6b3c;font-weight:600;">조문 보기</summary>
+      <ul class="short"><li>C-43 §88 이하: <a href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF#page=136" target="_blank" rel="noopener noreferrer">법안 PDF 136쪽부터</a> · 현행 <a href="https://laws-lois.justice.gc.ca/eng/acts/E-15/section-123.html" target="_blank" rel="noopener noreferrer">소비세법 123</a></li></ul>
+    </details>
+  </div>
+</div>
+
+<!-- ── 관련 낮음 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-prov">🗂️</div>
+    <div class="card-title">회사와 관련이 낮은 항목 <span>한 줄 · 참고</span></div>
+  </div>
+  <ul class="short">
+    <li><span class="lb lb-prop">제안</span> <strong>환경 관련 법 벌금 상향</strong>(3부 25분과) — 캐나다 환경보호법·온실가스 가격법 2부 등의 벌금과 「소규모 법인」 판정 금액을 올립니다. 환경 규정 위반이 없으면 영향이 없습니다.</li>
+    <li><span class="lb lb-prop">제안</span> <strong>산업 배출 가격(OBPS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-11" style="color:#6b7f6b;text-decoration:none;">11</a></sup>) 정산 단일화</strong>(3부 42분과) — 초과 배출 보상 요율·기한을 하나로 합칩니다. 대형 배출 시설 대상이라 회사와는 무관할 가능성이 큽니다.</li>
+    <li><span class="lb lb-prop">제안</span> <strong>캐나다 농업대출법 한도·기간 확대</strong>(3부 34분과), <strong>견습생 고용보험 14 → 18주</strong>(3부 32분과), <strong>개인 분할납부 기준 상향</strong>(퀘벡 밖 7,500달러·퀘벡 4,500달러, §61), <strong>LNG 설비 감가상각·광물 탐사 세액공제 연장</strong> 등은 회사 직접 관련이 낮습니다.</li>
+    <li><span class="lb lb-fact">확정</span> <strong>관세법 개정</strong>(3부 20분과)은 항공 승객 정보 처리에 관한 것이라 수출입 통관 절차와 관계없습니다.</li>
+  </ul>
+</div>
+
+<!-- ── 확인할 자료 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-summary">🧮</div>
+    <div class="card-title">효과를 계산하려면 필요한 회사 자료 <span>조건부 · 회계 부서 확인 사항</span></div>
+  </div>
+  <ul class="short">
+    <li><span class="lb lb-ai">AI 추론</span> <strong>2026-09-15 이후 취득 자산 목록</strong> — 취득일, 사용 개시일, 감가상각 분류, 새것·중고 여부, 판매자와의 특수관계 여부, 차량은 VIN·조립국. 법이 통과되면 2026 과세연도 신고에 바로 쓰입니다.</li>
+    <li><span class="lb lb-ai">AI 추론</span> <strong>회계연도 말과 법안 통과 시점</strong> — 회계연도 말 현재 통과 전이라면 이연법인세 반영 여부를 감사인과 확인할 사항입니다.</li>
+    <li><span class="lb lb-ai">AI 추론</span> <strong>해외 관계사 거래·해외 보유 자산</strong> — 이전가격 간소화(⑥)와 T1135(⑤) 해당 여부 판단용입니다.</li>
+    <li><span class="lb lb-ai">AI 추론</span> <strong>2027년 이후 투자 계획</strong> — 영구 제도라 시기 조정의 급함은 없지만, 「그해 사용 가능」 요건 때문에 연말 설치·가동 일정이 공제 연도를 좌우합니다.</li>
+  </ul>
+  <div class="note">이 리포트는 법안 원문을 정리한 것이며 세무 자문이 아닙니다. 법안은 의회 심의 중 수정될 수 있고, 실제 신고 전에는 세무 대리인 확인이 필요합니다.</div>
+</div>
+
+<!-- ── 검증 기록 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-sources">🧾</div>
+    <div class="card-title">검증 기록 <span>확인한 원문 · 시각</span></div>
+  </div>
+  <ul class="short">
+    <li><strong>확인 시각</strong> — 2026-12-01 오전(토론토 기준).</li>
+    <li><strong>법안</strong> — LEGISinfo JSON(C-43: 1독 2026-11-26, 상태 「At second reading in the House of Commons」), 하원 DocumentViewer 1독 본문(웹), 법안 PDF(542쪽). 조항 번호·날짜·금액은 본문에서 직접 확인했고, PDF 쪽수는 문구 검색으로 찾았습니다.</li>
+    <li><strong>현행 법령 대조</strong> — 법무부 법령 사이트의 소득세 시행규칙 전문(1100(0.1) 현행 「immediate expensing limit」, 1104(3.1) 「eligible person or partnership」 = CCPC·개인·그들의 조합, 1104(3.2) 한도 1,500,000달러, 현행 제외 분류 Class 1~6·14.1·17·47·49·51, 별표 II Class 1(q)·3(k)·14.1·16)과 소득세법 248(1) 「automobile」 정의를 열어 대조했습니다.</li>
+    <li><strong>정부 설명</strong> — 재무부 11/26 보도자료(「Productivity Mega Deduction」, 「permanent」, 분할납부·회전 사기(carousel fraud) 설명).</li>
+    <li><strong>확인하지 못한 것</strong> — 국세청(CRA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-12" style="color:#6b7f6b;text-decoration:none;">12</a></sup>)의 시행 지침(VIN 조립국 판정 방법 등)은 아직 없습니다. 재무부 예산서 본문의 세수 추정은 이 리포트에 쓰지 않았습니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-sources">🔗</div>
+    <div class="card-title">출처 <span>Sources</span></div>
+  </div>
+  <div class="source-row"><div class="src-num">1</div><div><a class="src-link" href="https://www.parl.ca/DocumentViewer/en/45-1/bill/C-43/first-reading" target="_blank" rel="noopener noreferrer">Bill C-43, Budget 2026 Implementation Act, No. 1 — First Reading</a><div class="src-meta">House of Commons of Canada · 2026-11-26</div></div></div>
+  <div class="source-row"><div class="src-num">2</div><div><a class="src-link" href="https://www.parl.ca/Content/Bills/451/Government/C-43/C-43_1/C-43_1.PDF" target="_blank" rel="noopener noreferrer">Bill C-43 (PDF, 542 pages)</a><div class="src-meta">Parliament of Canada · 2026-11-26</div></div></div>
+  <div class="source-row"><div class="src-num">3</div><div><a class="src-link" href="https://www.parl.ca/legisinfo/en/bill/45-1/c-43" target="_blank" rel="noopener noreferrer">LEGISinfo — C-43 (45th Parliament, 1st session)</a><div class="src-meta">Library of Parliament · 2026-12-01 확인</div></div></div>
+  <div class="source-row"><div class="src-num">4</div><div><a class="src-link" href="https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-introduces-legislation-to-implement-budget-2026-masters-of-our-destiny.html" target="_blank" rel="noopener noreferrer">Minister Champagne introduces legislation to implement Budget 2026: Masters of our destiny</a><div class="src-meta">Department of Finance Canada · 2026-11-26</div></div></div>
+  <div class="source-row"><div class="src-num">5</div><div><a class="src-link" href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/FullText.html" target="_blank" rel="noopener noreferrer">Income Tax Regulations (C.R.C., c. 945) — 현행 전문</a><div class="src-meta">Justice Laws Website · 2026-12-01 확인</div></div></div>
+  <div class="source-row"><div class="src-num">6</div><div><a class="src-link" href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-248.html" target="_blank" rel="noopener noreferrer">Income Tax Act, s. 248 — Definitions (automobile)</a><div class="src-meta">Justice Laws Website · 2026-12-01 확인</div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-sources">🔤</div>
+    <div class="card-title">약자 풀이 <span>본문 약자 옆 작은 번호 · 영문 원래 이름 · 한글 뜻</span></div>
+  </div>
+  <div style="font-size:12px;line-height:1.8;color:#4a5568;">
+    <div id="abbr-1"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">1</span><strong>AI</strong> — Artificial Intelligence · 인공지능(「AI 추론」= 이 리포트가 자료를 엮어 낸 판단)</div>
+    <div id="abbr-2"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">2</span><strong>CCPC</strong> — Canadian-controlled private corporation · 캐나다인이 지배하는 비상장 법인</div>
+    <div id="abbr-3"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">3</span><strong>VIN</strong> — Vehicle Identification Number · 차대번호(17자리 차량 고유번호)</div>
+    <div id="abbr-4"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">4</span><strong>T1135 · T1134</strong> — Foreign Income Verification Statement · 해외자산 신고서 / Information Return Relating to Foreign Affiliates · 해외 계열사 정보 신고서</div>
+    <div id="abbr-5"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">5</span><strong>§</strong> — section · 법안·법령의 조(條). 예: C-43 §75 = 법안 제75조</div>
+    <div id="abbr-6"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">6</span><strong>GST/HST</strong> — Goods and Services Tax / Harmonized Sales Tax · 연방 상품용역세 / 연방·주 통합판매세</div>
+    <div id="abbr-7"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">7</span><strong>VoIP</strong> — Voice over Internet Protocol · 인터넷 전화</div>
+    <div id="abbr-8"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">8</span><strong>PDF</strong> — Portable Document Format · 문서 파일 형식</div>
+    <div id="abbr-9"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">9</span><strong>LNG</strong> — Liquefied Natural Gas · 액화천연가스</div>
+    <div id="abbr-10"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">10</span><strong>UCO</strong> — Used Cooking Oil · 폐식용유</div>
+    <div id="abbr-11"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">11</span><strong>OBPS</strong> — Output-Based Pricing System · 산업 배출량 기준 탄소 가격 제도</div>
+    <div id="abbr-12"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">12</span><strong>CRA</strong> — Canada Revenue Agency · 캐나다 국세청</div>
+  </div>
+</div>
+
+<div class="footer">Green Oil Inc. Internal Use Only &nbsp;·&nbsp; Powered by Claude AI &nbsp;·&nbsp; <a href="../index.html" style="color:#bbb;">← 인덱스</a></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPDF() {
+  const btn = document.getElementById('pdfBtnLabel');
+  const reset = () => { btn.textContent = 'PDF 저장'; };
+  let settled = false;
+  const fallback = () => { if (settled) return; settled = true; reset(); window.print(); };
+  if (typeof html2pdf !== 'function') { fallback(); return; }
+  btn.textContent = '생성 중...';
+  const timer = setTimeout(fallback, 45000);
+  document.querySelectorAll('details').forEach(d => d.open = true);
+  try {
+    html2pdf().set({
+      margin: [8, 8, 8, 8],
+      filename: 'GreenOil-Special-C43-2026-12-01.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: 'avoid-all' }
+    }).from(document.body).save()
+      .then(() => { clearTimeout(timer); if (!settled) { settled = true; reset(); } })
+      .catch((e) => { clearTimeout(timer); console.error('PDF 생성 실패', e); fallback(); });
+  } catch (e) { clearTimeout(timer); console.error('PDF 생성 실패', e); fallback(); }
+}
+</script>
+</body>
+</html>
