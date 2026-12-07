@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Oil 카놀라 인텔리전스 · 2026년 11/30 – 12/6 주</title>
+<style>
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: #f5f2e8;
+  color: #2a200a;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.report-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 11px; font-weight: 600; color: #fff;
+  text-decoration: none; white-space: nowrap; transition: background 0.15s;
+}
+.report-switch:hover { background: rgba(255,255,255,0.25); }
+.report-switch .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+
+.pdf-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.85);
+  cursor: pointer; font-family: inherit; transition: background 0.15s;
+}
+.pdf-btn:hover { background: rgba(255,255,255,0.22); }
+.pdf-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media print {
+  .week-nav, .report-switch, .pdf-btn, .nav-dots { display: none !important; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: white; }
+  .container { padding: 0; }
+  .card { break-inside: avoid; }
+  a { text-decoration: none; color: inherit; }
+}
+
+.header {
+  background: linear-gradient(135deg, #7a5c00 0%, #c49a00 100%);
+  color: white; padding: 18px 24px 16px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.header-left h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 7px; }
+.header-left .sub { font-size: 11px; opacity: 0.75; margin-top: 3px; letter-spacing: 0.3px; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.updated-badge { font-size: 10px; opacity: 0.65; }
+
+.week-nav {
+  background: white; border-bottom: 1px solid #e8dfa8;
+  padding: 10px 24px; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  background: none; border: 1px solid #d4b800;
+  border-radius: 8px; padding: 5px 13px;
+  font-size: 12px; font-weight: 600; color: #8a6800;
+  cursor: pointer; transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 5px;
+  text-decoration: none;
+}
+.nav-btn:hover { background: #fdf8e0; border-color: #c49a00; }
+.nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+.nav-week-label { font-size: 14px; font-weight: 700; color: #2a200a; }
+.nav-week-sub { font-size: 10px; color: #999; }
+.nav-dots { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #e8dfa8; cursor: pointer; transition: background 0.15s;
+  display: block; text-decoration: none;
+}
+.nav-dot.active { background: #c49a00; }
+.nav-dot:hover { background: #d4b800; }
+
+.container { max-width: 920px; margin: 0 auto; padding: 18px 16px 32px; }
+
+/* ── One-line "Why" Summary (맨 위 한 줄 요약) ── */
+/* 방향 클래스: .up = 지표 상승(빨강) / .down = 지표 하락(파랑). 색을 직접 쓰지 말 것. */
+.why-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+.why-line.up   { border-color: #fecaca; border-left-color: #dc2626; background: linear-gradient(135deg, #fef2f2 0%, #fff7f7 100%); }
+.why-line.down { border-color: #bfdbfe; border-left-color: #1d4ed8; background: linear-gradient(135deg, #eff6ff 0%, #f7fbff 100%); }
+.why-move {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: white;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.why-line.up   .why-move { background: #dc2626; }
+.why-line.down .why-move { background: #1d4ed8; }
+.why-text { font-size: 14px; line-height: 1.55; color: #1a2a4a; flex: 1; min-width: 240px; }
+.why-text strong { font-weight: 700; }
+.why-line.up   .why-text strong { color: #b91c1c; }
+.why-line.down .why-text strong { color: #1d4ed8; }
+@media (max-width: 560px) { .why-text { font-size: 13px; } }
+
+.alert-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  background: white; border-radius: 20px; padding: 5px 13px;
+  font-size: 11px; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.pill.red   { border-left: 3px solid #e53e3e; color: #c53030; }
+.pill.amber { border-left: 3px solid #d69e2e; color: #975a16; }
+.pill.green { border-left: 3px solid #38a169; color: #22543d; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.red   { background: #e53e3e; }
+.dot.amber { background: #d69e2e; }
+.dot.green { background: #38a169; }
+
+.card { background: white; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card-header { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; padding-bottom: 10px; border-bottom: 1px solid #f5edcc; }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.icon-summary  { background: #fdf8e0; }
+.icon-canada   { background: #fff0f0; }
+.icon-prov     { background: #fff3e0; }
+.icon-price    { background: #fdf8e0; }
+.icon-crop     { background: #f0fdf0; }
+.icon-export   { background: #eef2ff; }
+.icon-risk     { background: #fff5f5; }
+.icon-sources  { background: #f5f5f5; }
+.card-title { font-size: 14px; font-weight: 700; color: #2a200a; }
+.card-title span { font-size: 10px; font-weight: 400; color: #888; margin-left: 5px; }
+
+.summary-list { list-style: none; }
+.summary-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid #f9f4e0; color: #3a2c0a; font-size: 13px; }
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before { content: '▸'; position: absolute; left: 0; top: 8px; color: #c49a00; font-size: 10px; }
+
+.news-item { padding: 9px 0; border-bottom: 1px solid #f9f4e0; }
+.news-item:last-child { border-bottom: none; }
+a.news-item { text-decoration: none; color: inherit; display: block; border-radius: 7px; padding: 9px 8px; margin: 0 -8px; transition: background 0.15s; }
+a.news-item:hover { background: #fdf8e0; }
+a.news-item .news-title::after { content: ' ↗'; font-size: 10px; color: #c49a00; opacity: 0.6; }
+.tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+.tag-cfr           { background: #e6f4ea; color: #137333; }
+.tag-carbon        { background: #e8f0fe; color: #1558d6; }
+.tag-prov          { background: #fce8e6; color: #c5221f; }
+.tag-politics      { background: #e8eaf6; color: #283593; }
+.tag-prov-politics { background: #fff3e0; color: #8a4500; }
+.tag-canola-price  { background: #fdf8e0; color: #7a5c00; }
+.tag-canola-crop   { background: #e8f5e9; color: #1b5e20; }
+.tag-canola-export { background: #e3f2fd; color: #0d47a1; }
+.tag-canola-policy { background: #fce4ec; color: #880e4f; }
+.tag-us            { background: #e8eaed; color: #3c4043; }
+.tag-eu            { background: #ede7f6; color: #5e35b1; }
+.tag-trade         { background: #fce4ec; color: #880e4f; }
+
+.news-title { font-size: 12px; font-weight: 600; color: #2a200a; margin-bottom: 2px; }
+.news-body  { font-size: 11px; color: #6b5c30; line-height: 1.5; }
+
+.risk-grid { display: flex; flex-direction: column; gap: 10px; }
+.risk-col { border-radius: 9px; padding: 12px 16px; }
+.risk-col.red   { background: #fff5f5; border: 1px solid #fed7d7; }
+.risk-col.amber { background: #fffbf0; border: 1px solid #fefcbf; }
+.risk-col.green { background: #f0fff4; border: 1px solid #c6f6d5; }
+.risk-col-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.risk-col.red   .risk-col-title { color: #c53030; }
+.risk-col.amber .risk-col-title { color: #975a16; }
+.risk-col.green .risk-col-title { color: #22543d; }
+.risk-entry { font-size: 12px; color: #4a5568; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; }
+.risk-entry:last-child { border-bottom: none; }
+
+.source-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f9f4e0; align-items: flex-start; }
+.source-row:last-child { border-bottom: none; }
+.src-num { width: 20px; height: 20px; flex-shrink: 0; background: #fdf0a0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #8a6800; margin-top: 1px; }
+.src-link { font-size: 12px; font-weight: 600; color: #7a5c00; text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+.src-meta { font-size: 10px; color: #aaa; margin-top: 1px; }
+
+.empty { background: #fdf8e8; border-radius: 7px; padding: 14px; text-align: center; color: #bbb; font-size: 12px; font-style: italic; }
+.footer { text-align: center; font-size: 10px; color: #bbb; padding: 8px 0 4px; letter-spacing: 0.2px; }
+
+.ev { display: inline-block; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-right: 3px; vertical-align: 1px; letter-spacing: 0.2px; }
+.ev-c { background: #e6f4ea; color: #137333; }
+.ev-p { background: #e8f0fe; color: #1558d6; }
+.ev-i { background: #fff3e0; color: #8a4500; }
+.ev-a { background: #ede7f6; color: #5e35b1; }
+.ev-r { background: #eceff1; color: #455a64; }
+.meta { color: #8a6d1a; font-size: 10.5px; }
+.ev-legend { font-size: 10px; color: #888; margin: 6px 0 0; line-height: 1.7; }
+.check-table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #4a5568; }
+.check-table th { text-align: left; font-size: 10px; color: #888; font-weight: 700; padding: 4px 6px; border-bottom: 1px solid #eee; }
+.check-table td { padding: 7px 6px; border-bottom: 1px solid #f5f0dc; vertical-align: top; line-height: 1.5; }
+.check-note { margin-top: 10px; font-size: 11.5px; color: #7a3b00; background: #fff8ec; border: 1px solid #fde3b5; border-radius: 7px; padding: 8px 10px; line-height: 1.5; }
+.verify-list { list-style: none; font-size: 11.5px; color: #4a5568; line-height: 1.6; }
+.verify-list li { padding: 5px 0; border-bottom: 1px solid #f9f4e0; }
+.verify-list li:last-child { border-bottom: none; }
+.verify-list code { font-size: 10.5px; background: #f6f6f6; padding: 0 3px; border-radius: 3px; }
+.icon-check { background: #f0f7ff; }
+@media (max-width: 600px) { .check-table th:nth-child(2), .check-table td:nth-child(2) { white-space: nowrap; } }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="header">
+  <div class="header-left">
+    <h1>🌾 Green Oil Inc.</h1>
+    <div class="sub">카놀라 공급 &amp; 정책 인텔리전스 리포트 · Canola Supply &amp; Policy Intelligence</div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pdf-btn" onclick="downloadPDF()">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="13" width="12" height="8" rx="1"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/></svg>
+        <span id="pdfBtnLabel">PDF 저장</span>
+      </button>
+      <a class="report-switch" href="../index.html">&#8592; 인덱스</a>
+      <a class="report-switch" href="../uco/2026-12-07.html">
+        <span class="dot"></span>UCO 리포트 →
+      </a>
+    </div>
+    <div class="updated-badge">마지막 업데이트: 2026.12.07</div>
+  </div>
+</div>
+
+<!-- ── Week Navigator ── -->
+<div class="week-nav">
+  <a class="nav-btn disabled" href="#">&#8592; 최신</a>
+  <div class="nav-center">
+    <div class="nav-week-label">이번 주 · 2026년 11/30 – 12/6 주</div>
+    <div class="nav-week-sub">2026.12.07 기준</div>
+    <div class="nav-dots">
+<a class="nav-dot active" href="./2026-12-07.html"></a>
+<a class="nav-dot" href="./2026-11-30.html"></a>
+<a class="nav-dot" href="./2026-11-23.html"></a>
+<a class="nav-dot" href="./2026-11-16.html"></a>
+<a class="nav-dot" href="./2026-11-09.html"></a>
+<a class="nav-dot" href="./2026-11-02.html"></a>
+<a class="nav-dot" href="./2026-10-26.html"></a>
+<a class="nav-dot" href="./2026-10-19.html"></a>
+<a class="nav-dot" href="./2026-10-12.html"></a>
+<a class="nav-dot" href="./2026-10-05.html"></a>
+<a class="nav-dot" href="./2026-09-28.html"></a>
+<a class="nav-dot" href="./2026-09-21.html"></a>
+<a class="nav-dot" href="./2026-09-14.html"></a>
+<a class="nav-dot" href="./2026-09-07.html"></a>
+<a class="nav-dot" href="./2026-08-31.html"></a>
+<a class="nav-dot" href="./2026-08-24.html"></a>
+<a class="nav-dot" href="./2026-08-17.html"></a>
+<a class="nav-dot" href="./2026-08-10.html"></a>
+<a class="nav-dot" href="./2026-08-03.html"></a>
+<a class="nav-dot" href="./2026-07-27.html"></a>
+<a class="nav-dot" href="./2026-07-20.html"></a>
+<a class="nav-dot" href="./2026-07-13.html"></a>
+<a class="nav-dot" href="./2026-07-06.html"></a>
+<a class="nav-dot" href="./2026-06-29.html"></a>
+<a class="nav-dot" href="./2026-06-22.html"></a>
+<a class="nav-dot" href="./2026-06-15.html"></a>
+<a class="nav-dot" href="./2026-06-08.html"></a>
+<a class="nav-dot" href="./2026-06-01.html"></a>
+<a class="nav-dot" href="./2026-05-25.html"></a>
+<a class="nav-dot" href="./2026-05-18.html"></a>
+<a class="nav-dot" href="./2026-05-11.html"></a>
+    </div>
+  </div>
+  <a class="nav-btn" href="./2026-11-30.html">이전 &#8594;</a>
+</div>
+
+
+<div class="container">
+
+  <!-- ── 맨 위 한 줄 요약: 왜 이렇게 움직였나 ── -->
+  <div class="why-line down">
+    <div class="why-move">▼ −0.7% &nbsp;ICE<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-1" style="color:#6b7f6b;text-decoration:none;">1</a></sup> 1월물 C$<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-2" style="color:#6b7f6b;text-decoration:none;">2</a></sup>772.90</div>
+    <div class="why-text"><strong>왜?</strong> 12/1 호르무즈 해협 유조선 피격으로 원유·대두유가 뛰자 +C$7.10 올랐지만 12/3 원유 급락에 −C$10.80 밀렸고, 12/4 통계청이 생산을 2,029만 톤으로 8% 낮춘 직후 장중 C$779.80까지 올랐다가 대두유·원유 약세에 상승분을 내줘 주간 <strong>−C$5.70</strong>으로 마쳤습니다.</div>
+  </div>
+
+  <!-- Alert bar -->
+  <div class="alert-bar">
+    <div class="pill red">  <div class="dot red"></div>  <span>2</span> 관심 요망</div>
+    <div class="pill amber"><div class="dot amber"></div><span>3</span> 모니터링 필요</div>
+    <div class="pill green"><div class="dot green"></div><span>3</span> 기회 요인</div>
+  </div>
+
+  <!-- 1. Executive Summary -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-summary">📋</div>
+      <div class="card-title">이번 주 핵심 요약 <span>판단 · 변화 · 11/30–12/6</span></div>
+    </div>
+    <ul class="summary-list">
+      <li><b>판단:</b> <span class="ev ev-r">AI<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-3" style="color:#6b7f6b;text-decoration:none;">3</a></sup> 추론</span> 통계청이 12/4 카놀라 생산을 2,029만 톤으로 9월보다 8.0% 낮췄지만 시장이 미리 반영해 1월물은 주간 C$5.70 내린 C$772.90에 마쳤고, 이번 주 값의 방향은 원유·대두유가 정했습니다. 생산은 줄었는데 수출 누계는 전년보다 48.8%, 국내 사용 누계는 8.9% 많아 2026/27 기말 재고가 빠듯해질 수 있다는 시장 해설이 나옵니다. 45Z·CFR<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-4" style="color:#6b7f6b;text-decoration:none;">4</a></sup>·UCO<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-5" style="color:#6b7f6b;text-decoration:none;">5</a></sup> 대미 50% 관세는 이번 주 바뀌지 않았고, 총리는 12/3 대미 합의에 '착지 지점'이 보이지만 아직 아니라고 했습니다.</li>
+      <li><b>변화 1:</b> <span class="ev ev-c">확정</span> 통계청 12월 추정 2026/27 카놀라 생산 <b>2,028만 9,700톤</b>(9월 2,205만 600톤에서 −8.0%, 2025/26 2,222만 7,400톤보다 −8.7%). 수확 면적은 2,300만 에이커로 기록이지만 단수가 <b>에이커당 38.9부셸</b><sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-6" style="color:#6b7f6b;text-decoration:none;">6</a></sup>(−14.7%)로 떨어졌습니다. 발표 전 로이터 조사 범위는 2,060만~2,230만 톤이었습니다. → 영향: 종자 공급이 예상보다 적어 압착·수출의 종자 확보 경쟁이 이어지고, 카놀라 종자 값의 하단을 받치는 요인입니다. <span class="ev ev-r">AI 추론</span></li>
+      <li><b>변화 2:</b> <span class="ev ev-c">확정</span> ICE 카놀라 1월물 12/4 <b>C$772.90/톤</b>(정산가), 주간 <b>−C$5.70(−0.7%)</b>(5거래일 −6.70·+7.10·0.00·−10.80·+4.70). 보드 크러시 마진(1월물 기준)은 12/3 <b>C$235.72</b>로 11/27 C$222.34보다 C$13.38 늘었습니다. → 영향: 종자 값이 내리고 대두유·대두박 값이 받쳐 압착 마진이 11/25 저점(C$213.17) 뒤 회복했고, 국내 압착 가동이 줄어들 신호는 보이지 않습니다. <span class="ev ev-r">AI 추론</span></li>
+      <li><b>변화 3:</b> <span class="ev ev-c">확정</span> 곡물위원회 17주차(11/29 마감) 카놀라 수출 <b>16.79만 톤</b>(전주 20.21만 톤), 누계 <b>310.65만 톤(+48.8%)</b>; 국내 사용 28.18만 톤, 누계 <b>428.87만 톤(+8.9%)</b>. 12/1 캐나다–인도네시아 CEPA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-7" style="color:#6b7f6b;text-decoration:none;">7</a></sup>가 발효했고, 인도 총리가 12/11~12 오타와를 방문해 연내 무역협정 타결을 노립니다. → 영향: 중국 판로가 막힌 가운데 수출이 빠르게 나가고, 동남아·인도 쪽 무역협정은 카놀라 종자·유의 판로를 넓힐 여지가 있습니다(품목별 관세는 원문 미확인). <span class="ev ev-r">AI 추론</span></li>
+    </ul>
+    <div class="ev-legend">근거 표시: <span class="ev ev-c">확정</span>공식 원문 확인 · <span class="ev ev-p">제안</span>정부 제안·초안 · <span class="ev ev-i">업계 요구</span>단체·기업 요청 · <span class="ev ev-a">분석가 의견</span>시장 해설 · <span class="ev ev-r">AI 추론</span>이 리포트의 판단</div>
+  </div>
+
+  <!-- 2. Risk Radar -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-risk">⚡</div>
+      <div class="card-title">리스크 &amp; 기회 레이더 <span></span></div>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-col red">
+        <div class="risk-col-title">🔴 관심 요망</div>
+        <div class="risk-entry">🔑 <b><span class="ev ev-c">확정</span> UCO 대미 50% 추가관세 변화 없음 · 총리 "착지 지점 보이나 아직 아니다"(12/3)</b> — CBC 보도로 캐나다는 232조 관세 완화와 함께 50% 관세 철폐를 요구하고 있고, 소식통은 12월 마이애미 G20<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-8" style="color:#6b7f6b;text-decoration:none;">8</a></sup> 정상회의 계기 잠정 합의 발표 가능성을 전했습니다. 주미 대사는 관세를 전부 없애기보다 지금보다 낮은 세율로 남기는 타협을 시사했습니다. 문안·품목 목록은 나오지 않았습니다. 상세: <a href="./2026-11-23.html">11/23 리포트</a></div>
+        <div class="risk-entry">🔑 <b><span class="ev ev-p">제안</span> CFR 개정안 의견 기간 진행(계산상 2027-01-14까지) — 관보 새 게재 없음</b> — Part I 12/5(제160권 49호)·Part II 12/2(제160권 24호) 목차에 청정연료규정이 없습니다. 12/3 연방 '넷제로 실행 의제'는 청정연료규정과 바이오연료 생산 인센티브를 기존 보완 수단으로만 언급했습니다. 상세: <a href="./2026-11-09.html">11/09 리포트</a></div>
+      </div>
+      <div class="risk-col amber">
+        <div class="risk-col-title">🟡 모니터링 필요</div>
+        <div class="risk-entry">⭐ <b>45Z — 최종규정 여전히 없음(세 곳 확인).</b> 연방관보 11/30~12/7 게재 588건 중 '45Z'·'clean fuel production credit' 0건, 국세청 고시는 n-26-70 이후 새 번호 없음(n-26-71~95 없음), 바이오디젤 속보(12/1~12/7, 20건)에도 45Z 지침 없음. 캐나다산 카놀라유·UCO 적격은 9/8 고시 2026-53 그대로입니다. 상세: <a href="./2026-10-19.html">10/19 리포트</a></div>
+        <div class="risk-entry"><b><span class="ev ev-c">확정</span> 카놀라유 중국 관세 100% · 종자 14.9% 그대로</b> — 이번 주 새 발표가 없었습니다. <span class="ev ev-a">분석가 의견</span> 중국은 11/23 주 미국 대두 약 100만 톤을 더 사 2026/27 약속 물량(2,500만 톤)의 약 88%를 채웠다고 트레이더들이 전했습니다(Reuters, 11/30). 상세: <a href="./2026-11-23.html">11/23 리포트</a></div>
+        <div class="risk-entry"><b><span class="ev ev-a">분석가 의견</span> 미국 EPA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-9" style="color:#6b7f6b;text-decoration:none;">9</a></sup> RFS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-10" style="color:#6b7f6b;text-decoration:none;">10</a></sup> 재배분 결정(1~2월 예상)이 대두유 방향을 가를 변수</b> — 분석가는 면제분 7.7억 RIN<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-11" style="color:#6b7f6b;text-decoration:none;">11</a></sup>을 모두 2027년에 재배분하면 대두유가 파운드당 90센트까지 갈 수 있다고 봤고, 결정 전까지는 약세가 이어진다는 의견도 있습니다. 우지·UCO 값도 대두유를 따라 빠르게 내려갔다고 짚었습니다(Western Producer, 12/3).</div>
+      </div>
+      <div class="risk-col green">
+        <div class="risk-col-title">🟢 기회 요인</div>
+        <div class="risk-entry"><b><span class="ev ev-c">확정</span> 캐나다–인도네시아 CEPA 12/1 발효</b> — 현재 대인도네시아 수출 품목의 97% 넘게 관세를 낮추거나 없앱니다. 2026년 1~3분기 대인도네시아 수출은 약 C$30억(+27%)입니다(Global Affairs Canada, 12/1). 카놀라 품목별 관세는 원문에서 확인하지 못했습니다.</div>
+        <div class="risk-entry"><b><span class="ev ev-c">확정</span> 인도 총리 12/11~12 오타와 방문 · 연내 포괄적 무역협정 타결 목표</b> — 2030년까지 양국 교역 700억 달러 증가가 목표입니다(CBC, 12/4).</div>
+        <div class="risk-entry"><b><span class="ev ev-a">분석가 의견</span> 프랑스 2027/28 유채 면적 약 86만 ha 예상 — 1990년대 이후 최저</b> — 가뭄·해충 탓에 당초 계획(140만 ha)보다 약 40% 적다는 생산자단체 추정입니다(Reuters, 12/1). 같은 시기 IGC<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-12" style="color:#6b7f6b;text-decoration:none;">12</a></sup> 첫 추정은 세계 유채 면적 4,680만 ha로 기록 수준, 캐나다 920만 ha(미국 바이오연료용 수출 수요가 뒷받침)입니다(UFOP, 11/30).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Market -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-price">🌾</div>
+      <div class="card-title">카놀라 시장 가격 &amp; 수급 <span>Price · Margin · 해설 · 대두유 · FAO</span></div>
+    </div>
+    <a class="news-item" href="https://www.producer.com/market-update/ice-closing-review-statcan-report-briefly-lifts-canola/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-price">카놀라 가격</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> ICE 1월물 주간 −C$5.70(−0.7%) C$772.90/톤 — 12/1 +7.10, 12/3 −10.80, 12/4 통계청 발표 뒤 장중 C$779.80, 3월물 C$784.40</div>
+      <div class="news-body">ICE 카놀라 1월물 정산가는 11월 30일 <b>C$771.90(−6.70)</b>, 12월 1일 <b>C$779.00(+7.10)</b>, 2일 <b>C$779.00(0.00)</b>, 3일 <b>C$768.20(−10.80)</b>, 4일 <b>C$772.90(+4.70)</b>입니다(Western Producer/MarketsFarm 마감 기사, 2026-11-30~12-04). 12/1에는 호르무즈 해협 유조선 3척의 기뢰 피해 보도로 원유가 배럴당 약 4달러 올라 1월물이 200일 평균 위로 올라섰고, 12/2에는 C$790 부근 저항에 막혔습니다. 12/3에는 원유 하락이 시카고 대두유·유럽 유채·말레이시아 팜유로 번졌습니다. 12/4에는 통계청 발표 직후 1월물 C$779.80·3월물 C$791까지 올랐다가 원유·대두·대두유 약세로 상승폭을 줄였고, 거래량은 10만 1,344계약으로 이번 주 가장 많았습니다. 시카고 대두유 1월물은 12/2 60.43¢/lb까지 올랐다가 12/4 59.38¢/lb로 마쳤습니다. 12/4 현물(선더베이)은 C$782.90(1월물 + C$10)입니다. <span class="ev ev-r">AI 추론</span> 영향: 생산 하향에도 값이 크게 오르지 않아, 단기 방향은 여전히 원유·대두유 같은 외부 기름 시장이 정하는 모습입니다.</div>
+    </a>
+    <a class="news-item" href="https://www.producer.com/market-update/ice-canadian-canola-board-margin-index-close-dec-3/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-price">압착 마진</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> 보드 크러시 마진 12/3 1월물 기준 C$235.72/톤 — 11/27 C$222.34, 한 달 전 C$246.62, 1년 전 C$221.78</div>
+      <div class="news-body">ICE 카놀라 보드 크러시 마진 지수(1월물 기준)는 11월 27일 C$222.34, 12월 2일 C$234.28, 3일 <b>C$235.72</b>(미화 165.24달러)입니다(Western Producer/ICE Futures, 2026-11-30·12-03·12-04 게재). 12/3 표의 한 달 전(11/3) 값은 C$246.62, 1년 전(2025-12-03)은 C$221.78입니다. 이 지수는 시카고 대두유(40%)·대두박(60%, 단백질 보정 0.75) 값에서 카놀라 선물 값을 뺀 공식이라 실제 압착 수익과는 다를 수 있습니다. 12/4 값은 확인 시점(12/7 오전)에 게시되지 않았습니다. <span class="ev ev-r">AI 추론</span> 영향: 11/25 저점 C$213.17에서 C$22 넘게 회복해 1년 전보다 C$14 높고, 압착 가동을 줄일 압력은 약해졌습니다.</div>
+    </a>
+    <a class="news-item" href="https://www.producer.com/daily/ice-canola-weekly-trader-expects-canola-production-decline/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-price">시장 해설</span>
+      <div class="news-title"><span class="ev ev-a">분석가 의견</span> 12/2 RBC 트레이더 "생산 2,060만 톤이면 기말 재고 매우 빠듯" — 압착 1,300만·수출 800만 톤 수요, 다음 목표 C$795</div>
+      <div class="news-body">위니펙의 RBC Dominion Securities 트레이더는 통계청 발표 전 생산을 보수적으로 2,060만 톤으로 잡고, 올해 압착 1,300만 톤·수출 800만 톤으로 수요가 2,100만 톤이라 기말 재고가 매우 빠듯해진다고 봤습니다(Western Producer/Glacier FarmMedia, 2026-12-02). 펀드는 지난달 순매도로 돌아서 11/24 기준 3,989계약 순매도였고, 농가는 선물이 C$840이던 9~10월에 이미 많이 팔아 공격적으로 팔지 않을 것이라 했습니다. 상승 목표는 C$795, 12월 중 농가 출하가 줄면서 오를 것이라는 의견입니다. <span class="ev ev-r">AI 추론</span> 영향: 실제 발표치(2,029만 톤)는 이 트레이더의 보수적 추정보다도 낮아, 종자 확보 경쟁이 값에 반영될지가 다음 관전 포인트입니다.</div>
+    </a>
+    <a class="news-item" href="https://www.producer.com/markets/soybean-oil-futures-may-be-poised-for-rebound/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-us">대두유 · 미국 정책</span>
+      <div class="news-title"><span class="ev ev-a">분석가 의견</span> 12/3 "대두유 선물 급반등 가능" — 9/1 72.60¢에서 12/3 60¢/lb, 원인은 미국 바이오연료 정책 불확실성 · EPA 결정 1~2월</div>
+      <div class="news-body">Western Producer는 대두유 선물이 9월 1일 파운드당 72.60센트에서 12월 3일 60센트로 내린 주된 이유가 미국 바이오연료 정책 불확실성이라는 분석가 의견을 전했습니다(2026-12-03). EPA는 8월 2025년 의무분에 대해 소형 정유사 29곳 면제(17.6억 RIN)를 내줬고, 예상보다 많은 7.7억 RIN을 대형 정유사에 재배분하는 보완 규칙을 10월 제안했습니다(의견 마감 12/4, 결정은 1~2월 예상). 한 분석가는 전량을 2027년에 배정하면 대두유가 90센트까지 갈 수 있다고 봤고, 다른 분석가는 바닥은 다진 것 같지만 그 정도 급등은 장담하지 않았습니다. 기사는 우지·UCO 값도 대두유를 따라 빠르게 내렸다고 적었습니다. <span class="ev ev-r">AI 추론</span> 영향: 카놀라 값은 대두유와 함께 움직이고, 같은 결정이 UCO 값 방향도 함께 가를 수 있습니다.</div>
+    </a>
+    <a class="news-item" href="https://www.producer.com/daily/world-food-prices-fall-in-november-on-lower-sugar-cereals/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-price">세계 식물성유</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> FAO 11월 식물성유 가격지수 전월 대비 −0.5% — 팜유 하락, 대두·해바라기·유채유는 상승 · 1년 전보다 20% 넘게 높음</div>
+      <div class="news-body">유엔 식량농업기구 FAO<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">13</sup>의 11월 세계 식량가격지수는 132.0으로 10월(133.7)보다 1.3% 내렸고, 1년 전보다는 5.4% 높습니다(Western Producer/Reuters, 2026-12-04). 식물성유 가격지수는 팜유 값 하락이 대두유·해바라기유·유채유 상승을 넘어서 0.5% 내렸지만 1년 전보다 20% 넘게 높은 수준입니다. <span class="ev ev-r">AI 추론</span> 영향: 유채유 값 자체는 11월에도 올라, 국제 식물성유 가격이 바이오연료 원료값을 높게 받치는 흐름은 이어졌습니다.</div>
+    </a>
+  </div>
+
+  <!-- 4. Crop -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-crop">🌱</div>
+      <div class="card-title">작황 동향 <span>통계청 12월 생산 추정</span></div>
+    </div>
+    <a class="news-item" href="https://www.producer.com/daily/statcan-cuts-canola-production-despite-record-harvested-area/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-crop">생산 추정</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> 12/4 통계청 2026/27 카놀라 생산 2,029만 톤 — 9월 2,205만 톤에서 −8.0%, 기록적 수확 면적에도 단수 38.9부셸(−14.7%)</div>
+      <div class="news-body">통계청 12월 주요 작물 생산 보고서(농가 조사 기준)는 2026/27 카놀라 생산을 <b>2,028만 9,700톤</b>으로 추정했습니다. 9월 위성 기반 추정 2,205만 600톤, 2025/26 수정치 2,222만 7,400톤보다 적고, 5년 평균(1,880.6만 톤)보다는 많습니다(Western Producer, 2026-12-04). 통계청은 감소 원인을 서부 캐나다의 고르지 않은 날씨로 단수가 에이커당 38.9부셸로 2025년보다 14.7% 떨어졌기 때문이라고 밝혔고, 수확 면적은 2,300만 에이커(931만 2,300ha)로 기록입니다. 발표 전 로이터 조사 범위는 2,060만~2,230만 톤, Western Producer 시장팀 조사 평균은 2,150만 톤이었습니다. 한 분석가는 앨버타·사스카추완 수확 자료로 보아 하향은 예상했지만 매니토바 수치는 확신하지 못한다고 했습니다. <span class="ev ev-r">AI 추론</span> 영향: 국내 공급이 9월 예상보다 176만 톤 적어, 압착·수출이 지금 속도를 유지하면 연말·내년 종자 확보 비용이 올라갈 수 있습니다.</div>
+    </a>
+  </div>
+
+  <!-- 5. Export -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-export">🚢</div>
+      <div class="card-title">수출 채널 &amp; 무역 동향 <span>CGC 17주차 · 인도네시아 · 인도 · EU 유채</span></div>
+    </div>
+    <a class="news-item" href="https://www.producer.com/market-update/canadian-grain-handling-summary-23/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-export">수출 실적</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> CGC<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">14</sup> 17주차(11/29 마감): 카놀라 수출 16.79만 톤, 누계 310.65만 톤(+48.8%) — 국내 사용 28.18만 톤, 누계 428.87만 톤(+8.9%)</div>
+      <div class="news-body">캐나다곡물위원회 주간 통계에 따르면 11월 29일로 끝난 주 카놀라 수출은 16만 7,900톤(전주 20만 2,100톤), 누계 310만 6,500톤으로 1년 전(208만 7,500톤)보다 48.8% 많습니다(Western Producer/CGC, 2026-12-03). 국내 사용(대부분 압착)은 28만 1,800톤으로 전주(27만 2,900톤)보다 늘었고, 누계는 428만 8,700톤(전년 393만 8,100톤)입니다. 농가 인도는 39만 3,700톤, 누계 760만 700톤(전년 615만 6,900톤, +23.4%)이고, 상업 재고는 119만 7,900톤으로 한 주 새 1만 3,200톤 늘었지만 1년 전(146만 6,800톤)보다 적습니다. <span class="ev ev-r">AI 추론</span> 영향: 주간 국내 사용이 2주 연속 27만 톤을 넘어 압착 속도가 빠르고, 생산 하향과 겹쳐 종자 재고가 1년 전보다 얇은 상태가 이어집니다.</div>
+    </a>
+    <a class="news-item" href="https://www.canada.ca/en/global-affairs/news/2026/12/minister-sidhu-announces-entry-into-force-of-canada-indonesia-comprehensive-economic-partnership-agreement-creating-new-opportunities-for-canadian-.html" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-trade">통상 · 동남아</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> 12/1 캐나다–인도네시아 CEPA 발효 — 동남아 국가와 첫 양자 자유무역협정, 현재 수출 품목 97% 넘게 관세 인하·철폐</div>
+      <div class="news-body">국제통상장관은 12월 1일 캐나다–인도네시아 포괄적 경제동반자협정이 발효했다고 밝혔습니다(Global Affairs Canada, 2026-12-01). 동남아국가연합 회원국과 맺은 첫 양자 자유무역협정이며, 현재 대인도네시아 수출 품목의 97% 넘게 관세를 낮추거나 없앱니다. 2025년 대인도네시아 상품 수출은 30억 달러였고, 2026년 1~3분기에는 전년 같은 기간보다 27% 늘어 약 30억 달러입니다. 발표문은 농식품을 기회 분야로 꼽았지만 카놀라 품목별 관세는 적지 않았습니다. <span class="ev ev-r">AI 추론</span> 영향: 미국·중국 밖 판로 다변화 통로이며, 카놀라 종자·유·박에 실제 혜택이 있는지는 관세 양허표를 봐야 알 수 있습니다.</div>
+    </a>
+    <a class="news-item" href="https://www.cbc.ca/news/politics/india-s-modi-to-visit-canada-dec-11-12-as-countries-look-to-ink-free-trade-deal-9.7448191" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-trade">통상 · 인도</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> 12/4 총리실 확인 — 인도 총리 12/11~12 오타와 방문, 연내 포괄적 무역협정 타결 목표(2030년까지 교역 +700억 달러)</div>
+      <div class="news-body">총리실은 인도 총리가 12월 11~12일 오타와를 방문한다고 확인했고, 두 정부는 연말까지 포괄적 무역협정을 타결하겠다는 입장입니다(CBC News, 2026-12-04). 목표는 2030년까지 양국 교역을 700억 달러 늘리는 것이며, 방문 기간에 인공지능·국방·에너지 협력 발표가 예정돼 있습니다. 두 나라 무역 협상은 2023년 외교 갈등으로 중단됐다가 지난해 재개됐습니다. <span class="ev ev-r">AI 추론</span> 영향: 인도는 식용유 수입이 많은 시장이라 타결되면 카놀라유·종자 수출처가 넓어질 수 있지만, 협정 문안·품목은 아직 공개되지 않았습니다.</div>
+    </a>
+    <a class="news-item" href="https://www.producer.com/daily/french-rapeseed-area-to-drop-to-860000-hectares-after-drought-growers-say/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-eu">EU · 유채 공급</span>
+      <div class="news-title"><span class="ev ev-a">분석가 의견</span> 12/1 프랑스 생산자단체 "2027/28 유채 면적 약 86만 ha, 1990년대 이후 최저" — 가뭄·해충, 계획보다 약 40% 적어</div>
+      <div class="news-body">프랑스 유지작물 생산자단체는 2027/28 수확용 유채 파종 면적을 약 86만 ha로 추정했습니다. 2026/27의 8년 만의 최고(약 140만 ha)에서 크게 줄어든 것으로, 여름 기록적 더위·가뭄과 노린재류 해충으로 파종이 막혔기 때문입니다(Western Producer/Reuters, 2026-12-01). 같은 주 IGC 첫 추정은 2027/28 세계 유채 면적을 4,680만 ha로 기록 수준 유지, EU<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">15</sup> 630만 ha(일부 분석가는 550만 ha까지 낮게 봄), 캐나다 920만 ha(미국 바이오연료용 수출 수요가 뒷받침)로 봤습니다(UFOP, 2026-11-30). <span class="ev ev-r">AI 추론</span> 영향: EU 바이오연료의 유채유 수요가 느는데 역내 생산이 줄면 캐나다산 카놀라 종자·유의 EU향 수요가 커질 수 있고, 같은 바이오연료 원료 시장에서 UCO 수요에도 우호적입니다.</div>
+    </a>
+  </div>
+
+  <!-- 6. Federal policy -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-canada">🍁</div>
+      <div class="card-title">연방 정책 &amp; 정치 동향 <span>CFR 현황 · 대미 협상</span></div>
+    </div>
+    <a class="news-item" href="https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/index-eng.html" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-cfr">CFR 현황</span>
+      <div class="news-title"><span class="ev ev-p">제안</span> CFR 개정안 — 이번 주 새 게재 없음(관보 Part I 12/5·Part II 12/2 확인), 12/3 넷제로 의제는 CFR을 기존 수단으로만 언급</div>
+      <div class="news-body">10/31 Part I에 실린 개정안(북미산 원료분 크레딧 배수 재생디젤 1.5·바이오디젤 1.4, 의견 마감 계산상 2027-01-14) 뒤로, 12/5 Part I(제160권 49호) 목차에는 환경부 항목이 없고 12/2 Part II(제160권 24호) 목차의 환경 관련 규정은 비국내물질목록 개정 명령 두 건뿐이었습니다. 12/3 총리가 발표한 '넷제로 실행 의제'는 청정연료규정과 바이오연료 생산 인센티브를 탄소 포집·청정 기술 세액공제와 함께 기존 보완 수단으로 나열했고, 국산 지속가능항공유·재생디젤 확대 사례를 들었지만 규정 변경 내용은 없었습니다(Environment and Climate Change Canada, 2026-12-03). 개정안 상세는 11/09 리포트에 있습니다.</div>
+    </a>
+    <a class="news-item" href="https://www.cbc.ca/news/politics/trump-carney-tariff-landing-zone-9.7447297" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-politics">대미 통상</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> 12/3 총리 "대미 합의 '착지 지점' 보이나 아직 아니다" — 캐나다는 232조 관세 완화와 50% 관세 철폐 요구, G20 계기 발표 가능성(소식통)</div>
+      <div class="news-body">총리는 12월 3일 기자들에게 미국과 관세 완화를 담을 수 있는 '착지 지점'이 보인다면서도 "합의가 될 때까지는 합의가 아니다"라며 시한에 쫓겨 서명하지 않겠다고 했습니다(CBC News, 2026-12-03). 기사에 따르면 캐나다는 자동차·철강·알루미늄·목재 등 232조 관세의 철폐·완화와 함께 여러 캐나다 상품에 붙은 50% 관세 철폐를 요구하고 있고, 소식통은 이달 마이애미 G20 정상회의 계기 잠정 합의 발표 가능성을 전했습니다. 주미 대사는 미국이 관세를 세입 수단으로 보는 만큼 지금보다 낮은 세율로 남기는 타협이 될 것이라고 시사했습니다. UCO에 붙은 50% 관세의 근거가 제338조라는 점과 정부의 철폐 목표는 11/23 리포트에 있습니다. <span class="ev ev-r">AI 추론</span> 영향: 합의 기대는 이어졌지만 품목 범위·세율이 공개되지 않아, UCO 50% 관세가 없어질지·낮아질지는 아직 알 수 없습니다.</div>
+    </a>
+  </div>
+
+  <!-- 7. Provincial -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-prov">🏛️</div>
+      <div class="card-title">주정부 동향 <span>SK · MB · AB 주별 생산 · 주정부 발표 없음</span></div>
+    </div>
+    <a class="news-item" href="https://www.producer.com/market-update/statistics-canada-crop-production-report-prairie-provinces/" target="_blank" rel="noopener noreferrer">
+      <span class="tag tag-canola-crop">주별 생산</span>
+      <div class="news-title"><span class="ev ev-c">확정</span> 통계청 12월 주별 카놀라 생산 — SK<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">16</sup> 1,164.9만 톤(9월 대비 −8.0%) · AB 576.7만 톤(−5.6%) · MB 269.2만 톤(−13.0%)</div>
+      <div class="news-body">통계청 12월 추정의 프레리 3개 주 카놀라 생산은 사스카추완 <b>1,164만 8,800톤</b>(9월 1,265만 7,400톤, 2025/26 1,243만 4,500톤), 앨버타 <b>576만 7,400톤</b>(9월 611만 600톤, 2025/26 634만 9,100톤), 매니토바 <b>269만 2,100톤</b>(9월 309만 4,200톤, 2025/26 325만 400톤)입니다(Western Producer/Statistics Canada, 2026-12-04). 2025/26 대비로는 사스카추완 −6.3%, 앨버타 −9.2%, 매니토바 −17.2%이고, 단수는 ha당 사스카추완 2,174kg, 앨버타 2,217kg, 매니토바 2,118kg입니다. 세 주 합계(2,010.8만 톤)가 전국 생산의 99%입니다. <span class="ev ev-r">AI 추론</span> 영향: 매니토바의 하향 폭이 가장 커, 동부 프레리 압착 공장의 종자 조달 여건이 상대적으로 빡빡할 수 있습니다.</div>
+    </a>
+    <div class="news-body" style="padding:8px 2px 4px;">확인한 출처와 기간(11/30~12/6)에서 사스카추완·매니토바·앨버타 주정부의 카놀라·바이오연료·CFR 관련 발표는 발견되지 않았습니다. 사스카추완의 12/4 석유·가스 광구 매각(약 2,000만 달러)과 11월 민간 일자리, 매니토바의 2027 예산 의견 수렴(12/2)은 카놀라·바이오연료와 직접 관련이 없습니다. 확인 범위는 아래 검증 기록에 적었습니다.</div>
+  </div>
+
+  <!-- 9. Verification log -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-check">🧾</div>
+      <div class="card-title">검증 기록 <span>검색 범위 · 확인 시각 · 일관성 검사</span></div>
+    </div>
+    <ul class="verify-list">
+      <li><b>확인 시각:</b> 2026-12-07 08:15~09:30 (토론토 시각). <b>검색 범위:</b> 2026-11-30(월) 00:00 ~ 2026-12-06(일) 24:00 발행분(관보 API<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-17" style="color:#6b7f6b;text-decoration:none;">17</a></sup>·국세청은 12/7까지). 지난주 쓰던 Manitoba Co-operator가 스크립트 요청에 봇 확인 화면을 돌려줘, 같은 Glacier FarmMedia 기사를 싣는 Western Producer(producer.com)의 사이트 API 목록(market-update 59건·daily 19건·일반 45건, 11/29 12:00~12/7)에서 카놀라 관련 기사를 골라 본문을 직접 읽었습니다. 그래서 이번 주 출처 주소가 producer.com으로 바뀌었습니다.</li>
+      <li><b>ICE 종가:</b> 일별 마감 기사 5건의 표에서 1월물 정산가를 읽고, 직전 주 11/27 C$778.60에서 일별 등락(−6.70+7.10+0.00−10.80+4.70 = −5.70)을 더해 12/4 C$772.90과 맞는지 검산했습니다. −5.70 ÷ 778.60 = −0.73%. 12/4 현물 마감표의 선더베이 C$782.90 = 1월물 + C$10으로 일치합니다. 12/3 마감표의 대두유 칸은 '59;95'로 오타가 있어 등락(−0.48)으로 59.95를 맞춰 봤습니다. 12/2 주간 해설의 '주간 +C$7.70(C$779)'은 11/25 C$771.30 기준이라 맞습니다.</li>
+      <li><b>압착 마진:</b> 11/27 마감 표(11/30 게재)와 12/3 마감 표(12/4 게재)의 1월물 줄을 읽었습니다. 12/2 값(C$234.28)은 12/3 표의 Day Ago 열입니다. 235.72 − 222.34 = 13.38, 235.72 − 213.17 = 22.55, 235.72 − 221.78 = 13.94. 12/4 마감 표는 확인 시점에 게시되지 않았습니다.</li>
+      <li><b>통계청 생산:</b> 12/4 전국 표(천 톤)에서 20,289.7 ÷ 22,050.6 = −8.0%, 20,289.7 ÷ 22,227.4 = −8.7%, 22,050.6 − 20,289.7 = 1,760.9(약 176만 톤)로 계산했습니다. 주별 표에서 사스카추완 11,648.8 ÷ 12,657.4 = −8.0%·÷ 12,434.5 = −6.3%, 앨버타 5,767.4 ÷ 6,110.6 = −5.6%·÷ 6,349.1 = −9.2%, 매니토바 2,692.1 ÷ 3,094.2 = −13.0%·÷ 3,250.4 = −17.2%, 세 주 합 20,108.3 ÷ 20,289.7 = 99.1%입니다. 단수 38.9부셸·−14.7%·면적 2,300만 에이커와 로이터 조사 범위는 같은 날 기사 본문 인용입니다. 통계청 원표는 열지 않았습니다.</li>
+      <li><b>CGC 주간 통계:</b> 17주차 표에서 수출 3,106.5 ÷ 2,087.5 = +48.8%, 국내 사용 4,288.7 ÷ 3,938.1 = +8.9%, 농가 인도 7,600.7 ÷ 6,156.9 = +23.4%로 계산했습니다. ⚠️ 두 가지 불일치: ① 12/4 마감 기사는 '수출 누계 373만 톤(전년 258만)'이라 적었지만, 같은 주 CGC 표에서 그 값은 터미널 반입 누계(3,728.0·전년 2,576.9)와 같아 표의 수출 줄을 썼습니다. 같은 기사의 '전주 대비 −19%'도 표(167.9 ÷ 202.1 = −16.9%)와 달라 쓰지 않았습니다. ② 지난주 누계 2,860.1 + 이번 주 167.9 = 3,028.0인데 표의 누계는 3,106.5로 78.5천 톤 많습니다 — CGC가 이전 주 누계를 고친 것으로 보이나 원자료로 확인하지 못했습니다. 국내 사용은 4,007.1 + 281.8 = 4,288.9로 표(4,288.7)와 거의 맞습니다.</li>
+      <li><b>45Z(세 곳):</b> ① 연방관보 API 11/30~12/7 게재 588건 — '45Z'·'clean fuel production credit'·'biodiesel' 0건, 'canola'·'rapeseed'는 미국 농무부 수확기 연료 지원 단가 고시 1건(12/1, 카놀라·대두·유채 에이커당 US$7.47, 신청 2027년 1월), 'renewable fuel'·'used cooking oil'은 무관한 2건(국방 우선 배분 제도·학교 급식 규칙). ② 국세청 n-26-66·67·70은 있고 n-26-71~95는 404 — 새 고시 없음. 보도자료 145~148번(11/30~12/3)도 45Z와 무관. ③ biobased-diesel RSS는 스크립트 요청에 봇 확인 화면이 떠 내장 브라우저로 읽었습니다(12/1~12/7, 20건) — 45Z 지침 없음(RFS 재배분 의견·UCO 절도·독일 재생디젤 기사). 11/30 게재분은 12/1 데일리 브리프 확인분(5건, 45Z 없음)으로 갈음했습니다. ISCC<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-18" style="color:#6b7f6b;text-decoration:none;">18</a></sup> 피드는 새 주소에서 11/30 두 건(항공 인증·이해관계자 회의) — 카놀라 관련 없음.</li>
+      <li><b>CFR:</b> Canada Gazette Part I 12/5(제160권 49호) 목차를 직접 열어 환경부 항목·청정연료규정이 없음을, Part II 12/2(제160권 24호) 목차에서 등록 규정 18건(2026-236~253번) 중 청정연료규정이 없음을 확인했습니다. 넷제로 실행 의제 원문(환경부 페이지)에서 'clean fuel and methane regulations, biofuel production incentives' 문구를 확인했습니다. 의견 마감 2027-01-14는 10/31 게재일 + 75일로 계산한 값입니다.</li>
+      <li><b>통상:</b> Global Affairs Canada 12/1 보도자료, CBC 12/3(총리 발언)·12/4(인도 총리 방문) 기사 본문을 직접 열어 확인했습니다. 50% 관세·232조·대사 발언은 CBC 12/3 기사 본문 인용이고, G20 발표 가능성은 소식통 전언입니다. 중국의 미국 대두 매수(11/30)는 Reuters 트레이더 전언입니다. 이번 주 제338조 관세 변경 공고는 연방관보에서 발견되지 않았습니다.</li>
+      <li><b>주정부:</b> 매니토바 정부 RSS(11/30~12/6 11건), 사스카추완 정부 뉴스 목록(12/1~12/4 13건), 앨버타 정부 뉴스 목록(12/3~12/5, 목록에 보인 것만)을 훑었고 카놀라·바이오연료·CFR 관련 제목은 없었습니다. 앨버타 목록은 이번에 일부만 보여 앨버타 발표 누락 가능성은 남습니다.</li>
+      <li><b>발견되지 않음(확인한 출처와 기간에서):</b> 45Z 최종규정·새 지침 · CFR 관보 새 게재 · 캐나다산 UCO·카놀라유 대상 미국 새 관세 조치 · 중국의 카놀라유·종자 관세 변경 · 캐나다–미국 잠정 합의 문안 · 3개 주정부의 카놀라·바이오연료 발표 · 카놀라유·유박 현물 가격 새 발표 · 11월 통계청 압착 통계(다음 달 발표). 파종 막대는 시즌이 끝나 비워 두었습니다.</li>
+      <li><b>일관성 검사:</b> 같은 날짜(12/7) UCO·FX<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-19" style="color:#6b7f6b;text-decoration:none;">19</a></sup> 리포트는 작성 시점에 아직 없어 대조하지 못했습니다. 정책 상태는 직전 11/30 카놀라 리포트와 12/1~12/7 데일리 브리프(338조·45Z·RFS·CFR 변화 없음)와 맞습니다. 파일명·제목·주간 레이블(11/30–12/6)·PDF 파일명·이전/최신 링크·알림바 개수(2·3·3)를 발행 전에 점검했습니다.</li>
+    </ul>
+  </div>
+
+  <!-- 10. Sources -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-sources">🔗</div>
+      <div class="card-title">주요 출처 <span>Sources · 전 항목 발행일 직접 확인</span></div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">1</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-closing-review-statcan-report-briefly-lifts-canola/" target="_blank">ICE Closing Review: StatCan report briefly lifts canola (12/4 1월물 C$772.90)</a>
+        <div class="src-meta">Western Producer / MarketsFarm · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">2</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-closing-review-canola-tumbles-thursday/" target="_blank">ICE Closing Review: Canola tumbles Thursday (12/3 C$768.20)</a>
+        <div class="src-meta">Western Producer / MarketsFarm · 2026-12-03</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">3</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-closing-review-canola-makes-small-gains/" target="_blank">ICE Closing Review: Canola makes small gains (12/2 C$779.00)</a>
+        <div class="src-meta">Western Producer / MarketsFarm · 2026-12-02</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">4</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-closing-review-canola-climbs-to-start-december/" target="_blank">ICE Closing Review: Canola climbs to start December (12/1 C$779.00)</a>
+        <div class="src-meta">Western Producer / MarketsFarm · 2026-12-01</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">5</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-closing-review-canola-pulls-back-after-earlier-gains/" target="_blank">ICE Closing Review: Canola pulls back after earlier gains (11/30 C$771.90)</a>
+        <div class="src-meta">Western Producer / MarketsFarm · 2026-11-30</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">6</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-canola-cash-close-dec-4/" target="_blank">ICE Canola Cash Close – Dec. 4 (선더베이 C$782.90)</a>
+        <div class="src-meta">Western Producer / ICE Futures · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">7</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-canadian-canola-board-margin-index-close-dec-3/" target="_blank">ICE Canadian Canola Board Margin Index Close — Dec. 3</a>
+        <div class="src-meta">Western Producer / ICE Futures · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">8</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/ice-canadian-canola-board-margin-index-close-nov-27/" target="_blank">ICE Canadian Canola Board Margin Index Close – Nov. 27</a>
+        <div class="src-meta">Western Producer / ICE Futures · 2026-11-30</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">9</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/daily/ice-canola-weekly-trader-expects-canola-production-decline/" target="_blank">ICE Canola Weekly: Trader expects canola production decline</a>
+        <div class="src-meta">Western Producer / Glacier FarmMedia · 2026-12-02</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">10</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/markets/soybean-oil-futures-may-be-poised-for-rebound/" target="_blank">Soybean oil futures may be poised for rebound</a>
+        <div class="src-meta">Western Producer · 2026-12-03</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">11</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/daily/world-food-prices-fall-in-november-on-lower-sugar-cereals/" target="_blank">World food prices fall in November on lower sugar, cereals</a>
+        <div class="src-meta">Western Producer / Reuters · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">12</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/daily/statcan-cuts-canola-production-despite-record-harvested-area/" target="_blank">StatCan cuts canola production despite record harvested area</a>
+        <div class="src-meta">Western Producer / Glacier FarmMedia · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">13</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/statistics-canada-crop-production-report-2/" target="_blank">Statistics Canada Crop Production Report (전국 표)</a>
+        <div class="src-meta">Western Producer / Statistics Canada · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">14</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/statistics-canada-crop-production-report-prairie-provinces/" target="_blank">Statistics Canada Crop Production Report – Prairie Provinces (주별 표)</a>
+        <div class="src-meta">Western Producer / Statistics Canada · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">15</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/daily/harvested-acres-yields-cloud-canola-production-estimates/" target="_blank">Harvested acres, yields cloud canola production estimates (발표 전 예상 범위)</a>
+        <div class="src-meta">Western Producer / Glacier FarmMedia · 2026-12-02</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">16</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/market-update/canadian-grain-handling-summary-23/" target="_blank">Canadian Grain Handling Summary (17주차, 11/29 마감)</a>
+        <div class="src-meta">Western Producer / CGC · 2026-12-03</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">17</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/daily/china-buys-about-1-million-tons-of-u-s-soybeans-traders-say/" target="_blank">China buys about 1 million tons of U.S. soybeans, traders say</a>
+        <div class="src-meta">Western Producer / Reuters · 2026-11-30</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">18</div>
+      <div>
+        <a class="src-link" href="https://www.canada.ca/en/global-affairs/news/2026/12/minister-sidhu-announces-entry-into-force-of-canada-indonesia-comprehensive-economic-partnership-agreement-creating-new-opportunities-for-canadian-.html" target="_blank">Minister Sidhu announces entry into force of Canada-Indonesia CEPA</a>
+        <div class="src-meta">Global Affairs Canada · 2026-12-01</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">19</div>
+      <div>
+        <a class="src-link" href="https://www.cbc.ca/news/politics/india-s-modi-to-visit-canada-dec-11-12-as-countries-look-to-ink-free-trade-deal-9.7448191" target="_blank">India's Modi to visit Canada Dec. 11-12 as countries look to ink free trade deal</a>
+        <div class="src-meta">CBC News · 2026-12-04</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">20</div>
+      <div>
+        <a class="src-link" href="https://www.producer.com/daily/french-rapeseed-area-to-drop-to-860000-hectares-after-drought-growers-say/" target="_blank">French rapeseed area to drop to 860,000 hectares after drought, growers say</a>
+        <div class="src-meta">Western Producer / Reuters · 2026-12-01</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">21</div>
+      <div>
+        <a class="src-link" href="https://www.biobased-diesel.com/post/global-rapeseed-area-remains-at-record-level" target="_blank">Global rapeseed area remains at record level (IGC 첫 추정)</a>
+        <div class="src-meta">Biobased Diesel Daily / UFOP · 2026-11-30</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">22</div>
+      <div>
+        <a class="src-link" href="https://www.cbc.ca/news/politics/trump-carney-tariff-landing-zone-9.7447297" target="_blank">Carney says he sees a potential 'landing zone' for a trade deal with Trump</a>
+        <div class="src-meta">CBC News · 2026-12-03</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">23</div>
+      <div>
+        <a class="src-link" href="https://www.canada.ca/en/environment-climate-change/services/climate-change/net-zero-action/agenda.html" target="_blank">Canada's Net-Zero Action Agenda (CFR·바이오연료 인센티브 언급)</a>
+        <div class="src-meta">Environment and Climate Change Canada · 2026-12-03</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">24</div>
+      <div>
+        <a class="src-link" href="https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/index-eng.html" target="_blank">Canada Gazette, Part I, Vol. 160, No. 49 — Index (CFR 새 게재 없음 확인용)</a>
+        <div class="src-meta">Canada Gazette · 2026-12-05</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">25</div>
+      <div>
+        <a class="src-link" href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/index-eng.html" target="_blank">Canada Gazette, Part II, Vol. 160, No. 24 — Index (CFR 새 게재 없음 확인용)</a>
+        <div class="src-meta">Canada Gazette · 2026-12-02</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">26</div>
+      <div>
+        <a class="src-link" href="https://www.federalregister.gov/documents/2026/12/01/2026-24365/harvest-fuel-relief-program-payment-rates-for-title-i-commodities" target="_blank">Harvest Fuel Relief Program, Payment Rates for Title I Commodities (카놀라 US$7.47/에이커)</a>
+        <div class="src-meta">Federal Register / U.S. Department of Agriculture · 2026-12-01</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">27</div>
+      <div>
+        <a class="src-link" href="https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2026-11-30&amp;conditions%5Bpublication_date%5D%5Blte%5D=2026-12-07" target="_blank">Federal Register API 11/30~12/7 (45Z 규정 없음 확인용)</a>
+        <div class="src-meta">Federal Register · 2026-12-07 확인</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">28</div>
+      <div>
+        <a class="src-link" href="https://www.irs.gov/pub/irs-drop/n-26-70.pdf" target="_blank">IRS<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">20</sup> Notice 2026-70 (최신 번호 — 이후 새 고시 없음 확인용)</a>
+        <div class="src-meta">IRS · 2026-12-07 확인</div>
+      </div>
+    </div>
+    <div class="source-row">
+      <div class="src-num">29</div>
+      <div>
+        <a class="src-link" href="https://www.biobased-diesel.com/blog-feed.xml" target="_blank">Biobased Diesel Daily RSS (12/1~12/7 — 45Z 지침 없음 확인용)</a>
+        <div class="src-meta">Biobased Diesel Daily · 2026-12-07 확인</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 약자 풀이 ── -->
+<div class="abbr-box" style="background:#f8faf5;border:1px solid #dfe8d6;border-radius:10px;padding:12px 15px;margin:12px 0;font-size:12.5px;line-height:1.75;color:#3d3d3d;">
+  <div style="margin-bottom:4px;"><strong>약자 풀이</strong> — 본문 약자 옆 번호가 아래 번호입니다(영문 원래 이름 · 한글 뜻). 처음 나오는 곳에만 번호를 달았습니다.</div>
+    <div id="abbr-1"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">1</span><strong>ICE</strong> — Intercontinental Exchange · 인터콘티넨털 거래소(카놀라 선물이 거래되는 시장)</div>
+    <div id="abbr-2"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">2</span><strong>C$/t · US$ · ¢/lb</strong> — 캐나다 달러/톤 · 미국 달러 · 미국 센트/파운드(대두유 시세 단위)</div>
+    <div id="abbr-3"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">3</span><strong>AI</strong> — Artificial Intelligence · 인공지능(「AI 추론」= 이 리포트가 자료를 엮어 낸 판단)</div>
+    <div id="abbr-4"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">4</span><strong>CFR</strong> — Clean Fuel Regulations · 캐나다 청정연료규정</div>
+    <div id="abbr-5"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">5</span><strong>UCO</strong> — Used Cooking Oil · 폐식용유</div>
+    <div id="abbr-6"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">6</span><strong>bu/ac · ha · kg/ha</strong> — 부셸/에이커(곡물 단수 단위) · 헥타르(1만 m²) · 킬로그램/헥타르</div>
+    <div id="abbr-7"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">7</span><strong>CEPA</strong> — Comprehensive Economic Partnership Agreement · 포괄적 경제동반자협정</div>
+    <div id="abbr-8"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">8</span><strong>G20</strong> — Group of Twenty · 주요 20개국(정상회의)</div>
+    <div id="abbr-9"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">9</span><strong>EPA</strong> — Environmental Protection Agency · 미국 환경보호청</div>
+    <div id="abbr-10"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">10</span><strong>RFS</strong> — Renewable Fuel Standard · 미국 재생연료 혼합 의무 제도</div>
+    <div id="abbr-11"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">11</span><strong>RIN</strong> — Renewable Identification Number · 재생연료 식별번호(미국 재생연료 의무 이행 크레딧)</div>
+    <div id="abbr-12"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">12</span><strong>IGC</strong> — International Grains Council · 국제곡물이사회</div>
+    <div id="abbr-13"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">13</span><strong>FAO</strong> — Food and Agriculture Organization · 유엔 식량농업기구</div>
+    <div id="abbr-14"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">14</span><strong>CGC</strong> — Canadian Grain Commission · 캐나다 곡물위원회(수출 실적 주간 집계)</div>
+    <div id="abbr-15"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">15</span><strong>EU</strong> — European Union · 유럽연합</div>
+    <div id="abbr-16"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">16</span><strong>SK · MB · AB</strong> — Saskatchewan · 사스카추완주 / Manitoba · 매니토바주 / Alberta · 앨버타주</div>
+    <div id="abbr-17"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">17</span><strong>RSS · API · PDF</strong> — Really Simple Syndication · 뉴스 자동 구독 피드 / Application Programming Interface · 자동 조회 창구 / Portable Document Format · 문서 파일 형식</div>
+    <div id="abbr-18"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">18</span><strong>ISCC</strong> — International Sustainability and Carbon Certification · 국제 지속가능성·탄소 인증</div>
+    <div id="abbr-19"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">19</span><strong>FX</strong> — Foreign Exchange · 환율</div>
+    <div id="abbr-20"><span style="display:inline-block;min-width:22px;color:#4a6b3a;font-weight:700;">20</span><strong>IRS</strong> — Internal Revenue Service · 미국 국세청</div>
+</div>
+
+<div class="footer">Green Oil Inc. Internal Use Only &nbsp;·&nbsp; Powered by Claude AI &nbsp;·&nbsp; <a href="../index.html" style="color:#bbb;">← 인덱스</a></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPDF() {
+  const btn = document.getElementById('pdfBtnLabel');
+  // 라이브러리가 안 불러와졌거나(확장 프로그램·네트워크 차단) 생성이 실패·지연되면
+  // 버튼이 '생성 중...'에 멈추지 않도록 브라우저 인쇄 창(PDF로 저장)으로 넘긴다
+  let settled = false, timer = null;
+  const finish = (print) => { if (settled) return; settled = true; clearTimeout(timer); restore(); if (print) window.print(); };
+  const restore = () => { btn.textContent = 'PDF 저장'; };
+  if (typeof html2pdf !== 'function') { finish(true); return; }
+  btn.textContent = '생성 중...';
+  timer = setTimeout(() => finish(true), 45000);
+  const opt = {
+    margin: [8, 8, 8, 8], filename: 'GreenOil-Canola-2026-12-07.pdf',
+    image: { type: 'jpeg', quality: 0.92 },
+    html2canvas: { scale: 2, useCORS: true, logging: false },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+  try {
+    html2pdf().set(opt).from(document.body).save()
+      .then(() => finish(false))
+      .catch((e) => { console.error('PDF 생성 실패', e); finish(true); });
+  } catch (e) { console.error('PDF 생성 실패', e); finish(true); }
+}
+</script>
+</body>
+</html>
