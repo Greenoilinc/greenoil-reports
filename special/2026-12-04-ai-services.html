@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Green Oil 스페셜 리포트 No. 2 — 시중 AI 서비스 둘러보기</title>
+<style>
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: #f0f4f0;
+  color: #1c2e1c;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Report Switch Badge ── */
+.report-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.report-switch:hover { background: rgba(255,255,255,0.25); }
+.report-switch .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #fbbf24; flex-shrink: 0;
+}
+
+/* ── PDF Button ── */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.pdf-btn:hover { background: rgba(255,255,255,0.22); }
+.pdf-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Print styles ── */
+@media print {
+  .week-nav, .report-switch, .pdf-btn, .nav-dots { display: none !important; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: white; }
+  .container { padding: 0; }
+  .card { break-inside: avoid; }
+  a { text-decoration: none; color: inherit; }
+}
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #1a5c1a 0%, #2e8b2e 100%);
+  color: white;
+  padding: 18px 24px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.header-left h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 7px; }
+.header-left .sub { font-size: 11px; opacity: 0.75; margin-top: 3px; letter-spacing: 0.3px; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.updated-badge { font-size: 10px; opacity: 0.65; }
+
+/* ── Week Navigator ── */
+.week-nav {
+  background: white;
+  border-bottom: 1px solid #e0e8e0;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  background: none;
+  border: 1px solid #c8dcc8;
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e8b2e;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+.nav-btn:hover { background: #eaf4ea; border-color: #2e8b2e; }
+.nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+.nav-week-label { font-size: 14px; font-weight: 700; color: #1c2e1c; }
+.nav-week-sub { font-size: 10px; color: #999; }
+.nav-dots { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #d0e4d0; cursor: pointer; transition: background 0.15s;
+  display: block; text-decoration: none;
+}
+.nav-dot.active { background: #2e8b2e; }
+.nav-dot:hover { background: #7cb87c; }
+
+/* ── Container ── */
+.container { max-width: 920px; margin: 0 auto; padding: 18px 16px 32px; }
+
+/* ── Alert bar ── */
+/* ── One-line "Why" Summary (맨 위 한 줄 요약) ── */
+/* 방향 클래스: .up = 지표 상승(빨강) / .down = 지표 하락(파랑). 색을 직접 쓰지 말 것. */
+.why-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+.why-line.up   { border-color: #fecaca; border-left-color: #dc2626; background: linear-gradient(135deg, #fef2f2 0%, #fff7f7 100%); }
+.why-line.down { border-color: #bfdbfe; border-left-color: #1d4ed8; background: linear-gradient(135deg, #eff6ff 0%, #f7fbff 100%); }
+.why-move {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: white;
+  background: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.why-line.up   .why-move { background: #dc2626; }
+.why-line.down .why-move { background: #1d4ed8; }
+.why-text { font-size: 14px; line-height: 1.55; color: #1a2a4a; flex: 1; min-width: 240px; }
+.why-text strong { font-weight: 700; }
+.why-line.up   .why-text strong { color: #b91c1c; }
+.why-line.down .why-text strong { color: #1d4ed8; }
+@media (max-width: 560px) { .why-text { font-size: 13px; } }
+
+.alert-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  background: white; border-radius: 20px; padding: 5px 13px;
+  font-size: 11px; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.pill.red   { border-left: 3px solid #e53e3e; color: #c53030; }
+.pill.amber { border-left: 3px solid #d69e2e; color: #975a16; }
+.pill.green { border-left: 3px solid #38a169; color: #22543d; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.red   { background: #e53e3e; }
+.dot.amber { background: #d69e2e; }
+.dot.green { background: #38a169; }
+
+/* ── Card ── */
+.card { background: white; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card-header { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; padding-bottom: 10px; border-bottom: 1px solid #eaf2ea; }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.icon-summary { background: #edfaed; }
+.icon-canada  { background: #fff0f0; }
+.icon-export  { background: #eef2ff; }
+.icon-market  { background: #fff8ec; }
+.icon-risk    { background: #fff5f5; }
+.icon-sources { background: #f5f5f5; }
+.icon-prov    { background: #fff3e0; }
+.card-title { font-size: 14px; font-weight: 700; color: #1c2e1c; }
+.card-title span { font-size: 10px; font-weight: 400; color: #888; margin-left: 5px; }
+
+/* ── Two-col ── */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 620px) { .row2 { grid-template-columns: 1fr; } }
+
+/* ── Summary ── */
+.summary-list { list-style: none; }
+.summary-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid #f4f4f4; color: #2d3e2d; font-size: 13px; }
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before { content: '▸'; position: absolute; left: 0; top: 8px; color: #2e8b2e; font-size: 10px; }
+
+/* ── Sub-label ── */
+.sub-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #999; margin-bottom: 9px; }
+
+/* ── News item ── */
+.news-item { padding: 9px 0; border-bottom: 1px solid #f4f4f4; }
+.news-item:last-child { border-bottom: none; }
+a.news-item { text-decoration: none; color: inherit; display: block; border-radius: 7px; padding: 9px 8px; margin: 0 -8px; transition: background 0.15s; }
+a.news-item:hover { background: #edf6ed; }
+a.news-item .news-title::after { content: ' ↗'; font-size: 10px; color: #2e8b2e; opacity: 0.6; }
+.tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+.tag-cfr      { background: #e6f4ea; color: #137333; }
+.tag-carbon   { background: #e8f0fe; color: #1558d6; }
+.tag-prov     { background: #fce8e6; color: #c5221f; }
+.tag-prov-politics { background: #fce8e6; color: #c5221f; }
+.tag-eu       { background: #ede7f6; color: #5e35b1; }
+.tag-us       { background: #e8eaed; color: #3c4043; }
+.tag-market   { background: #fff3e0; color: #e65100; }
+.tag-cert     { background: #e0f7fa; color: #006064; }
+.tag-trade    { background: #fce4ec; color: #880e4f; }
+.tag-politics { background: #e8eaf6; color: #283593; }
+.news-title { font-size: 12px; font-weight: 600; color: #1c2e1c; margin-bottom: 2px; }
+.news-body  { font-size: 11px; color: #5a6e5a; line-height: 1.5; }
+
+/* ── Risk radar ── */
+.risk-grid { display: flex; flex-direction: column; gap: 10px; }
+.risk-col { border-radius: 9px; padding: 12px 16px; }
+.risk-col.red   { background: #fff5f5; border: 1px solid #fed7d7; }
+.risk-col.amber { background: #fffbf0; border: 1px solid #fefcbf; }
+.risk-col.green { background: #f0fff4; border: 1px solid #c6f6d5; }
+.risk-col-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.risk-col.red   .risk-col-title { color: #c53030; }
+.risk-col.amber .risk-col-title { color: #975a16; }
+.risk-col.green .risk-col-title { color: #22543d; }
+.risk-entry { font-size: 12px; color: #4a5568; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; }
+.risk-entry:last-child { border-bottom: none; }
+
+/* ── Sources ── */
+.source-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f4f4f4; align-items: flex-start; }
+.source-row:last-child { border-bottom: none; }
+.src-num { width: 20px; height: 20px; flex-shrink: 0; background: #eaf2ea; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #2e8b2e; margin-top: 1px; }
+.src-link { font-size: 12px; font-weight: 600; color: #1a6b3c; text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+.src-meta { font-size: 10px; color: #aaa; margin-top: 1px; }
+
+/* ── Empty ── */
+.empty { background: #f9f9f9; border-radius: 7px; padding: 14px; text-align: center; color: #bbb; font-size: 12px; font-style: italic; }
+
+/* ── Footer ── */
+.footer { text-align: center; font-size: 10px; color: #bbb; padding: 8px 0 4px; letter-spacing: 0.2px; }
+
+/* ── 10/14 작성 기준: 근거 표시·개정 상자·표 ── */
+.lb { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:4px; vertical-align:1px; white-space:nowrap; }
+.lb-fact { background:#e6f4ea; color:#137333; } .lb-prop { background:#e8f0fe; color:#1558d6; }
+.lb-ind { background:#fff3e0; color:#b45309; } .lb-anal { background:#f3e8ff; color:#6b21a8; } .lb-ai { background:#eef0f3; color:#475569; }
+.legend { font-size:11px; color:#5a6e5a; margin:0 0 12px; line-height:1.9; }
+.upd-box { background:#fffbeb; border:1px solid #fde68a; border-left:5px solid #d97706; border-radius:10px; padding:12px 15px; margin-bottom:12px; }
+.upd-title { font-weight:800; font-size:13px; color:#92400e; margin-bottom:4px; } .upd-body { font-size:12px; color:#4a3b14; line-height:1.65; }
+.upd-body a, .kv a, .item a, .short a { color:#1a6b3c; }
+ol.judge, ol.chg { margin:0 0 12px 18px; font-size:13px; color:#2d3e2d; } ol.judge li, ol.chg li { padding:4px 0; line-height:1.6; }
+table.act, table.kv { width:100%; border-collapse:collapse; font-size:12px; } .act th, .act td, .kv th, .kv td { border-bottom:1px solid #eef2ee; padding:8px 7px; vertical-align:top; text-align:left; line-height:1.6; }
+.act th { font-size:10.5px; color:#667; background:#f7faf7; } .kv th { width:96px; color:#2d3e2d; font-size:11.5px; white-space:nowrap; }
+.act.plan td:nth-child(2), .act.plan td:nth-child(3) { white-space:nowrap; }
+.act.review td:nth-child(1) { width:32%; } .act.review td:nth-child(2) { width:13%; white-space:nowrap; }
+@media (max-width:640px){ .act.plan td:nth-child(2), .act.plan td:nth-child(3), .act.review td:nth-child(2){ white-space:normal; } .kv th{ white-space:normal; width:70px; } }
+.note { font-size:11px; color:#777; margin-top:8px; line-height:1.6; }
+.item { padding:10px 0; border-bottom:1px solid #f1f1f1; } .item:last-child{ border-bottom:none; }
+.item-h { font-weight:700; font-size:12.5px; color:#1c2e1c; margin-bottom:4px; } .item p { font-size:12px; color:#4a5568; line-height:1.65; margin:4px 0; }
+ul.short { list-style:none; font-size:12px; color:#4a5568; } ul.short li { padding:6px 0; border-bottom:1px solid #f4f4f4; line-height:1.65; } ul.short li:last-child{ border-bottom:none; }
+.card { overflow-x:auto; }
+</style>
+<style>
+table.act th, table.act td { border:1px solid #e5ece5; padding:6px 8px; text-align:left; vertical-align:top; }
+table.act th { background:#f3f8f3; font-weight:700; color:#2d3e2d; }
+table.act a { color:#1a6b3c; }
+details ul.short { margin-top:4px; }
+@media (max-width:640px){ table.act { font-size:11px; } table.act th, table.act td { padding:4px 5px; } }
+@media print { details > *:not(summary) { display:block !important; } }
+.sp { font-size:12.5px; color:#3d4a3d; line-height:1.75; margin:6px 0; }
+.sp a, ul.short a { color:#1a6b3c; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <h1>🌿 Green Oil Inc.</h1>
+    <div class="sub">스페셜 리포트 · Special Report No. 2</div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pdf-btn" onclick="downloadPDF()">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="13" width="12" height="8" rx="1"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/></svg>
+        <span id="pdfBtnLabel">PDF 저장</span>
+      </button>
+      <a class="report-switch" href="../index.html">&#8592; 인덱스</a>
+    </div>
+    <div class="updated-badge">작성: 2026.12.04</div>
+  </div>
+</div>
+
+<div class="week-nav">
+  <span></span>
+  <div class="nav-center">
+    <div class="nav-week-label">시중 AI 서비스 둘러보기</div>
+    <div class="nav-week-sub">6개 분야 · 2026.12.04 기준 · 가격은 월결제(USD, 세금 제외)</div>
+  </div>
+  <span></span>
+</div>
+
+<div class="container">
+<div class="legend">2026년 12월 4일 기준 · 모든 가격은 월결제 기준 (USD<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-2" style="color:#6b7f6b;text-decoration:none;">2</a></sup>, 세금 제외)</div>
+<div class="card" style="border-left:5px solid #2e8b2e;"><div class="card-header"><div class="card-icon icon-summary">🧭</div><div class="card-title">작성 배경 <span>목적 · 만들어진 과정 · 조사 방법과 한계</span></div></div><div class="item-h">목적</div><p class="sp">회사의 AI<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-1" style="color:#6b7f6b;text-decoration:none;">1</a></sup> 전환, 업무 자동화, 업무 효율화에 쓸 수 있는 서비스를 고르기 위한 기초 자료입니다. 이 리포트는 「도입 결정」보다 한 단계 앞선 <strong>소비자 관점의 개요</strong>로, 「시중에 이런 서비스들이 있고 가격은 이 정도다」를 한눈에 파악하는 것이 목적입니다.</p><div class="item-h">만들어진 과정</div><ul class="short"><li><strong>11월 5일</strong> — 사내 도입 검토 보고서에서 시작했습니다. 범용 어시스턴트·자동화·인사·재무·공장·물류·코딩 5개 분야를 조사해 추천 조합·예산 시나리오·단계별 로드맵을 담았습니다(내부 문서로 별도 보관).</li><li><strong>11월 10일</strong> — 도입 판단 없이 서비스를 둘러보는 이 개요를 따로 만들었습니다. 모든 가격은 월결제 기준으로 적었습니다.</li><li><strong>11월 26일 · 12월 4일</strong> — 두 차례 다시 조사해 신규 서비스와 가격 변경을 각 표에 반영했습니다.</li><li><strong>12월 4일</strong> — 서비스별 유료 요금제를 단계별로 펼친 「유료 요금제 상세」 표를 넣었습니다.</li></ul><div class="item-h">조사 방법과 한계</div><ul class="short"><li>가격과 기능은 각 회사의 공식 가격 페이지·릴리스 노트·IT 매체 기사를 직접 찾아 확인했고, 출처는 맨 아래에 링크로 달았습니다.</li><li>가격은 미국 달러, 세금 제외 기준입니다. 캐나다 달러 가격은 결제 화면에서 다시 확인해야 합니다.</li><li>AI 서비스 가격은 몇 주 단위로 바뀌므로, 이 리포트는 <strong>2026년 12월 4일 시점의 스냅샷</strong>입니다.</li></ul></div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">🗺️</div><div class="card-title">한눈에 보기</div></div>
+<p class="sp">시중 AI 서비스는 크게 6개 분야로 나뉩니다. 가장 널리 쓰이는 대화형 어시스턴트는 모두 무료 요금제가 있고, 유료는 월 $20 안팎입니다.</p>
+<figure style="margin:8px 0 12px;"><svg viewBox="0 0 760 452" role="img" aria-label="AI 서비스는 6개 분야, 대부분 무료로 시작 가능" font-size="13" style="width:100%;height:auto;display:block;font-family:inherit;">
+<text x="24" y="34" font-size="15" font-weight="600" fill="#1c2e1c">AI 서비스는 6개 분야, 대부분 무료로 시작 가능</text>
+<g><rect x="24" y="60" width="348" height="112" rx="8" fill="none" stroke="#9fb59f" stroke-width="1.25"/><text x="40" y="88" font-size="15" font-weight="600" fill="#1c2e1c">대화형 AI 어시스턴트</text><text x="40" y="110" font-size="11.5" fill="#6b7f6b">질문·글쓰기·분석 만능 비서 · 개인 월 $0~20</text><text x="40" y="136" fill="#1c2e1c">ChatGPT · Claude · Gemini</text><text x="40" y="156" fill="#1c2e1c">Microsoft Copilot · Perplexity</text></g>
+<g><rect x="388" y="60" width="348" height="112" rx="8" fill="none" stroke="#9fb59f" stroke-width="1.25"/><text x="404" y="88" font-size="15" font-weight="600" fill="#1c2e1c">회의·문서·리서치</text><text x="404" y="110" font-size="11.5" fill="#6b7f6b">회의록 자동 작성, 문서 요약 · 월 $0~30</text><text x="404" y="136" fill="#1c2e1c">Fathom · Fireflies · Otter</text><text x="404" y="156" fill="#1c2e1c">NotebookLM · Gemini in Meet</text></g>
+<g><rect x="24" y="188" width="348" height="112" rx="8" fill="none" stroke="#9fb59f" stroke-width="1.25"/><text x="40" y="216" font-size="15" font-weight="600" fill="#1c2e1c">이미지·영상·디자인</text><text x="40" y="238" font-size="11.5" fill="#6b7f6b">문장으로 그림·영상 만들기 · 월 $0~60</text><text x="40" y="264" fill="#1c2e1c">Canva · Midjourney</text><text x="40" y="284" fill="#1c2e1c">ChatGPT 이미지 · Google Flow</text></g>
+<g><rect x="388" y="188" width="348" height="112" rx="8" fill="none" stroke="#9fb59f" stroke-width="1.25"/><text x="404" y="216" font-size="15" font-weight="600" fill="#1c2e1c">업무 자동화·에이전트</text><text x="404" y="238" font-size="11.5" fill="#6b7f6b">반복 작업 자동 실행 · 월 $0~100 이상</text><text x="404" y="264" fill="#1c2e1c">Workspace Studio · Zapier</text><text x="404" y="284" fill="#1c2e1c">Make · n8n · Claude Cowork</text></g>
+<g><rect x="24" y="316" width="348" height="112" rx="8" fill="none" stroke="#9fb59f" stroke-width="1.25"/><text x="40" y="344" font-size="15" font-weight="600" fill="#1c2e1c">코딩 도구</text><text x="40" y="366" font-size="11.5" fill="#6b7f6b">코드 작성·수정 에이전트 · 월 $10~20</text><text x="40" y="392" fill="#1c2e1c">Claude Code · OpenAI Codex</text><text x="40" y="412" fill="#1c2e1c">GitHub Copilot · Cursor</text></g>
+<g><rect x="388" y="316" width="348" height="112" rx="8" fill="none" stroke="#9fb59f" stroke-width="1.25"/><text x="404" y="344" font-size="15" font-weight="600" fill="#1c2e1c">산업·백오피스 특화</text><text x="404" y="366" font-size="11.5" fill="#6b7f6b">회계·HR·설비·원료 추적 · 견적 위주</text><text x="404" y="392" fill="#1c2e1c">Dext · ADP Assist</text><text x="404" y="412" fill="#1c2e1c">Tractian · Augury · Bioledger</text></g>
+</svg>
+<figcaption style="font-size:11px;color:#777;text-align:center;margin-top:4px;">AI 서비스 지도 · 6개 분야</figcaption></figure>
+<p class="sp">각 분야의 서비스별 월결제 가격과 특징은 아래 표에 정리했습니다.</p>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">💬</div><div class="card-title">대화형 AI 어시스턴트</div></div>
+<p class="sp">질문하고, 글을 쓰고, 파일을 분석하는 "만능 비서"형 서비스입니다. 주요 5개 모두 무료로 써볼 수 있고, 일반 유료 요금제는 월 $20 안팎으로 가격대가 거의 같습니다.</p>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>서비스</th><th>회사</th><th>무료</th><th>개인 유료 (월)</th><th>고사용량 (월)</th><th>팀·회사용 (인/월)</th><th>이런 점이 특징</th></tr><tr><td><a href="https://gptprompts.ai/ai-pricing/chatgpt-pricing" target="_blank" rel="noopener noreferrer">ChatGPT</a></td><td>OpenAI</td><td>있음</td><td>Go $8, Plus $20</td><td>Pro $100 / $200 / $500</td><td>Business $25 (2명 이상)</td><td>가장 많이 쓰이는 서비스. 최신 모델 GPT<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-3" style="color:#6b7f6b;text-decoration:none;">3</a></sup>-6.2. 이미지 생성, 음성 대화, 맞춤형 GPT, 페이지·슬라이드 작성(Space), 먼저 할 일을 챙겨 주는 비서 Dots(Plus로 확대)</td></tr><tr><td><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude</a></td><td>Anthropic</td><td>있음</td><td>Pro $20</td><td>Max $100, Ultra $200</td><td>Team $25 / Premium $125 (2~150명)</td><td>긴 문서 읽기·글쓰기·분석에 강함. 문서·슬라이드·시트 작성, 코딩 도구(Claude Code) 포함. 회의에 참여해 할 일을 정리하는 Claude Meetings(팀용 베타)</td></tr><tr><td><a href="https://techcabal.com/2026/06/05/google-ai-subscription-plans-explained/" target="_blank" rel="noopener noreferrer">Gemini</a></td><td>Google</td><td>있음</td><td>AI Plus $4.99 (Flash 모델만), AI Pro $19.99 (저장공간 5TB 포함)</td><td>AI Ultra $99.99 / $199.99</td><td>Workspace 요금제에 포함 (Starter $8.40~, Standard $16.80)</td><td>Gmail·Docs·YouTube 등 Google 서비스와 연결. 영상 생성. Gmail 요약·초안 작성은 18세 이상 모든 Workspace 사용자에게 제공</td></tr><tr><td><a href="https://www.aipricing.guru/subscriptions/microsoft-365-pro/" target="_blank" rel="noopener noreferrer">Microsoft Copilot</a></td><td>Microsoft</td><td>있음</td><td>M365<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-4" style="color:#6b7f6b;text-decoration:none;">4</a></sup> Personal $9.99, Premium $19.99 (Office 앱 포함)</td><td>M365 Pro $99.99</td><td>Copilot Business $25.20 (12월 1일부터 M365 없이 단독 구매 가능, Google Drive·Calendar 등 Google Workspace 데이터와 연결)</td><td>Word·Excel·PowerPoint·Outlook 안에서 바로 사용. 자율 작업(Autopilot 등)은 사용량만큼 별도 과금</td></tr><tr><td><a href="https://www.cloudzero.com/blog/perplexity-pricing" target="_blank" rel="noopener noreferrer">Perplexity</a></td><td>Perplexity</td><td>있음</td><td>Pro $20</td><td>Max $200</td><td>Enterprise Pro $40</td><td>AI 검색 엔진. 답변마다 출처 링크를 달아줌. 여러 회사 모델을 골라 사용. Max에는 상시 업무를 맡는 AI 에이전트(Teammates) 포함</td></tr></table></div>
+<p class="sp"><strong>알아두면 좋은 점</strong></p>
+<ul class="short"><li><strong>무료로 충분한 경우도 많습니다</strong>: 가벼운 질문·번역·이메일 초안 정도는 무료 요금제로 가능합니다. 유료는 사용량 한도, 최신 모델, 파일 분석·리서치 기능이 늘어납니다.</li><li><strong>개인용과 회사용의 차이</strong>: 가격은 비슷하지만 회사용(Business·Team)은 관리자 기능, SSO<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-5" style="color:#6b7f6b;text-decoration:none;">5</a></sup>, "입력한 데이터를 AI 학습에 쓰지 않음"이 기본으로 들어갑니다.</li><li><strong>월결제 vs 연결제</strong>: 대부분 연결제로 바꾸면 15~20% 저렴합니다(예: ChatGPT Business 월 $25 → 연결제 시 월 $20).</li></ul>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">💳</div><div class="card-title">유료 요금제 상세</div></div>
+<p class="sp">같은 "월 $20"이라도 사용량 한도와 포함 기능이 다릅니다. 요금제별 월결제 가격과 포함 내용을 서비스마다 정리했습니다(괄호 안은 연결제 시 월 환산 가격).</p>
+<div class="item-h" style="margin-top:10px;">ChatGPT</div>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>요금제</th><th>월 가격</th><th>포함 내용</th></tr><tr><td>Go</td><td>$8</td><td>무료보다 높은 사용량, 기본 모델 위주</td></tr><tr><td>Plus</td><td>$20</td><td>최신 모델(GPT-6.2), 심층 리서치 월 10회 + 간이 25회 내외, 코딩 에이전트 Codex, Space(페이지·슬라이드), Dots</td></tr><tr><td>Pro 100</td><td>$100</td><td>Plus의 약 5배 사용량, 매월 OpenAI API<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-6" style="color:#6b7f6b;text-decoration:none;">6</a></sup> 크레딧 $100</td></tr><tr><td>Pro 200</td><td>$200</td><td>Plus의 약 20배 사용량, Codex 초고속 모드, API 크레딧 $200</td></tr><tr><td>Pro 500</td><td>$500</td><td>가장 높은 사용량, 초고속 모드 전체, API 크레딧 $500</td></tr><tr><td>Business</td><td>$25/인 ($20)</td><td>2명 이상, 관리자 기능·SSO, 데이터 학습 안 함</td></tr><tr><td>Enterprise</td><td>견적 (약 $60/인 추정)</td><td>대규모 조직, 조직 단위 보안·통제</td></tr></table></div>
+<div class="item-h" style="margin-top:10px;">Claude</div>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>요금제</th><th>월 가격</th><th>포함 내용</th></tr><tr><td>Pro</td><td>$20 ($17)</td><td>무료보다 많은 사용량, Claude Code, 리서치, 프로젝트, Chrome·Microsoft 365 연동</td></tr><tr><td>Max</td><td>$100</td><td>Pro의 5배 사용량, 최상위 모델 Fable을 주간 한도의 절반까지, API 크레딧 $100, 혼잡 시간 우선 사용</td></tr><tr><td>Ultra</td><td>$200</td><td>5시간 한도 없음(인증 계정), 주간 Pro의 10배, API 크레딧 $200</td></tr><tr><td>Team Standard</td><td>$25/인 ($20)</td><td>2~150명, Pro보다 많은 사용량, SSO·중앙 관리, Claude Meetings(베타), Claude for Manufacturing 등 플러그인, 데이터 학습 안 함</td></tr><tr><td>Team Premium</td><td>$125/인 ($100)</td><td>Standard의 5배 사용량, Fable 사용 가능. Standard와 섞어서 배정 가능</td></tr><tr><td>Enterprise</td><td>$20/인 + 사용량 (연결제, 20명 이상)</td><td>사용량만큼 API 요금으로 과금, 감사 로그·SCIM<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-7" style="color:#6b7f6b;text-decoration:none;">7</a></sup>·데이터 보존 설정</td></tr></table></div>
+<div class="item-h" style="margin-top:10px;">Google Gemini</div>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>요금제</th><th>월 가격</th><th>포함 내용</th></tr><tr><td>AI Plus</td><td>$4.99</td><td>Flash 모델만, 저장공간 400GB</td></tr><tr><td>AI Pro</td><td>$19.99</td><td>Pro 모델, 무료의 4배 사용량, 저장공간 5TB, YouTube Premium Lite, Google Cloud 크레딧 월 $10</td></tr><tr><td>AI Pro 10TB</td><td>$49.99</td><td>AI Pro + 저장공간 10TB</td></tr><tr><td>AI Ultra 5x</td><td>$99.99</td><td>Pro의 5배 사용량, 저장공간 20TB, YouTube Premium Family</td></tr><tr><td>AI Ultra 20x</td><td>$199.99</td><td>Pro의 20배 사용량, 저장공간 30TB, YouTube Premium Family</td></tr><tr><td>Workspace Business Starter</td><td>$8.40/인</td><td>회사 이메일 + Gmail 안의 Gemini, Gemini 채팅 앱</td></tr><tr><td>Workspace Business Standard</td><td>$16.80/인</td><td>Docs·Sheets·Meet 안의 Gemini, 회의 녹화, NotebookLM 확장</td></tr><tr><td>Workspace Business Plus</td><td>$26.40/인</td><td>Standard + 보안·보관(Vault) 강화</td></tr></table></div>
+<div class="item-h" style="margin-top:10px;">Microsoft Copilot</div>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>요금제</th><th>월 가격</th><th>포함 내용</th></tr><tr><td>Microsoft 365 Personal</td><td>$9.99</td><td>Office 앱 + Copilot 월 60크레딧 (1명)</td></tr><tr><td>Microsoft 365 Family</td><td>$12.99</td><td>Office 앱 최대 6명, Copilot은 구독자 본인만</td></tr><tr><td>Microsoft 365 Premium</td><td>$19.99</td><td>Office 앱 + 개인용 최대 Copilot 사용량</td></tr><tr><td>Microsoft 365 Pro</td><td>$99.99 (월결제만)</td><td>개인용 최고 사용량</td></tr><tr><td>Copilot Business</td><td>$25.20/인 ($21, 12월 31일까지 프로모션 $18)</td><td>300명 이하, M365 없이도 구매 가능, Word·Excel·PowerPoint in Copilot, Google Workspace 데이터 연결</td></tr><tr><td>Microsoft 365 Copilot</td><td>$30/인 (연결제)</td><td>300명 초과 기업용</td></tr><tr><td>Copilot Credits</td><td>1크레딧 약 $0.01</td><td>자율 작업(Cowork·Code·Autopilot)은 사용량만큼 추가 과금</td></tr></table></div>
+<div class="item-h" style="margin-top:10px;">Perplexity</div>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>요금제</th><th>월 가격</th><th>포함 내용</th></tr><tr><td>Education Pro</td><td>$10</td><td>학생 인증 시 Pro 기능</td></tr><tr><td>Pro</td><td>$20 ($16.67)</td><td>무제한 Pro 검색, 심층 리서치, 여러 회사 최신 모델 선택, 파일 업로드</td></tr><tr><td>Max</td><td>$200</td><td>Computer 에이전트 월 10,000크레딧, 상시 업무 에이전트 Teammates, Multiagent</td></tr><tr><td>Enterprise Pro</td><td>$40/인</td><td>팀 공유 공간, SSO, 데이터 학습 안 함</td></tr><tr><td>Enterprise Max</td><td>$325/인</td><td>Enterprise Pro + Max 수준 사용량</td></tr></table></div>
+<div class="item-h" style="margin-top:10px;">코딩 도구</div>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>서비스</th><th>요금제</th><th>월 가격</th><th>포함 내용</th></tr><tr><td>GitHub Copilot</td><td>Pro</td><td>$10</td><td>자동완성 무제한, AI 크레딧 1,500개($15어치)</td></tr><tr><td>GitHub Copilot</td><td>Pro+</td><td>$39</td><td>AI 크레딧 7,000개($70어치), 상위 모델</td></tr><tr><td>GitHub Copilot</td><td>Max</td><td>$100</td><td>AI 크레딧 20,000개($200어치), 우선 사용</td></tr><tr><td>GitHub Copilot</td><td>Business / Enterprise</td><td>$19 / $39 (인당)</td><td>인당 크레딧 1,900 / 3,900개, 관리자 정책</td></tr><tr><td>Cursor</td><td>Plus</td><td>$8</td><td>Grok 모델만</td></tr><tr><td>Cursor</td><td>Premium</td><td>$30</td><td>Plus의 4배 사용량, 다른 회사 모델 사용 가능</td></tr><tr><td>Cursor</td><td>Super / Ultra</td><td>$100 / $200</td><td>Plus의 15배 / 50배 사용량</td></tr><tr><td>Cursor</td><td>Teams</td><td>$30/인부터</td><td>팀 관리</td></tr></table></div>
+<p class="sp"><em>사용량 배수와 크레딧은 공급사 발표 기준이며, 실제 한도는 쓰는 모델과 작업 크기에 따라 달라집니다.</em></p>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">📝</div><div class="card-title">회의·문서·리서치</div></div>
+<p class="sp">화상회의에 들어와 대화를 받아 적고 요약해 주는 "AI 회의 비서"가 가장 체감이 큰 분야입니다. 대부분 무료 요금제가 있고, 유료는 월 $17~30입니다.</p>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>서비스</th><th>무료</th><th>유료 (월결제)</th><th>이런 점이 특징</th></tr><tr><td><a href="https://meetingnotes.com/blog/otter-ai-alternatives" target="_blank" rel="noopener noreferrer">Fathom</a></td><td>녹음·받아쓰기 무제한, AI 요약 월 5회</td><td>Premium $20, Business $34</td><td>무료 요금제가 가장 넉넉함. Zoom·Google Meet·Teams 지원. 2026년 9월 Superhuman이 <a href="https://tech-insider.org/ca/ai-transcription-otter-vs-fireflies-vs-fathom-whisper-canada-2026/" target="_blank" rel="noopener noreferrer">인수</a></td></tr><tr><td><a href="https://www.claap.io/blog/fireflies-pricing" target="_blank" rel="noopener noreferrer">Fireflies</a></td><td>있음 (저장 800분)</td><td>Pro $18, Business $29</td><td>회의 내용을 CRM<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-8" style="color:#6b7f6b;text-decoration:none;">8</a></sup>·업무 도구로 자동 전송. 팀 단위 사용에 강함</td></tr><tr><td><a href="https://www.castmagic.io/de/blog/fireflies-alternatives" target="_blank" rel="noopener noreferrer">Otter</a></td><td>있음 (분량 제한)</td><td>Pro $16.99, Business $30</td><td>회의 중 실시간 받아쓰기·화자 구분. 17개 언어 지원</td></tr><tr><td>Gemini in Google Meet</td><td>Workspace 요금제에 따라 포함</td><td>Workspace Standard $16.80부터</td><td>별도 프로그램 없이 Meet 회의록 자동 작성</td></tr><tr><td>NotebookLM (Google)</td><td>있음</td><td>Google AI Pro·Workspace에 포함</td><td>내가 올린 PDF<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-9" style="color:#6b7f6b;text-decoration:none;">9</a></sup>·문서만 근거로 답변. 문서를 팟캐스트식 음성 요약으로 변환</td></tr><tr><td>ChatGPT·Claude·Perplexity의 리서치 기능</td><td>일부 제한</td><td>위 어시스턴트 유료 요금제에 포함</td><td>수십 개 웹페이지를 찾아 읽고 출처 달린 보고서 작성</td></tr><tr><td>Granola</td><td>확인 필요</td><td>Business $14</td><td>회의에 봇이 들어오지 않고 내 컴퓨터 오디오로 기록. 2026년 11월 기준 기업 유료 구매 비중 1위</td></tr></table></div>
+<p class="sp"><strong>참고</strong>: 회의 녹음 서비스는 참석자 동의가 필요합니다. 외부 거래처와의 회의에서는 녹음 사실을 미리 알리는 것이 일반적입니다.</p>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">🎨</div><div class="card-title">이미지·영상·디자인</div></div>
+<p class="sp">문장으로 설명하면 그림·포스터·영상을 만들어 주는 서비스입니다. 회사 홍보물, SNS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-10" style="color:#6b7f6b;text-decoration:none;">10</a></sup> 게시물, 발표 자료 이미지에 바로 쓸 수 있습니다.</p>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>서비스</th><th>무료</th><th>유료 (월결제)</th><th>이런 점이 특징</th></tr><tr><td><a href="https://aiproductivity.ai/blog/canva-pricing/" target="_blank" rel="noopener noreferrer">Canva</a></td><td>있음 (AI 사용량 제한)</td><td>Pro 약 $15, Business 약 $20/인</td><td>디자인 템플릿 + AI 이미지 생성·배경 제거. 비전문가가 쓰기 가장 쉬움. AI 기능 끄기 가능, ChatGPT·Claude 안에서 Canva 디자인 편집</td></tr><tr><td><a href="https://gptprompts.ai/midjourney-pricing" target="_blank" rel="noopener noreferrer">Midjourney</a></td><td>없음</td><td>Basic $10, Standard $30, Pro $60, Mega $120</td><td>이미지 품질이 가장 높은 편. 사진·일러스트 스타일</td></tr><tr><td>ChatGPT 이미지 생성</td><td>일부</td><td>ChatGPT 유료 요금제에 포함</td><td>대화하면서 이미지 수정 가능</td></tr><tr><td>Gemini (Google Flow 등)</td><td>일부</td><td>Google AI Pro $19.99부터</td><td>이미지·짧은 영상 생성. 상위 요금제일수록 생성량 증가</td></tr></table></div>
+<p class="sp"><strong>참고</strong>: Canva는 지역과 시점에 따라 월결제 가격이 $15~18로 다르게 표시되므로 결제 화면에서 확인이 필요합니다.</p>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">⚙️</div><div class="card-title">업무 자동화·AI 에이전트</div></div>
+<p class="sp">"이메일이 오면 내용을 뽑아 시트에 적고 담당자에게 알림"처럼 반복 작업을 자동으로 돌려주는 서비스입니다. 최근에는 규칙만 따르는 것을 넘어 AI가 내용을 이해하고 판단하는 "에이전트"형이 늘고 있습니다.</p>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>서비스</th><th>무료</th><th>유료 (월)</th><th>이런 점이 특징</th></tr><tr><td><a href="https://workspaceupdates.googleblog.com/2025/12/workspace-studio.html?hl=en_IN" target="_blank" rel="noopener noreferrer">Google Workspace Studio</a></td><td>Workspace 요금제에 포함</td><td>별도 비용 없음</td><td>"매주 금요일 트래커 업데이트 알림"처럼 말로 설명하면 Gemini가 자동화를 만들어 줌. Gmail·Drive·Sheets 안에서 동작. 팀 규칙·템플릿을 저장해 반복 적용하는 skills 지원</td></tr><tr><td><a href="https://toolradar-site.pages.dev/zapier-vs-make-vs-n8n-2026-best-workflow-automation" target="_blank" rel="noopener noreferrer">Zapier</a></td><td>있음 (월 100건)</td><td>Team $103.50 (월결제, 2,000건)</td><td>8,000개 이상 앱 연결. 가장 쉽지만 사용량이 늘면 비쌈. Claude·ChatGPT 안에서 AI가 자동화를 직접 만들어 배포하는 기능 공개 베타(12월), 12월 한 달간 무료 계정에 Professional 체험 제공</td></tr><tr><td><a href="https://cut-the-saas.com/guides/make-vs-zapier-vs-n8n" target="_blank" rel="noopener noreferrer">Make</a></td><td>있음</td><td>같은 작업량 기준 Zapier보다 4~15배 저렴</td><td>순서도처럼 그려서 만드는 방식. 유료 요금제에 AI 에이전트 포함</td></tr><tr><td><a href="https://insiderai.it.com/blog/zapier-vs-make-vs-n8n" target="_blank" rel="noopener noreferrer">n8n</a></td><td>직접 설치 시 무료</td><td>Cloud Starter $20</td><td>오픈소스. 데이터를 회사 서버에 둘 수 있음. 설정에 기술 지식 필요</td></tr><tr><td>Claude Cowork·ChatGPT agent</td><td>일부</td><td>어시스턴트 유료 요금제에 포함</td><td>웹사이트 조작, 파일 정리, 보고서 작성 같은 여러 단계 작업을 AI가 대신 수행</td></tr></table></div>
+<p class="sp"><strong>참고</strong>: Zapier·Make는 월결제 가격이 작업량 구간마다 달라, 정확한 금액은 예상 사용량을 넣어 확인해야 합니다.</p>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">💻</div><div class="card-title">코딩 도구</div></div>
+<p class="sp">개발자가 쓰는 AI로, 자동완성 수준에서 "이 기능 만들어 줘" 하면 여러 파일을 직접 고치는 에이전트 수준까지 있습니다. ChatGPT·Claude 유료 요금제에는 코딩 에이전트가 이미 들어 있습니다.</p>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>서비스</th><th>무료</th><th>유료 (월)</th><th>이런 점이 특징</th></tr><tr><td><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude Code</a></td><td>없음</td><td>Claude Pro $20부터 포함, 많이 쓰면 Max $100 / Ultra $200</td><td>터미널·데스크톱에서 동작하는 자율 코딩 에이전트</td></tr><tr><td><a href="https://aicomparison.ai/github-copilot-alternatives/" target="_blank" rel="noopener noreferrer">OpenAI Codex</a></td><td>일부</td><td>ChatGPT 유료 요금제에 포함</td><td>앱·CLI<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-11" style="color:#6b7f6b;text-decoration:none;">11</a></sup>·클라우드·VS Code에서 사용</td></tr><tr><td><a href="https://www.morphllm.com/comparisons/cursor-vs-copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot</a></td><td>있음 (제한)</td><td>Pro $10, Pro+ $39, Max $100, Business $19/인</td><td>대부분의 코드 편집기에서 자동완성 + 에이전트 모드. 가장 저렴</td></tr><tr><td><a href="https://www.morphllm.com/comparisons/cursor-vs-copilot" target="_blank" rel="noopener noreferrer">Cursor</a></td><td>있음 (제한)</td><td>Plus $8 (Grok 모델만), Premium $30, Super $100, Ultra $200</td><td>AI 중심으로 만든 코드 편집기</td></tr></table></div>
+<p class="sp">개발자가 아니어도 Claude·ChatGPT에게 "엑셀 매크로 만들어 줘", "Google Sheets 자동화 스크립트 써 줘"처럼 요청해 간단한 업무용 코드를 받을 수 있습니다.</p>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">🏭</div><div class="card-title">산업·백오피스 특화</div></div>
+<p class="sp">특정 업무에 맞춰 AI를 넣은 전문 서비스입니다. 범용 AI보다 비싸거나 견적제인 경우가 많지만, 해당 업무에서는 바로 효과가 납니다.</p>
+<div style="overflow-x:auto;margin:8px 0 12px;"><table class="act"><tr><th>분야</th><th>서비스</th><th>가격 (월)</th><th>무엇을 해 주나</th></tr><tr><td>영수증·인보이스</td><td><a href="https://toolradar.com/tools/dext" target="_blank" rel="noopener noreferrer">Dext</a></td><td>$25.21부터 (문서 250건, 5명)</td><td>사진 찍은 영수증·인보이스에서 금액·세금을 읽어 QuickBooks·Xero 등에 자동 입력. 캐나다에서 결제 기능도 <a href="https://dext.com/ca/news/dext-payments-launches-in-canada-giving-businesses-and-advisers-one-place-to-manage-supplier-and-employee-payments" target="_blank" rel="noopener noreferrer">출시</a></td></tr><tr><td>급여·근태·HR<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-12" style="color:#6b7f6b;text-decoration:none;">12</a></sup></td><td><a href="https://www.adp.com/what-we-offer/products/adp-workforce-now.html" target="_blank" rel="noopener noreferrer">ADP Workforce Now</a> (ADP Assist)</td><td>견적</td><td>급여 오류 사전 탐지, 말로 요청하는 HR 리포트·차트 (<a href="https://hrtechcube.com/?p=79846" target="_blank" rel="noopener noreferrer">2025 발표</a>)</td></tr><tr><td>설비 예지보전</td><td><a href="https://awesomeagents.ai/tools/best-ai-manufacturing-tools-2026/" target="_blank" rel="noopener noreferrer">Tractian</a></td><td>사용자당 약 $60 + 센서</td><td>모터·펌프에 센서를 붙여 진동·온도로 고장을 미리 예측</td></tr><tr><td>설비 예지보전</td><td><a href="https://softwarefinder.com/facility-management-software/augury" target="_blank" rel="noopener noreferrer">Augury</a></td><td>설비당 약 $50~200 (추정) + 센서 $300~800</td><td>회전 설비 상태를 AI로 진단</td></tr><tr><td>재생연료 원료 추적</td><td><a href="https://www.argusmedia.com/zh/events/conferences/biofuels-europe-conference-and-exhibition/exhibitors" target="_blank" rel="noopener noreferrer">Bioledger</a>, FuelFWD, <a href="https://milexia.com/products/produit/aegex-facts-2" target="_blank" rel="noopener noreferrer">Aegex FACTS</a></td><td>견적</td><td>UCO<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-13" style="color:#6b7f6b;text-decoration:none;">13</a></sup> 같은 원료의 수거~생산 이력, 인증·탄소집약도 서류 관리</td></tr><tr><td>제조업 업무</td><td>Claude for Manufacturing</td><td>Claude Team 요금제에 포함 (플러그인)</td><td>견적, 품질 불량 조사, 설비 고장 진단, 공급사 요청서 작성 등 17개 업무 기능. Autodesk Fusion·Infor·Microsoft 365·Oracle NetSuite 연결. 설비를 직접 조작하지 않고 사람이 검토·승인</td></tr></table></div>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-summary">🔗</div><div class="card-title">출처</div></div>
+<p class="sp">2026년 12월 4일 기준 공개 자료입니다. 캐나다 달러 가격과 세금은 결제 화면에서 확인해야 합니다.</p>
+<ul class="short"><li><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude 요금제</a></li><li><a href="https://gptprompts.ai/ai-pricing/chatgpt-pricing" target="_blank" rel="noopener noreferrer">ChatGPT 요금제 정리</a></li><li><a href="https://techcabal.com/2026/06/05/google-ai-subscription-plans-explained/" target="_blank" rel="noopener noreferrer">Google AI Plus·Pro·Ultra 요금제</a>, <a href="https://www.emailvendorselection.com/google-workspace-pricing/" target="_blank" rel="noopener noreferrer">Google Workspace 가격</a></li><li><a href="https://www.aipricing.guru/subscriptions/microsoft-365-pro/" target="_blank" rel="noopener noreferrer">Microsoft 365 개인용 Copilot 요금제</a>, <a href="https://coworker.ai/blog/microsoft-copilot-enterprise-pricing" target="_blank" rel="noopener noreferrer">Copilot Business 가격</a></li><li><a href="https://www.cloudzero.com/blog/perplexity-pricing" target="_blank" rel="noopener noreferrer">Perplexity 가격</a></li><li><a href="https://meetingnotes.com/blog/otter-ai-alternatives" target="_blank" rel="noopener noreferrer">Fathom</a>, <a href="https://www.claap.io/blog/fireflies-pricing" target="_blank" rel="noopener noreferrer">Fireflies</a>, <a href="https://www.castmagic.io/de/blog/fireflies-alternatives" target="_blank" rel="noopener noreferrer">Otter</a> 가격, <a href="https://tech-insider.org/ca/ai-transcription-otter-vs-fireflies-vs-fathom-whisper-canada-2026/" target="_blank" rel="noopener noreferrer">Fathom 인수 소식</a></li><li><a href="https://aiproductivity.ai/blog/canva-pricing/" target="_blank" rel="noopener noreferrer">Canva 가격</a>, <a href="https://gptprompts.ai/midjourney-pricing" target="_blank" rel="noopener noreferrer">Midjourney 가격</a></li><li><a href="https://workspaceupdates.googleblog.com/2025/12/workspace-studio.html?hl=en_IN" target="_blank" rel="noopener noreferrer">Google Workspace Studio</a>, <a href="https://toolradar-site.pages.dev/zapier-vs-make-vs-n8n-2026-best-workflow-automation" target="_blank" rel="noopener noreferrer">Zapier 가격</a>, <a href="https://cut-the-saas.com/guides/make-vs-zapier-vs-n8n" target="_blank" rel="noopener noreferrer">Make vs Zapier vs n8n</a>, <a href="https://insiderai.it.com/blog/zapier-vs-make-vs-n8n" target="_blank" rel="noopener noreferrer">n8n 가격</a></li><li><a href="https://www.morphllm.com/comparisons/cursor-vs-copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot·Cursor 가격</a>, <a href="https://aicomparison.ai/github-copilot-alternatives/" target="_blank" rel="noopener noreferrer">Codex</a></li><li><a href="https://toolradar.com/tools/dext" target="_blank" rel="noopener noreferrer">Dext</a>, <a href="https://www.adp.com/what-we-offer/products/adp-workforce-now.html" target="_blank" rel="noopener noreferrer">ADP Workforce Now</a>, <a href="https://awesomeagents.ai/tools/best-ai-manufacturing-tools-2026/" target="_blank" rel="noopener noreferrer">Tractian 등 제조 AI</a>, <a href="https://softwarefinder.com/facility-management-software/augury" target="_blank" rel="noopener noreferrer">Augury</a></li></ul>
+<ul class="short"><li><a href="https://techcrunch.com/2026/11/10/anthropic-launches-claude-meetings-to-turn-workplace-discussions-into-plans-and-tasks/" target="_blank" rel="noopener noreferrer">Claude Meetings·Sheets 출시</a>, <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">ChatGPT 릴리스 노트</a>, <a href="https://geotoolbox.ai/blog/chatgpt-pricing" target="_blank" rel="noopener noreferrer">ChatGPT Pro 요금제</a></li><li><a href="https://www.lexnetcg.com/google-workspace-updates/weeks/2026-11-09/" target="_blank" rel="noopener noreferrer">Google Workspace 11월 업데이트</a>, <a href="https://www.androidauthority.com/google-ai-plus-pro-model-access-cut-off-date-3723558/" target="_blank" rel="noopener noreferrer">Google AI Plus 변경</a></li><li><a href="https://www.orchestry.com/insight/microsoft-ignite-2026-takeaways" target="_blank" rel="noopener noreferrer">Microsoft Ignite 2026 정리</a>, <a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-november" target="_blank" rel="noopener noreferrer">Copilot 사용량 과금 공지</a></li><li><a href="https://techmymoney.com/2026/11/08/perplexity-teammates-ai-agents/" target="_blank" rel="noopener noreferrer">Perplexity Teammates</a>, <a href="https://automationatlas.io/answers/cursor-pricing-explained-2026/" target="_blank" rel="noopener noreferrer">Cursor 가격</a>, <a href="https://creditforstartups.com/resources/github-copilot-pricing" target="_blank" rel="noopener noreferrer">GitHub Copilot 가격</a></li><li><a href="https://9to5mac.com/2026/11/19/canva-introduces-new-controls-to-hide-generative-ai-features/" target="_blank" rel="noopener noreferrer">Canva AI 끄기 기능</a>, <a href="https://dev.to/julianebova/the-us-ai-meeting-assistants-market-growth-consolidation-and-where-the-money-actually-goes-3oc7" target="_blank" rel="noopener noreferrer">AI 회의록 시장 분석(Granola)</a>, <a href="https://www.laxis.com/blog/best-ai-note-taker-2026/" target="_blank" rel="noopener noreferrer">Otter·Fathom 변경</a>, <a href="https://store.comu.com/blogs/news/ai-note-taker-black-friday" target="_blank" rel="noopener noreferrer">Granola 가격</a></li></ul>
+<ul class="short"><li><a href="https://windowsforum.com/news/microsoft-365-copilot-goes-standalone-google-workspace-support-pricing-and-licensing-limits.454944/" target="_blank" rel="noopener noreferrer">Microsoft Copilot 단독 판매 시작</a>, <a href="https://www.gsmgotech.com/2026/12/microsoft-launches-standalone-copilot.html" target="_blank" rel="noopener noreferrer">가격</a></li><li><a href="https://claude.com/blog/claude-for-manufacturing" target="_blank" rel="noopener noreferrer">Claude for Manufacturing</a>, <a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Claude 변경 내역</a></li><li><a href="https://releasebot.io/updates/openai/chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT 12월 업데이트(Dots)</a>, <a href="https://www.prnewswire.com/news-releases/zapier-opens-public-beta-of-zaps-built-and-maintained-by-ai-agents-302953924.html" target="_blank" rel="noopener noreferrer">Zapier AI 에이전트 자동화 베타</a>, <a href="https://gmelius.com/blog/google-gemini-ai-plans-comparison" target="_blank" rel="noopener noreferrer">Google AI Plus 가격 이력</a></li></ul>
+</div>
+<div class="card"><div class="card-header"><div class="card-icon icon-sources">🔤</div><div class="card-title">약자 풀이 <span>본문 약자 옆 번호 · 처음 나오는 곳에만</span></div></div>
+<div style="font-size:12.5px;line-height:1.75;color:#3d3d3d;">
+    <div id="abbr-1"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">1</span><strong>AI</strong> — Artificial Intelligence · 인공지능</div>
+    <div id="abbr-2"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">2</span><strong>USD</strong> — U.S. Dollar · 미국 달러($)</div>
+    <div id="abbr-3"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">3</span><strong>GPT</strong> — Generative Pre-trained Transformer · OpenAI 언어 모델 이름(Custom GPT = 사용자가 만든 맞춤 챗봇)</div>
+    <div id="abbr-4"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">4</span><strong>M365</strong> — Microsoft 365 · 마이크로소프트 오피스 구독 서비스</div>
+    <div id="abbr-5"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">5</span><strong>SSO</strong> — Single Sign-On · 회사 계정 하나로 여러 서비스에 로그인</div>
+    <div id="abbr-6"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">6</span><strong>API</strong> — Application Programming Interface · 프로그램끼리 연결하는 창구</div>
+    <div id="abbr-7"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">7</span><strong>SCIM</strong> — System for Cross-domain Identity Management · 회사 계정 목록을 서비스에 자동 동기화하는 표준</div>
+    <div id="abbr-8"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">8</span><strong>CRM</strong> — Customer Relationship Management · 고객 관리 시스템</div>
+    <div id="abbr-9"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">9</span><strong>PDF</strong> — Portable Document Format · 문서 파일 형식</div>
+    <div id="abbr-10"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">10</span><strong>SNS</strong> — Social Networking Service · 소셜미디어</div>
+    <div id="abbr-11"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">11</span><strong>CLI</strong> — Command-Line Interface · 명령줄(터미널) 화면</div>
+    <div id="abbr-12"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">12</span><strong>HR</strong> — Human Resources · 인사</div>
+    <div id="abbr-13"><span style="display:inline-block;min-width:22px;color:#1a6b3c;font-weight:700;">13</span><strong>UCO</strong> — Used Cooking Oil · 폐식용유</div>
+</div></div>
+<div class="footer">Green Oil Inc. Internal Use Only &nbsp;·&nbsp; Powered by Claude AI &nbsp;·&nbsp; <a href="../index.html" style="color:#bbb;">← 인덱스</a></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPDF() {
+  const btn = document.getElementById('pdfBtnLabel');
+  const reset = () => { btn.textContent = 'PDF 저장'; };
+  let settled = false;
+  const fallback = () => { if (settled) return; settled = true; reset(); window.print(); };
+  if (typeof html2pdf !== 'function') { fallback(); return; }
+  btn.textContent = '생성 중...';
+  const timer = setTimeout(fallback, 45000);
+  document.querySelectorAll('details').forEach(d => d.open = true);
+  try {
+    html2pdf().set({
+      margin: [8, 8, 8, 8],
+      filename: 'GreenOil-Special-AI-Services-2026-12-04.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: 'avoid-all' }
+    }).from(document.body).save()
+      .then(() => { clearTimeout(timer); if (!settled) { settled = true; reset(); } })
+      .catch((e) => { clearTimeout(timer); console.error('PDF 생성 실패', e); fallback(); });
+  } catch (e) { clearTimeout(timer); console.error('PDF 생성 실패', e); fallback(); }
+}
+</script>
+</body>
+</html>
