@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Oil Inc. — USD/CAD 환율 동향 2026.12.28</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f0f4f8; color: #1a2a4a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; }
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #0f1f4a 0%, #1a3a6a 100%);
+  color: white;
+  padding: 14px 24px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #1e40af;
+}
+.header-left h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 7px; }
+.header-left .sub { font-size: 11px; opacity: 0.75; margin-top: 3px; letter-spacing: 0.3px; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.updated-badge { font-size: 10px; opacity: 0.65; }
+
+/* ── PDF Button ── */
+.pdf-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s;
+}
+.pdf-btn:hover { background: rgba(255,255,255,0.22); }
+.pdf-btn svg { width: 13px; height: 13px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Report Switch ── */
+.report-switch {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 7px;
+  padding: 3px 10px;
+  text-decoration: none;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.report-switch:hover { background: rgba(255,255,255,0.2); color: white; }
+.report-switch .dot { width: 7px; height: 7px; border-radius: 50%; background: #f6ad55; }
+
+/* ── Week Navigator ── */
+.week-nav {
+  background: white;
+  border-bottom: 1px solid #dbeafe;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  background: none;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d4ed8;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+.nav-btn:hover { background: #eff6ff; border-color: #1d4ed8; }
+.nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+.nav-week-label { font-size: 14px; font-weight: 700; color: #0f1f4a; }
+.nav-week-sub { font-size: 10px; color: #999; }
+.nav-dots { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #bfdbfe; cursor: pointer; transition: background 0.15s;
+  display: block; text-decoration: none;
+}
+.nav-dot.active { background: #1d4ed8; }
+.nav-dot:hover { background: #60a5fa; }
+
+/* ── Container ── */
+.container { max-width: 920px; margin: 0 auto; padding: 18px 16px 32px; }
+
+/* ── One-line "Why" Summary (맨 위 한 줄 요약) ── */
+/* 방향에 따라 .up(CAD 약세·USD/CAD 상승) / .down(CAD 강세·USD/CAD 하락)을 붙입니다. */
+.why-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+.why-line.up   { border-color: #fecaca; border-left-color: #dc2626; background: linear-gradient(135deg, #fef2f2 0%, #fff7f7 100%); }
+.why-line.down { border-color: #bfdbfe; border-left-color: #1d4ed8; background: linear-gradient(135deg, #eff6ff 0%, #f7fbff 100%); }
+.why-move {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: white;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.why-line.up   .why-move { background: #dc2626; }
+.why-line.down .why-move { background: #1d4ed8; }
+.why-text { font-size: 14px; line-height: 1.55; color: #1a2a4a; flex: 1; min-width: 240px; }
+.why-text strong { font-weight: 700; }
+.why-line.up   .why-text strong { color: #b91c1c; }
+.why-line.down .why-text strong { color: #1d4ed8; }
+@media (max-width: 560px) { .why-text { font-size: 13px; } }
+
+/* ── Rate Hero ── */
+.rate-hero {
+  background: linear-gradient(135deg, #0f1f4a 0%, #1e3a8a 100%);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.rate-main { font-size: 38px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.rate-label { font-size: 11px; opacity: 0.65; margin-bottom: 4px; letter-spacing: 0.5px; }
+.rate-change { font-size: 14px; font-weight: 700; margin-top: 2px; }
+.rate-change.up { color: #fca5a5; }
+.rate-change.down { color: #86efac; }
+.rate-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.rate-stat { text-align: center; }
+.rate-stat-val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rate-stat-lbl { font-size: 10px; opacity: 0.6; margin-top: 2px; }
+
+/* ── Alert bar ── */
+.alert-bar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  background: white; border-radius: 20px; padding: 5px 13px;
+  font-size: 11px; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.pill.blue   { border-left: 3px solid #1d4ed8; color: #1e40af; }
+.pill.amber  { border-left: 3px solid #d69e2e; color: #975a16; }
+.pill.green  { border-left: 3px solid #38a169; color: #22543d; }
+.pill.red    { border-left: 3px solid #dc2626; color: #991b1b; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.blue   { background: #1d4ed8; }
+.dot.amber  { background: #d69e2e; }
+.dot.green  { background: #38a169; }
+.dot.red    { background: #dc2626; }
+
+/* ── Card ── */
+.card { background: white; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card-header { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; padding-bottom: 10px; border-bottom: 1px solid #eff6ff; }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.icon-chart   { background: #eff6ff; }
+.icon-driver  { background: #f0fdf4; }
+.icon-risk    { background: #fff5f5; }
+.icon-sources { background: #f5f5f5; }
+.card-title { font-size: 14px; font-weight: 700; color: #0f1f4a; }
+.card-title span { font-size: 10px; font-weight: 400; color: #888; margin-left: 5px; }
+
+/* ── Period Tabs ── */
+.period-tabs { display: flex; gap: 4px; margin-bottom: 16px; background: #f0f4f8; border-radius: 10px; padding: 4px; }
+.period-tab {
+  flex: 1; padding: 7px 4px; border: none; background: none;
+  border-radius: 7px; font-size: 12px; font-weight: 600; color: #64748b;
+  cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.period-tab.active { background: white; color: #1d4ed8; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.period-tab:hover:not(.active) { background: rgba(255,255,255,0.6); color: #1e3a8a; }
+
+/* ── Period Panel ── */
+.period-panel { display: none; }
+.period-panel.active { display: block; }
+
+/* ── Chart Container ── */
+.chart-wrap { position: relative; height: 220px; margin-bottom: 0; }
+.chart-sub-label {
+  font-size: 10px; font-weight: 700; color: #16a34a;
+  letter-spacing: 0.4px; margin: 8px 0 4px;
+  display: flex; align-items: center; gap: 5px;
+}
+.chart-wrap-sub { position: relative; height: 120px; margin-bottom: 16px; }
+
+/* ── Driver List ── */
+.driver-list { list-style: none; }
+.driver-item { padding: 10px 0 10px 20px; position: relative; border-bottom: 1px solid #f4f4f4; }
+.driver-item:last-child { border-bottom: none; }
+.driver-item::before {
+  content: '';
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 10px; height: 10px; border-radius: 50%; background: #1d4ed8;
+  flex-shrink: 0;
+}
+.driver-rank { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #1d4ed8; margin-bottom: 3px; }
+.driver-title { font-size: 13px; font-weight: 700; color: #0f1f4a; margin-bottom: 3px; }
+.driver-body { font-size: 12px; color: #4a5568; line-height: 1.5; }
+
+/* ── Risk grid ── */
+.risk-grid { display: flex; flex-direction: column; gap: 10px; }
+.risk-col { border-radius: 9px; padding: 12px 16px; }
+.risk-col.red   { background: #fff5f5; border: 1px solid #fed7d7; }
+.risk-col.amber { background: #fffbf0; border: 1px solid #fefcbf; }
+.risk-col.green { background: #f0fff4; border: 1px solid #c6f6d5; }
+.risk-col-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.risk-col.red   .risk-col-title { color: #c53030; }
+.risk-col.amber .risk-col-title { color: #975a16; }
+.risk-col.green .risk-col-title { color: #22543d; }
+.risk-entry { font-size: 12px; color: #4a5568; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; }
+.risk-entry:last-child { border-bottom: none; }
+
+/* ── Data note ── */
+.data-note {
+  background: #fffbf0; border: 1px solid #fefcbf; border-radius: 9px;
+  padding: 10px 14px; margin-bottom: 14px; font-size: 11.5px; color: #744210; line-height: 1.55;
+}
+.data-note strong { color: #975a16; }
+.data-note.finding { background: #f0fff4; border-color: #9ae6b4; color: #22543d; }
+.data-note.finding strong { color: #1e7e46; }
+.data-note.finding .caveat { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px dashed #9ae6b4; color: #4a6b57; }
+.code-chip {
+  display: inline-block; background: rgba(30,126,70,0.09); border: 1px solid #9ae6b4;
+  border-radius: 5px; padding: 0 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px; font-weight: 700; color: #1e7e46; letter-spacing: -0.2px;
+}
+
+/* ── Summary list ── */
+.summary-list { list-style: none; }
+.summary-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid #f4f4f4; color: #1a2a4a; font-size: 13px; }
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before { content: '▸'; position: absolute; left: 0; top: 8px; color: #1d4ed8; font-size: 10px; }
+
+/* ── Sources ── */
+.source-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f4f4f4; align-items: flex-start; }
+.source-row:last-child { border-bottom: none; }
+.src-num { width: 20px; height: 20px; flex-shrink: 0; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #1d4ed8; margin-top: 1px; }
+.src-link { font-size: 12px; font-weight: 600; color: #1d4ed8; text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+.src-meta { font-size: 10px; color: #aaa; margin-top: 1px; }
+
+/* ── Stats row ── */
+.stats-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.stat-box { flex: 1; min-width: 90px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; }
+.stat-box-val { font-size: 16px; font-weight: 800; color: #0f1f4a; font-variant-numeric: tabular-nums; }
+.stat-box-lbl { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+
+/* ── Footer ── */
+.footer { text-align: center; font-size: 10px; color: #bbb; padding: 8px 0 4px; letter-spacing: 0.2px; }
+.tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:4px; background:#e2e8f0; color:#334155; margin-right:2px; vertical-align:1px; }
+.fix-mark { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:4px; background:#fee2e2; color:#b91c1c; margin-left:4px; }
+.fix-mark a { color:#b91c1c; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="header">
+  <div class="header-left">
+    <h1>🌿 Green Oil Inc.</h1>
+    <div class="sub">USD/CAD 환율 동향 리포트 · FX Intelligence Report</div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pdf-btn" onclick="downloadPDF()">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="13" width="12" height="8" rx="1"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/></svg>
+        <span id="pdfBtnLabel">PDF 저장</span>
+      </button>
+      <a class="report-switch" href="../index.html">&#8592; 인덱스</a>
+      <a class="report-switch" href="../uco/2026-12-28.html">🌿 UCO →</a>
+      <a class="report-switch" href="../canola/2026-12-28.html"><span class="dot"></span>카놀라 →</a>
+    </div>
+    <div class="updated-badge">발행 2026.12.28 · 12/24 BOC 참고환율 기준</div>
+  </div>
+</div>
+
+<!-- ── Week Navigator ── -->
+<div class="week-nav">
+  <a class="nav-btn" href="./2026-12-28.html">&#8592; 최신</a>
+  <div class="nav-center">
+    <div class="nav-week-label">이번 주 · 2026년 12/21 – 12/24 주</div>
+    <div class="nav-week-sub">2026.12.28 발행 · 12/24 BOC 참고환율 기준 · 4영업일(12/25 휴일)</div>
+    <div class="nav-dots">
+<a class="nav-dot" href="./2026-12-28.html" title="2026-12-28"></a>
+<a class="nav-dot active" href="./2026-12-28.html" title="2026-12-28"></a>
+<a class="nav-dot" href="./2026-12-21.html" title="2026-12-21"></a>
+<a class="nav-dot" href="./2026-12-14.html" title="2026-12-14"></a>
+<a class="nav-dot" href="./2026-12-07.html" title="2026-12-07"></a>
+<a class="nav-dot" href="./2026-11-30.html" title="2026-11-30"></a>
+<a class="nav-dot" href="./2026-11-23.html" title="2026-11-23"></a>
+<a class="nav-dot" href="./2026-11-16.html" title="2026-11-16"></a>
+<a class="nav-dot" href="./2026-11-09.html" title="2026-11-09"></a>
+<a class="nav-dot" href="./2026-11-02.html" title="2026-11-02"></a>
+<a class="nav-dot" href="./2026-10-26.html" title="2026-10-26"></a>
+<a class="nav-dot" href="./2026-10-19.html" title="2026-10-19"></a>
+<a class="nav-dot" href="./2026-10-12.html" title="2026-10-12"></a>
+<a class="nav-dot" href="./2026-10-05.html" title="2026-10-05"></a>
+<a class="nav-dot" href="./2026-09-28.html" title="2026-09-28"></a>
+<a class="nav-dot" href="./2026-09-21.html" title="2026-09-21"></a>
+<a class="nav-dot" href="./2026-09-14.html" title="2026-09-14"></a>
+<a class="nav-dot" href="./2026-09-07.html" title="2026-09-07"></a>
+<a class="nav-dot" href="./2026-08-31.html" title="2026-08-31"></a>
+<a class="nav-dot" href="./2026-08-24.html" title="2026-08-24"></a>
+<a class="nav-dot" href="./2026-08-17.html" title="2026-08-17"></a>
+<a class="nav-dot" href="./2026-08-10.html" title="2026-08-10"></a>
+<a class="nav-dot" href="./2026-08-03.html" title="2026-08-03"></a>
+<a class="nav-dot" href="./2026-07-28.html" title="2026-07-28"></a>
+    </div>
+  </div>
+  <a class="nav-btn" href="./2026-12-21.html">이전 &#8594;</a>
+</div>
+
+<div class="container">
+  <!-- ── 맨 위 한 줄 요약: 왜 이렇게 움직였나 ── -->
+  <div class="why-line down">
+    <div class="why-move">▼ −0.60% &nbsp;CAD<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-1" style="color:#6b7f6b;text-decoration:none;">1</a></sup> 강세</div>
+    <div class="why-text"><strong>왜?</strong> 위험 선호 회복과 12/22 WTI<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-2" style="color:#6b7f6b;text-decoration:none;">2</a></sup> 하루 <strong>+3.3%</strong> 급등, 12/24 성탄절 전 얇은 거래 속 미 달러 약세가 겹쳐, 미국 근원 물가 <strong>3.4%</strong>와 캐나다 11월 성장률 속보치 −0.1%로 미-캐 금리차가 <strong>161bp</strong><sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-3" style="color:#6b7f6b;text-decoration:none;">3</a></sup>까지 벌어졌는데도 USD/CAD<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-4" style="color:#6b7f6b;text-decoration:none;">4</a></sup>는 <strong>1.4426→1.4339</strong>로 내렸습니다.</div>
+  </div>
+
+  <!-- ── 경영진 요약 — 첫 화면 ── -->
+  <div class="data-note" style="border-left:4px solid #1d4ed8;background:#f8fbff;">
+    <strong>🧭 경영진 요약 — 2026.12.28 기준</strong> <span style="font-size:11px;color:#64748b;">(12/21–12/24, 4영업일 · 환율은 BOC<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-5" style="color:#6b7f6b;text-decoration:none;">5</a></sup> 일평균 참고환율)</span><br><br>
+    <strong>판단</strong><br>
+    1. <span class="tag">확정</span> USD/CAD BOC 참고환율은 <strong>12/18 1.4426 → 12/24 1.4339</strong>(−0.0087, −0.60%)로, 2주 연속 CAD 약세 뒤 <strong>CAD 강세</strong>로 돌아섰습니다. 12/9(1.4288) 이후 가장 낮고, 52주 고점 1.4470(12/16)에서 131pip<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-6" style="color:#6b7f6b;text-decoration:none;">6</a></sup> 내려왔습니다. 현재 수준은 52주 범위의 <strong>86.3% 지점</strong>입니다(지난주 95.4%).<br>
+    2. <span class="tag">AI 추론</span><sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-7" style="color:#6b7f6b;text-decoration:none;">7</a></sup> 이번 주 하락은 금리 구도가 바뀐 결과가 아니라 <strong>미 달러가 쉬어 간 되돌림</strong>으로 봅니다. 2년물 금리차는 오히려 <strong>156 → 161bp</strong>(12/18 → 12/24)로 벌어져 10/14 이후 가장 넓습니다. 지난주에 “1.44대가 쉽게 깨지기 어렵다”고 본 판단은 <strong>빗나갔습니다</strong>.<br>
+    3. <span class="tag">AI 추론</span> 1/1 캐나다산 자동차·부품·철강 50% 관세 시한이 나흘 남았고 시행 명령도 합의 발표도 확인되지 않아, 이번 주는 양방향 변동에 열려 있습니다. USD 100만 달러 수취의 CAD 환산은 지난주보다 <strong>C$8,700 적고</strong>, 올해 평균보다는 <strong>C$39,900 많습니다</strong>.
+    <br><br>
+    <strong>주요 변화</strong><br>
+    1. <span class="tag">확정</span> WTI 근월물 <strong>12/21 US$81.94 → 12/22 84.34 → 12/23 81.29 → 12/24 80.93</strong>. <span class="tag">보도</span> 12/23 하락은 미국 대통령이 당장 이란을 공격할 계획이 없다고 말한 뒤 나왔습니다(로이터). → 급등한 12/22 USD/CAD 하루 <strong>−0.0047</strong>, 급락한 12/23 <strong>+0.0030</strong>. 주간으로 유가는 제자리여서, CAD 강세를 유가만으로 설명할 수는 없습니다.<br>
+    2. <span class="tag">확정</span> 미국 11월 PCE<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-8" style="color:#6b7f6b;text-decoration:none;">8</a></sup> 물가 전년 대비 <strong>3.8%</strong>, 근원 <strong>3.4%</strong>(12/23). 캐나다 10월 GDP<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-9" style="color:#6b7f6b;text-decoration:none;">9</a></sup> 전월 대비 <strong>+0.2%</strong>(통계청 12/23). <span class="tag">보도</span> 캐나다 11월 속보치 <strong>−0.1%</strong>, BOC 1월 동결 확률 약 75%, 연준 1월 인상 확률 85%(로이터). → 금리차가 벌어져 CAD에는 부담입니다.<br>
+    3. <span class="tag">보도</span> 12/23 미·중 무역 휴전 6개월 연장 발표, 12/24 달러지수 106.13(−0.21%), “연준 인상은 이미 가격에 반영됐다”는 해설(로이터). <span class="tag">확정</span> 연방관보에 12/21~12/28 게재된 대통령 문서는 0건으로, UCO<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-10" style="color:#6b7f6b;text-decoration:none;">10</a></sup> <span class="code-chip">1518.00.40</span> 50%는 그대로입니다. <a href="#legal-check" style="color:#1d4ed8;">원문 대조</a>
+    <br><br>
+    <strong>권고 조치</strong> <span style="font-size:11px;color:#64748b;">(회사의 실제 노출액·계약·헤지 자료를 받지 않았으므로 모두 조건부입니다)</span><br>
+    1. <strong>[재무 · 기한: 12/31(목)까지 — 1/1 관세 시한 전]</strong> 1월 USD 수취 예정액과 기존 환전·헤지 계약을 확인하시기를 권합니다. <em>선행 확인: 실제 노출액.</em> 확인되면, 지금 환율이 한 주 만에 87pip 내렸지만 올해 평균(1.3940)보다는 아직 <strong>399pip 높다</strong>는 점과, 1/1 결과에 따라 어느 쪽으로도 움직일 수 있다는 점을 함께 놓고 일부를 이 수준에서 환전할지 검토하실 수 있습니다.<br>
+    2. <strong>[경영기획·대미 영업 · 기한: 1/1 전]</strong> 미국향 가격 조건은 지금처럼 <strong>338조(UCO 50%) 유지를 전제로</strong> 두시기를 권합니다. <em>선행 확인: 미국향 물량·수입신고 명의.</em> 합의나 1/1 조치가 발표되면 원문에서 <span class="code-chip">1518.00.40</span> 포함 여부를 먼저 확인하신 뒤 조건을 바꾸시는 순서가 안전합니다.<br>
+    3. <strong>[구매·재무 · 기한: 다음 미국산 장비 구매 전]</strong> 미국산 트레일러·탱크 장비는 감면 대상 여부를 HS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-11" style="color:#6b7f6b;text-decoration:none;">11</a></sup> 번호로 대조하신 뒤 발주하시기를 권합니다. 변화 없음 — 상세: <a href="./2026-11-30.html" style="color:#1d4ed8;">11/30 회차</a>.
+  </div>
+
+  <!-- ── 읽는 법 ── -->
+  <div style="font-size:11.5px;color:#475569;margin:-6px 0 14px;line-height:1.6;">
+    <strong>표시 구분</strong> · <span class="tag">확정</span> 공식 발표·공표 자료 · <span class="tag">시장</span> 시장 가격에서 계산한 확률 · <span class="tag">보도</span> 언론 보도 · <span class="tag">분석가</span> 은행·기관 의견 · <span class="tag">제안</span> 정부 제안·의견수렴 · <span class="tag">업계</span> 업계 요구 · <span class="tag">AI 추론</span> 이 리포트의 판단(본문의 “Green Oil 관점”·“판단”·“조치” 문단은 모두 AI 추론입니다) · <strong>USD/CAD 수치는 BOC 일평균 참고환율</strong>이며 시장 종가나 실시간 체결환율이 아닙니다.
+  </div>
+
+  <!-- Rate Hero -->
+  <div class="rate-hero">
+    <div>
+      <div class="rate-label">USD/CAD 현재 환율 &nbsp;<span id="rateLiveBadge" style="font-size:9px;opacity:0.55;letter-spacing:0.3px;">로딩 중…</span></div>
+      <div class="rate-main" id="rateMain">1.4339</div>
+      <div class="rate-change down" id="rateChange">▼ 0.0087 (-0.60%) 12/18 대비 · CAD 강세</div>
+    </div>
+    <div class="rate-stats">
+      <div class="rate-stat"><div class="rate-stat-val">1.3515</div><div class="rate-stat-lbl">52주 저점 (1/29)</div></div>
+      <div class="rate-stat"><div class="rate-stat-val">1.4470</div><div class="rate-stat-lbl">52주 고점 (12/16)</div></div>
+      <div class="rate-stat"><div class="rate-stat-val">1.3937</div><div class="rate-stat-lbl">52주 평균 (249영업일)</div></div>
+      <div class="rate-stat"><div class="rate-stat-val">1.4339</div><div class="rate-stat-lbl">최신 BOC 참고환율 (12/24) · 주간 마지막 값</div></div>
+    </div>
+  </div>
+
+  <!-- Alert bar -->
+  <div class="alert-bar">
+    <div class="pill green"><div class="dot green"></div><span>주간 <strong>−0.60% CAD 강세</strong>(1.4426→1.4339) · 12/9 이후 가장 낮음 · 52주 고점(12/16)에서 −131pip</span></div>
+    <div class="pill red"><div class="dot red"></div><span>📐 금리차 <strong>156 → 161bp</strong> 확대 · 미국 근원 PCE <strong>3.4%</strong> · 연준 1월 인상 <strong>85%</strong>(보도) — 환율과 반대 방향</span></div>
+    <div class="pill red"><div class="dot red"></div><span>⏳ <strong>1/1 자동차·부품·철강 50% 관세 시한</strong> · 시행 명령·합의 발표 모두 확인되지 않음 · UCO 50% 그대로</span></div>
+  </div>
+
+  <!-- 이번 주 한눈에 -->
+  <div class="data-note">
+    <strong>📌 한 줄 요약 풀어 보기 — 금리차는 벌어졌지만 미 달러가 쉬어 가며 CAD가 되돌렸습니다.</strong><br>
+    USD/CAD는 직전 참고환율 12/18 <strong>1.4426</strong>에서 12/24 <strong>1.4339</strong>로 <strong>−0.0087(−0.60%)</strong> 내렸습니다. 일별로는 12/21 <strong>1.4394</strong>(−0.0032, 주중 고점) → 12/22 <strong>1.4347</strong>(−0.0047) → 12/23 <strong>1.4377</strong>(+0.0030) → 12/24 <strong>1.4339</strong>(−0.0038, 주중 저점)입니다. 12/25는 휴일이라 값이 없습니다.
+    <br><br>
+    <strong>월·화요일(12/21~12/22).</strong> <span class="tag">보도</span> 12/21에는 미 달러지수가 106.18로 소폭 내리고 증시가 올랐습니다(Investing.com). <span class="tag">확정</span> 12/22 WTI 2월물은 US$2.67(+3.27%) 오른 84.34, 브렌트는 +3.63% 오른 93.90으로 정산됐습니다(신화통신 전재 기사, CNBC 이력과 일치). 유가 상승이 CAD를 받쳤다는 시황이 나왔습니다(MT Newswires 12/22).
+    <br><br>
+    <strong>수요일(12/23).</strong> <span class="tag">확정</span> 미국 11월 PCE 물가 3.8%, 근원 3.4%. 캐나다 10월 GDP +0.2%로 석유·가스 채굴(+4.0%)과 제조업(+1.3%)이 이끌었습니다. <span class="tag">보도</span> 캐나다 11월 속보치는 −0.1%였고, 같은 날 WTI가 3.6% 내렸습니다. CAD는 하루 0.0030 약해졌습니다. <span class="tag">확정</span> BOC가 공개한 12월 회의 요약은 “분명한 합의”로 2.75% 인상을 정했고, 추가 조정 전에 새 정보를 살피겠다고 적었습니다.
+    <br><br>
+    <strong>목요일(12/24).</strong> <span class="tag">보도</span> 성탄절 전 얇은 거래에서 미 달러가 전반적으로 내렸습니다. 미·중 휴전 연장으로 위안화가 올랐고, 캐나다 연방 적자(2026/27 회계연도 첫 7개월)가 C$109.7억으로 1년 전 C$183.7억보다 줄었습니다. CAD는 장중 1.4310으로 12/10 이후 가장 강했습니다(로이터).
+    <br><br>
+    <strong>지난주와 무엇이 달라졌나.</strong> <span class="tag">AI 추론</span> 지난주까지는 금리 기대가 벌어지면 USD/CAD가 올랐습니다. 이번 주에는 금리차가 5bp 더 벌어졌는데도 USD/CAD가 내렸습니다. 연준 인상이 이미 상당 부분 값에 들어갔고 연말 포지션 정리가 겹쳤기 때문으로 보지만, 나흘짜리 얇은 거래여서 흐름이 바뀌었다고 말하기는 이릅니다.
+    <br><br>
+    <strong>주간 마감 뒤(12/28).</strong> <span class="tag">보도</span> 미국 대통령이 12/28 쿠바에 대한 군사 공격을 발표해 미 달러가 다시 올랐고, 12/28 시장 시세는 1.43대 중반~1.4369로 보도됐습니다(FXStreet·Trading Economics). BOC 참고환율이 아니므로 이번 주 분석·그래프에는 넣지 않았습니다. BOC 총재는 “모든 금리 결정이 열려 있다”고 말했습니다(Globe and Mail 인터뷰, 블룸버그 12/28 인용).
+    <br><br>
+    <strong>Green Oil 관점:</strong> <span class="tag">AI 추론</span> USD 수취액의 CAD 환산은 지난주보다 <strong>USD 100만 달러당 C$8,700</strong> 줄었지만, 11월 평균(1.4203)보다 <strong>C$13,600</strong>, 올해 평균보다 <strong>C$39,900</strong> 많습니다. 미국산 장비·부품을 USD로 사는 비용은 지난주보다 조금 가벼워졌습니다. 계약 산식과 실제 구매 단가는 이 리포트가 받지 않은 자료입니다.
+  </div>
+
+  <!-- Period Chart + Drivers Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-chart">📈</div>
+      <div class="card-title">기간별 USD/CAD 환율 추이 <span>주간 · 월간 · 분기 · 연간 · 장기</span></div>
+    </div>
+
+    <div class="period-tabs">
+      <button class="period-tab active" onclick="switchPeriod('weekly', this)">주간</button>
+      <button class="period-tab"        onclick="switchPeriod('monthly', this)">월간</button>
+      <button class="period-tab"        onclick="switchPeriod('quarterly', this)">분기</button>
+      <button class="period-tab"        onclick="switchPeriod('annual', this)">연간</button>
+      <button class="period-tab"        onclick="switchPeriod('longterm', this)">장기 10Y</button>
+    </div>
+
+    <!-- ── 주간 ── -->
+    <div id="panel-weekly" class="period-panel active">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-box-val">1.4426</div><div class="stat-box-lbl">직전 참고환율 (12/18)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4394</div><div class="stat-box-lbl">주간 고점 (12/21)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4339</div><div class="stat-box-lbl">주간 저점 (12/24)</div></div>
+        <div class="stat-box"><div class="stat-box-val">−0.0087</div><div class="stat-box-lbl">주간 변동 · −0.60% CAD 강세</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartWeekly"></canvas></div>
+      <div class="chart-sub-label"><span>📐 US 2Y<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-12" style="color:#6b7f6b;text-decoration:none;">12</a></sup> − CA 2Y 금리차 (bp) &nbsp;·&nbsp; 클수록 USD 강세·CAD 약세 압력 → 12/18 <strong>156bp</strong> · 12/21 <strong>157</strong> · 12/22 <strong>157</strong> · 12/23 <strong>159</strong> · 12/24 <strong>161bp</strong>(10/14 이후 최대) — 이번 주는 환율과 반대로 움직였습니다</span></div>
+      <div class="chart-wrap-sub"><canvas id="chartWeeklySub"></canvas></div>
+      <div class="card-header" style="margin-top:4px;">
+        <div class="card-icon icon-driver">🔑</div>
+        <div class="card-title">주간 핵심 드라이버 3 <span>12/21–12/24</span></div>
+      </div>
+      <ul class="driver-list">
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 1 · 미 달러의 연말 숨 고르기</div>
+          <div class="driver-title">금리차가 161bp로 벌어졌는데도 USD/CAD는 나흘 중 사흘 내려 1.4339가 됐습니다</div>
+          <div class="driver-body"><strong>사실.</strong> <span class="tag">보도</span> 12/24 달러지수 <strong>106.13</strong>(−0.21%), 미·중 휴전 6개월 연장으로 위안화 강세. “연준의 매파 기조는 값에 다 들어갔고 달러는 더 오르기 어려워졌다”는 LMAX 해설(로이터 12/24). CAD는 장중 <strong>1.4310</strong>으로 12/10 이후 최고. <span class="tag">확정</span> 금리차 <strong>12/18 156 → 12/23 159 → 12/24 161bp</strong>(재무부·BOC).<br><br><strong>판단.</strong> <span class="tag">AI 추론</span> 이번 주 CAD 강세는 캐나다가 좋아져서가 아니라 미 달러가 쉬어 간 몫이 큽니다. 금리 구도가 그대로여서 새해 거래가 정상화되면 되돌림이 이어질지 다시 확인해야 합니다.<br><br><strong>Green Oil 관점:</strong> <span class="tag">AI 추론</span> USD 수취 환산은 52주 꼭대기에서 조금 내려왔지만 아직 높은 자리입니다.</div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 2 · 유가 급등락</div>
+          <div class="driver-title">12/22 WTI가 3.3% 뛴 날 CAD가 가장 많이 올랐고, 12/23 3.6% 내린 날 약해졌습니다</div>
+          <div class="driver-body"><strong>사실.</strong> <span class="tag">확정</span> WTI 근월물 정산가 <strong>12/18 US$81.25 → 12/21 81.94 → 12/22 84.34 → 12/23 81.29 → 12/24 80.93</strong>, 브렌트 <strong>90.02 → 93.90(12/22) → 90.80</strong>(CNBC 근월물 이력). 12/22부터는 2월물입니다. <span class="tag">보도</span> 12/23 미국 대통령이 당장 이란에 대한 군사행동 계획이 없다고 말한 뒤 유가가 내렸습니다(로이터).<br><br><strong>판단.</strong> <span class="tag">AI 추론</span> 하루 단위로는 유가와 CAD가 같이 움직였습니다. 다만 주간으로 브렌트 +0.9%, WTI는 거의 제자리(이어 붙인 값 −0.4%, 같은 2월물끼리는 80.69 → 80.93으로 +0.3%)라서 유가가 주간 하락분을 만든 것은 아닙니다.<br><br><strong>Green Oil 관점:</strong> <span class="tag">AI 추론</span> 연료비와 대두유·UCO 판매가에 주는 영향도 이번 주에는 크지 않습니다.</div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 3 · 미국은 뜨거운 물가, 캐나다는 식는 성장</div>
+          <div class="driver-title">12/23 지표는 CAD 약세 재료였고, 하루 +0.0030으로 되돌림을 잠시 멈췄습니다</div>
+          <div class="driver-body"><strong>사실.</strong> <span class="tag">확정</span> 미국 11월 PCE 물가 <strong>3.8%</strong>, 근원 <strong>3.4%</strong>(경제분석국). 캐나다 10월 GDP <strong>+0.2%</strong>(통계청). <span class="tag">보도</span> 캐나다 11월 속보치 <strong>−0.1%</strong>, BOC 1월 동결 확률 약 75%, 연준 1월 인상 확률 85%(로이터). <span class="tag">확정</span> 2년물 12/18 → 12/24 미국 <strong>4.81 → 4.85%</strong>, 캐나다 <strong>3.25 → 3.24%</strong>.<br><br><strong>판단.</strong> <span class="tag">AI 추론</span> “연준은 더, BOC는 쉰다”는 구도가 지표로 다시 확인됐습니다. CAD가 이 재료에도 하루만 밀린 것은, 이미 알려진 내용이었다는 뜻으로 읽습니다.<br><br><strong>Green Oil 관점:</strong> <span class="tag">AI 추론</span> 캐나다 단기 금리가 오르지 않아 변동금리 CAD 차입 부담은 늘지 않았을 수 있습니다(회사 차입 자료 미수령).</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ── 월간 ── -->
+    <div id="panel-monthly" class="period-panel">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-box-val">1.4296</div><div class="stat-box-lbl">한 달 전 (11/24)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4470</div><div class="stat-box-lbl">구간 고점 (12/16)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4342</div><div class="stat-box-lbl">12월 평균* (18영업일)</div></div>
+        <div class="stat-box"><div class="stat-box-val">+0.0043</div><div class="stat-box-lbl">1개월 변동 · +0.30% CAD 약세</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartMonthly"></canvas></div>
+      <div class="chart-sub-label"><span>📐 US 2Y − CA 2Y 금리차 (bp) &nbsp;·&nbsp; 11/24 <strong>139bp</strong> → 11/25 <strong>137bp</strong> 저점 → 12/4 <strong>141bp</strong> → 12/11 <strong>159bp</strong> → 12/18 <strong>156bp</strong> → 12/24 <strong>161bp</strong> 고점</span></div>
+      <div class="chart-wrap-sub"><canvas id="chartMonthlySub"></canvas></div>
+      <div class="card-header" style="margin-top:4px;">
+        <div class="card-icon icon-driver">🔑</div>
+        <div class="card-title">월간 핵심 드라이버 3 <span>최근 1개월 · 11/24–12/24 (이동 구간)</span></div>
+      </div>
+      <ul class="driver-list">
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 1 · 고점을 찍고 절반을 되돌림</div>
+          <div class="driver-title">12/4 1.4213에서 12/16 1.4470까지 오른 폭(257pip)의 절반가량(131pip)을 되돌렸습니다</div>
+          <div class="driver-body"><span class="tag">확정</span> USD/CAD <strong>11/24 1.4296 → 12/4 1.4213 → 12/16 1.4470 → 12/24 1.4339</strong>(BOC). <span class="tag">AI 추론</span> 한 달 전체로는 0.30% CAD 약세로, 방향보다 등락이 컸던 달입니다.</div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 2 · “연준은 더, BOC는 멈춤”</div>
+          <div class="driver-title">한 달 사이 금리차가 139bp에서 161bp로 22bp 벌어졌습니다</div>
+          <div class="driver-body"><span class="tag">확정</span> BOC 12/9 <strong>2.75%</strong> · 연준 12/9 <strong>4.00~4.25%</strong> · 캐나다 11월 물가 <strong>2.4%</strong>(12/14) · 미국 11월 근원 PCE <strong>3.4%</strong>(12/23). BOC 회의 요약: 추가 조정 전 새 정보를 살피겠다. <span class="tag">보도</span> BOC 총재 “모든 금리 결정이 열려 있다”(12/28). <span class="tag">AI 추론</span> 금리차만 보면 CAD에 불리하지만, 12/16 이후 환율은 금리차를 따라가지 않았습니다.</div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 3 · 유가는 80달러 안팎으로 내려옴</div>
+          <div class="driver-title">WTI는 12/2 US$86.99에서 12/15 76.08까지 내렸다가 12/24 80.93입니다</div>
+          <div class="driver-body"><span class="tag">확정</span> WTI 근월물 11월 평균 <strong>US$86.61</strong>(20거래일) → 12월* 평균 <strong>81.62</strong>(18거래일). <span class="tag">AI 추론</span> 유가가 내린 달에 CAD도 약했지만, 달의 고점과 저점은 금리 결정·물가 발표일에 더 가까이 붙어 있습니다.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ── 분기 ── -->
+    <div id="panel-quarterly" class="period-panel">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-box-val">1.3993</div><div class="stat-box-lbl">Q3 평균 확정 (62영업일)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4203</div><div class="stat-box-lbl">11월 평균 (BOC 확정)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4342</div><div class="stat-box-lbl">12월 평균* (18영업일)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4221</div><div class="stat-box-lbl">Q4 평균* (10/1–12/24, 59영업일)</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartQuarterly"></canvas></div>
+      <div class="chart-sub-label"><span>📐 US 2Y − CA 2Y 금리차 (bp) · 월평균 &nbsp;·&nbsp; Q3 126~138bp → 10월 <strong>147bp</strong> → 11월 <strong>143bp</strong> → 12월* <strong>153bp</strong>(18영업일)</span></div>
+      <div class="chart-wrap-sub"><canvas id="chartQuarterlySub"></canvas></div>
+      <div class="card-header" style="margin-top:4px;">
+        <div class="card-icon icon-driver">🔑</div>
+        <div class="card-title">분기 핵심 드라이버 3 <span>2026년 Q4 · 마지막 주를 앞두고</span></div>
+      </div>
+      <ul class="driver-list">
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 1 · Q4가 올해 가장 높은 분기</div>
+          <div class="driver-title">Q4 평균* 1.4221은 Q3(1.3993)보다 228pip 높습니다</div>
+          <div class="driver-body"><span class="tag">확정</span> 월평균 USD/CAD 9월 1.3962 → 10월 <strong>1.4135</strong> → 11월 <strong>1.4203</strong> → 12월* <strong>1.4342</strong>(18영업일). <span class="tag">AI 추론</span> 남은 며칠이 지금 수준이면 12월 평균은 1.434 안팎, Q4 평균은 1.423 안팎이 됩니다.</div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 2 · 미-캐 통상 — 1/1 시한</div>
+          <div class="driver-title">시행 명령도 합의 발표도 없는 채로 자동차·부품·철강 50% 관세 시한이 나흘 남았습니다</div>
+          <div class="driver-body"><span class="tag">보도</span> 총리는 12/18 「거의 다 왔지만 아직」이라고 했고, 주캐나다 미국 대사는 시한을 “매우 심각하게” 받아들이라면서도 협상이 진전되면 미룰 수 있다고 말했습니다(12/22 보도). 8월 예고 뒤 행정명령이나 포고는 아직 없습니다(CBC<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-13" style="color:#6b7f6b;text-decoration:none;">13</a></sup> 12/28). <span class="tag">분석가</span> 전직 자동차 업계 임원은 이번 주 시행 가능성을 20%로 봤습니다(CBC). 스코샤은행은 시행되지 않는 쪽을 기본으로 보고, TD<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-14" style="color:#6b7f6b;text-decoration:none;">14</a></sup>는 시행 시 뚜렷한 하방, 관계 개선 시 같은 크기의 상방으로 봅니다. <span class="tag">AI 추론</span> 어느 쪽이든 새해 첫 거래일 환율에 바로 반영될 수 있습니다.</div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 3 · 1/27 같은 날 두 결정</div>
+          <div class="driver-title">12/30 연준 회의록이 첫 단서이고, 1/27에 BOC와 연준 결정이 겹칩니다</div>
+          <div class="driver-body"><span class="tag">확정</span> 연준 회의 2027-01-26~27(연준 일정표), BOC 결정 2027-01-27. <span class="tag">보도</span> 12/30 연준 12월 회의록 공개. <span class="tag">AI 추론</span> 회의록에서 내년 인상 횟수를 둘러싼 이견이 드러나면 CAD에 숨통이, 인상 쪽으로 기울면 부담이 됩니다.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ── 연간 ── -->
+    <div id="panel-annual" class="period-panel">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-box-val">1.3515</div><div class="stat-box-lbl">52주 저점 (2026/1/29)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.4470</div><div class="stat-box-lbl">52주 고점 (2026/12/16)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.3937</div><div class="stat-box-lbl">52주 평균 (249영업일)</div></div>
+        <div class="stat-box"><div class="stat-box-val">86.3%</div><div class="stat-box-lbl">현재 레벨의 52주 레인지 위치</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartAnnual"></canvas></div>
+      <div class="chart-sub-label"><span>📐 US 2Y − CA 2Y 금리차 (bp) · 월평균 &nbsp;·&nbsp; 1년 동안 <strong>93bp → 153bp</strong>(2025년 12월 → 2026년 12월*)로 확대</span></div>
+      <div class="chart-wrap-sub"><canvas id="chartAnnualSub"></canvas></div>
+      <div class="card-header" style="margin-top:4px;">
+        <div class="card-icon icon-driver">🔑</div>
+        <div class="card-title">연간 핵심 드라이버 3 <span>2025.12 – 2026.12</span></div>
+      </div>
+      <ul class="driver-list">
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 1 · 금리 사이클의 엇갈림</div>
+          <div class="driver-title">두 중앙은행이 모두 올렸지만 월평균 금리차는 93bp에서 153bp로 넓어졌습니다</div>
+          <div class="driver-body"><span class="tag">확정</span> BOC 2.75%, 연준 4.00~4.25%. 월평균 금리차 2025년 12월 93bp → 2026년 6월 132bp → 10월 147bp → 12월* 153bp. <span class="tag">보도</span> CAD는 2026년 한 해 4.3% 약세로 가는 중이며 주요 10개 통화 중 중간쯤입니다(로이터 12/24). <span class="tag">AI 추론</span> 구조 설명은 바뀌지 않았습니다 — 상세: <a href="./2026-11-02.html" style="color:#1d4ed8;">11/02 회차</a></div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 2 · 중동 전쟁과 유가</div>
+          <div class="driver-title">WTI 월평균은 2025년 12월 US$57.87에서 2026년 4월 98.36까지 뛰었고, 12월*은 81.62입니다</div>
+          <div class="driver-body"><span class="tag">확정</span> WTI 근월물 월평균 7월 78.86 → 10월 96.94 → 11월 86.61 → 12월* 81.62. <span class="tag">AI 추론</span> 구조 설명은 바뀌지 않았습니다 — 상세: <a href="./2026-11-16.html" style="color:#1d4ed8;">11/16 회차</a></div>
+        </li>
+        <li class="driver-item">
+          <div class="driver-rank">드라이버 3 · 미-캐 통상 재편</div>
+          <div class="driver-title">338조 50% 관세(9/15)와 품목 조정(10/30) 뒤 합의 논의가 해를 넘길 수 있습니다</div>
+          <div class="driver-body"><span class="tag">AI 추론</span> 관세는 환율보다 Green Oil 수익에 훨씬 큰 변수입니다. 구조 설명은 바뀌지 않았습니다 — 상세: <a href="./2026-10-12.html" style="color:#1d4ed8;">10/12 회차</a></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ── 장기 ── -->
+    <div id="panel-longterm" class="period-panel">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-box-val">1.3940</div><div class="stat-box-lbl">2026 YTD<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-15" style="color:#6b7f6b;text-decoration:none;">15</a></sup> 평균 (246영업일)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.3978</div><div class="stat-box-lbl">2025 연평균 (10년 최고)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.2535</div><div class="stat-box-lbl">2021 연평균 (10년 최저)</div></div>
+        <div class="stat-box"><div class="stat-box-val">1.3328</div><div class="stat-box-lbl">10년 평균 (2017–2026, 일별)</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="chartLongterm"></canvas></div>
+      <div class="chart-sub-label"><span>📐 US 2Y − CA 2Y 금리차 (bp) · 연평균 &nbsp;·&nbsp; 2020–21 마이너스에서 <strong>2025–26년 120bp 안팎</strong>으로 역전</span></div>
+      <div class="chart-wrap-sub"><canvas id="chartLongtermSub"></canvas></div>
+      <div class="data-note">
+        <strong>📊 10년 시야에서 현재 레벨의 위치</strong><br>
+        2026년 YTD 평균 <strong>1.3940</strong>은 10년 평균 <strong>1.3328</strong>보다 <strong>612pip 높고</strong>, 12/24 참고환율 <strong>1.4339</strong>는 <strong>2025년 연평균(1.3978)보다 361pip 높습니다</strong>. 2021년 연평균(1.2535)과 비교하면 <strong>USD 100만 달러당 C$180,400</strong>이 더 들어오는 레벨입니다.
+        <br><br>
+        <strong>구조적 배경은 금리입니다.</strong> 2020–21년에는 미국 2년물이 캐나다보다 낮았고(연평균 −12bp, −21bp), 2025–26년에는 그 관계가 120bp 안팎으로 뒤집혔습니다. 12/24 격차 <strong>161bp</strong>는 2026년 평균(약 122bp)보다 39bp 넓습니다.
+        <br><br>
+        <strong>Green Oil 관점:</strong> <span class="tag">AI 추론</span> 10년 시야에서 현재 레벨은 여전히 CAD 약세 쪽이며, 2025년 2월 고점(1.4603)까지는 264pip 남아 있습니다. 장기 환전·헤지 비중은 회사의 실제 노출액과 기존 계약을 확인한 뒤 정하시기를 권합니다.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Risk Radar -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-risk">⚡</div>
+      <div class="card-title">리스크 레이더 <span>Green Oil 수익에 직접 영향을 주는 환율 리스크와 기회</span></div>
+    </div>
+    <div class="risk-grid">
+
+      <div class="risk-col red">
+        <div class="risk-col-title">🔴 관심 요망 (2–4주)</div>
+
+        <div class="risk-entry"><strong>⏳ 1/1 자동차·부품·철강 50% 관세 시한</strong> — <span class="tag">보도</span> 시행 명령이나 포고는 아직 없고(CBC 12/28), 미국 대사는 연기 가능성을 열어 뒀습니다. <span class="tag">분석가</span> 스코샤은행: 시행되지 않는 쪽이 기본 시나리오. <span class="tag">AI 추론</span> 시행되면 CAD 약세, 연기·합의면 CAD 강세 재료입니다. 연말연시에는 거래가 얇아 반응이 커질 수 있습니다.<br><br><strong>Green Oil 조치:</strong> <strong>[재무 · 12/31까지]</strong> 선행 확인: 1월 USD 수취 예정액 → 확인되면 일부 환전을 시한 전에 할지 뒤에 할지 검토하실 수 있습니다(경영진 요약 권고 1). <strong>[경영기획·대미 영업 · 1/1 전]</strong> 338조 유지를 전제로 가격 조건을 두고, 발표가 나오면 <span class="code-chip">1518.00.40</span> 포함 여부부터 확인하시기를 권합니다(권고 2).</div>
+
+        <div class="risk-entry"><strong>📐 금리차 161bp와 환율의 엇갈림</strong> — <span class="tag">시장</span> 연준 1월 인상 확률 85%(12/24 보도) → 82%(12/28 보도, CME<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-16" style="color:#6b7f6b;text-decoration:none;">16</a></sup> FedWatch). <span class="tag">AI 추론</span> 금리차만 보면 USD/CAD는 다시 오를 여지가 있고, 이미 값에 들어갔다면 되돌림이 이어질 수 있습니다. 12/30 연준 회의록이 첫 확인 지점입니다.<br><br><strong>Green Oil 조치:</strong> 별도 조치 없음 — 권고 1의 노출액 확인으로 충분합니다.</div>
+
+        <div class="risk-entry"><strong>🔴 UCO 50% 추가관세 — 그대로</strong> — <span class="tag">확정</span> 포고 11064 부속서 I의 <span class="code-chip">1518.00.40</span>, 12/21~12/28 게재분에 새 338조 문서 없음. <span class="tag">AI 추론</span> 이번 주 환율 변동 0.60%는 50% 관세와 비교할 수 없는 크기입니다. 상세: <a href="../uco/2026-12-28.html" style="color:#1d4ed8;">UCO 리포트 12/28</a>.</div>
+      </div>
+
+      <div class="risk-col amber">
+        <div class="risk-col-title">🟡 모니터링 (1–3개월)</div>
+
+        <div class="risk-entry"><strong>🌍 지정학 — 쿠바·이란</strong> — <span class="tag">보도</span> 미국 대통령이 12/28 쿠바 공격을 발표하고 보복하면 추가 행동을 하겠다고 경고했습니다. 달러지수는 106.40 부근으로 올랐고, 유가는 공급 차질이 뚜렷하지 않아 80달러 아래로 내렸다고 보도됐습니다(FXStreet·Trading Economics 12/28). <span class="tag">AI 추론</span> 안전자산 수요는 USD 강세, 유가 약세는 CAD 약세 쪽이어서 둘 다 USD/CAD를 올리는 방향입니다.</div>
+
+        <div class="risk-entry"><strong>🇨🇳 미·중 — 휴전 연장과 반도체 통제</strong> — <span class="tag">보도</span> 휴전은 2027-07-10까지 6개월 연장됐지만(데일리 브리프 12/24 인용), 대통령은 12/27 반도체 수출통제 강화 법안을 서명 없이 발효시키겠다고 말했습니다(FXStreet 12/28). <span class="tag">AI 추론</span> 중국이 맞대응하면 위험 회피로 CAD에 부담이 됩니다.</div>
+
+        <div class="risk-entry"><strong>🌾 카놀라 종자 선물(ICE<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-17" style="color:#6b7f6b;text-decoration:none;">17</a></sup>, C$/톤)</strong> — <span class="tag">보도</span> 3월물 12/18 <strong>C$784.60</strong> → 12/23 <strong>789.10</strong>(+0.6%, 같은 날 카놀라 리포트). 12/24 정산가는 확인하지 못했고 12/28까지 휴장입니다. <span class="tag">AI 추론</span> CAD가 강해진 주에도 소폭 올라, 환율보다 캐나다 안의 종자 수급 재료가 컸다고 봅니다. 주간 값·판단은 카놀라 리포트를 따릅니다.</div>
+
+        <div class="risk-entry"><strong>🌎 미국 301조 멕시코 판정 · CUSMA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-18" style="color:#6b7f6b;text-decoration:none;">18</a></sup> 공동검토(2027-01-12)</strong> — 이번 주 새 내용 없음 — 상세: <a href="./2026-12-21.html" style="color:#1d4ed8;">12/21 회차</a>.</div>
+      </div>
+
+      <div class="risk-col green">
+        <div class="risk-col-title">🟢 기회 요인</div>
+
+        <div class="risk-entry"><strong>💰 1.4339는 올해 평균보다 399pip 높은 자리입니다</strong> — <span class="tag">확정</span> USD 100만 달러 수취 기준 비교(12/24 BOC 참고환율 1.4339):<br>
+        · 직전 참고환율 12/18(1.4426) 대비 <strong>C$8,700 감소</strong><br>
+        · 52주 고점 12/16(1.4470) 대비 <strong>C$13,100 감소</strong><br>
+        · 11월 평균(1.4203) 대비 <strong>C$13,600 증가</strong><br>
+        · 10월 평균(1.4135) 대비 <strong>C$20,400 증가</strong><br>
+        · Q3 평균(1.3993) 대비 <strong>C$34,600 증가</strong><br>
+        · 2025 연평균(1.3978) 대비 <strong>C$36,100 증가</strong><br>
+        · 2026 YTD 평균(1.3940) 대비 <strong>C$39,900 증가</strong><br>
+        · 52주 평균(1.3937) 대비 <strong>C$40,200 증가</strong><br>
+        · 52주 저점 1/29(1.3515) 대비 <strong>C$82,400 증가</strong><br><br>
+        <span class="tag">AI 추론</span> 위 금액은 USD 100만 달러를 가정한 환산 예시이며 회사의 실제 노출액이 아닙니다.</div>
+
+        <div class="risk-entry"><strong>⛽ 미국 경유 소매가 하락 이어짐</strong> — <span class="tag">확정</span> 12/21 관측 <strong>US$4.786/갤런</strong>(전주 5.015, −0.229), 8주 연속 하락(EIA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-19" style="color:#6b7f6b;text-decoration:none;">19</a></sup> 12/22 발표, 같은 날 UCO 리포트에서 원문 확인). 다음 발표에 12/22~12/24 유가 등락이 반영됩니다. 캐나다 내 실제 구매 단가는 회사 자료로 확인하시기를 권합니다.</div>
+
+        <div class="risk-entry"><strong>🛠 캐나다 보복관세 감면</strong> — 변화 없음(SOR<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-20" style="color:#6b7f6b;text-decoration:none;">20</a></sup>/2026-235, 2028-07-01 전 반입분) — 상세: <a href="./2026-11-23.html#legal-check" style="color:#1d4ed8;">11/23 회차 D</a>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 관세·환급 원문 대조 ── -->
+  <div class="card" id="legal-check">
+    <div class="card-header">
+      <div class="card-icon icon-risk">🔎</div>
+      <div class="card-title">관세·환급 원문 대조 <span>공식 원문과 조항 · 이번 주 새 문서 여부 포함</span></div>
+    </div>
+
+    <div class="source-row"><div class="src-num">A</div><div>
+        <strong>미국 338조 50% 추가관세의 UCO 적용 — 그대로</strong> <span class="tag">확정</span><br>
+        <div class="src-meta">원문: <a href="https://www.federalregister.gov/documents/2026/09/14/2026-18838/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset" target="_blank" style="color:#1d4ed8;">포고 11064(연방관보 2026-18838)</a> · 적용 조항: <strong>부속서 I</strong>에 <span class="code-chip">1518.00.40</span> 수록 · 시행: <strong>2026-09-15 00:01 ET<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-21" style="color:#6b7f6b;text-decoration:none;">21</a></sup> 이후 소비용 반입·창고 반출분</strong>. 포고 11076의 해제 목록에도 없음 — 상세: <a href="./2026-11-02.html#legal-check" style="color:#1d4ed8;">11/02 회차 B</a>.</div>
+    </div></div>
+
+    <div class="source-row"><div class="src-num">B</div><div>
+        <strong>이번 주 새 문서(연방관보) — 338조·UCO 관련 없음</strong> <span class="tag">확정</span><br>
+        <div class="src-meta"><a href="https://www.federalregister.gov/documents/search?conditions%5Btype%5D%5B%5D=PRESDOCU&conditions%5Bpublication_date%5D%5Bgte%5D=12%2F21%2F2026" target="_blank" style="color:#1d4ed8;">연방관보 API<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">22</sup>(대통령 문서, 게재일 12/21 이후)</a> 0건. 전문 검색 “used cooking oil”·“1518.00.40”·“section 338”·“products of Canada”(같은 기간 전체 문서)도 모두 0건. “USMCA” 검색 1건은 협정 10.12조에 따른 양국 패널 심사 요청 공고(2026-26335, 12/28)로 338조와 무관합니다. 백악관 대통령 조치 목록(12/21~12/24)에도 캐나다 자동차 관세나 338조 문서는 없었습니다.</div>
+    </div></div>
+
+    <div class="source-row"><div class="src-num">C</div><div>
+        <strong>미국 환급(drawback) — 가능성 · 실제 회수액 · Green Oil 귀속액</strong> — 변화 없음<br>
+        <div class="src-meta"><span class="tag">확정</span> <strong>환급 가능성:</strong> <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/429db0c" target="_blank" style="color:#1d4ed8;">CBP<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">23</sup> CSMS #69851916</a> — 9903.03.12~9903.03.14 추가관세는 환급 대상이라는 세관 집행 지침(행정 지침)입니다. <span class="tag">AI 추론</span> <strong>실제 회수 가능액:</strong> 미산정. <strong>Green Oil 귀속액:</strong> 계약서·수입신고 명의 확인 전에는 가정하지 않습니다. 상세: <a href="./2026-10-19.html#legal-check" style="color:#1d4ed8;">10/19 회차 C</a></div>
+    </div></div>
+
+    <div class="source-row"><div class="src-num">D</div><div>
+        <strong>캐나다 보복관세 감면 — 변화 없음</strong><br>
+        <div class="src-meta"><span class="tag">확정</span> 근거: <a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-09-23/html/sor-dors186-eng.html" target="_blank" style="color:#1d4ed8;">SOR/2026-186</a> 부수 개정 제5조가 「미국 부가관세 감면 명령(2025)」 제3조를 대체(제조·가공용 수입품) · <a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors235-eng.html" target="_blank" style="color:#1d4ed8;">SOR/2026-235</a> 제7조(2028-07-01 전 반입분)·제10조(11/9 시행). <a href="https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html" target="_blank" style="color:#1d4ed8;">캐나다 관보 Part II 2026년 색인</a>의 최신호는 12/16 호이고, 새 감면 개정 명령은 확인한 출처와 기간에서 발견되지 않았습니다. <span class="tag">확인 필요</span> 트레일러 12/1 제외의 품목별 대조는 이번 회차에도 하지 못했습니다. 상세: <a href="./2026-11-23.html#legal-check" style="color:#1d4ed8;">11/23 회차 D</a></div>
+    </div></div>
+  </div>
+
+  <!-- ── 지난주 권고 점검 ── -->
+  <div class="card" id="last-week-check">
+    <div class="card-header">
+      <div class="card-icon icon-driver">🔁</div>
+      <div class="card-title">지난주 권고 점검 <span>12/21 회차 권고의 실행 여부와 판단 변경</span></div>
+    </div>
+    <div class="src-meta" style="line-height:1.8;padding:0 4px 6px;">
+      1. <strong>[재무] 12/23까지 USD 수취 예정액 확인 → 52주 꼭대기 근처에서 일부 환전 검토</strong> — <strong>미확인(회사 확인 필요)</strong>, 기한 지남. 결과: 환율은 1.4426에서 1.4339로 내려, 지난주 수준에서 환전했다면 USD 100만 달러당 C$8,700 유리했습니다. 기한을 1/1 관세 시한 전인 <strong>12/31</strong>로 옮겨 권고 1로 이어 갑니다.<br>
+      2. <strong>[경영기획·대미 영업] 338조(UCO 50%) 유지를 전제로 미국향 가격 조건 유지</strong> — <strong>미확인(회사 확인 필요)</strong>. 합의도 새 조치도 없어 판단을 바꾸지 않습니다(권고 2).<br>
+      3. <strong>[구매·재무] 미국산 트레일러·탱크 장비의 감면 대조</strong> — <strong>미확인(회사 확인 필요)</strong>. 변화 없음(권고 3).<br>
+      <strong>빗나간 판단:</strong> 지난 회차는 금리 기대 차이가 그대로인 한 “1.44대가 쉽게 깨지기 어렵다”고 보았습니다. 금리차가 더 벌어졌는데도 12/21에 1.43대로 내려와 이 판단은 맞지 않았습니다. 연말의 얇은 거래와 미 달러 되돌림을 작게 본 것이 이유입니다. 이번 회차부터 금리차만으로 방향을 단정하지 않겠습니다.<br>
+      <strong>지난 회차 잠정값 다시 받기:</strong> 12/17·12/18 캐나다 2년물(3.21%·3.25%)을 다시 조회해 그대로임을 확인했습니다. 정정할 것이 없습니다.
+    </div>
+  </div>
+
+  <!-- ── 검증 기록 ── -->
+  <div class="card" id="verify-log">
+    <div class="card-header">
+      <div class="card-icon icon-sources">🧾</div>
+      <div class="card-title">검증 기록 <span>검색 범위 · 확인 시각(미 동부시간)</span></div>
+    </div>
+    <div class="src-meta" style="line-height:1.8;padding:0 4px 6px;">
+      · 작성 시각: <strong>12/28 오후(ET)</strong>. 본문 기준일은 12/24입니다. 12/25와 12/28 참고환율은 확인 시점까지 공표되지 않았습니다.<br>
+      · BOC Valet(FXUSDCAD<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-24" style="color:#6b7f6b;text-decoration:none;">24</a></sup> 2017-01-01 이후 전량 · BD.CDN.2YR.DQ.YLD · FXMUSDCAD · V39079)과 미 재무부 일별 국채 금리 CSV(2017~2026): 12/28 13:30 ET 전후 조회, 모두 12/24까지. 52주 = 2025-12-25~2026-12-24, 249영업일. 금리차 161bp 이상이었던 직전 날은 2026-10-14(161bp)로 일별 이력에서 직접 셌습니다.<br>
+      · 원문을 열어 확인: 미국 경제분석국 11월 PCE(12/23) · 캐나다 통계청 10월 GDP(12/23, 11월 속보치는 로이터 기사로 확인) · BOC 12월 회의 요약(12/23) · 연준 2027년 회의 일정표 · 로이터 12/23·12/24 기사 4건(Kitco 게재) · FXStreet 12/23·12/24·12/28 · CBC 12/28 관세 분석 · Investing.com 12/21 · 블룸버그 12/28(CMT News 게재) · 신화통신 12/22 유가 기사(The Star 게재).<br>
+      · WTI·브렌트: CNBC 근월물 이력(@CL<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-25" style="color:#6b7f6b;text-decoration:none;">25</a></sup>.1·@LCO.1) 한 출처로 계산 — 12월* WTI 평균 US$81.62(18거래일), 2026 YTD US$84.88(244거래일). WTI는 12/21 1월물, 12/22부터 2월물이어서 주간 변동에 만기 교체가 섞여 있습니다. 같은 2월물끼리의 비교(12/18 80.69 → 12/24 80.93)는 야후 2월물 이력으로 확인했습니다. 12/24 WTI는 자료마다 달라(CNBC·야후 80.93, Brownfield 80.63), 두 시세 이력이 일치하는 80.93을 썼습니다.<br>
+      · 연방관보 API(게재일 12/21 이후)와 백악관 대통령 조치 목록: 12/28 13:30~13:50 ET 조회. 결과는 원문 대조 B.<br>
+      · 보도로만 확인(원자료 미확인): 연준·BOC 금리 확률 · 캐나다 11월 GDP 속보치 · 미국 대사 발언 · 총리 인터뷰 · 미·중 휴전 연장 · 쿠바 공격과 12/28 시장 시세 · BOC 총재 인터뷰. 카놀라 선물은 카놀라 리포트 인용입니다. MT Newswires 12/22 기사는 제목과 첫 문장만 열렸습니다.<br>
+      · 확인 못 함: 1/1 자동차 관세의 공식 문안 · 미-캐 합의 문안 · 카놀라 12/24 정산가 · 트레일러 12/1 제외의 품목별 목록.<br>
+      · 발견되지 않음: 338조 새 포고·UCO 관련 새 문서(12/21~12/28 게재) · 1/1 자동차·부품·철강 인상 행정명령 · 미-캐 합의의 공식 문서 · 캐나다 감면 명령의 새 개정(관보 Part II 12/16 호까지).<br>
+      · 리포트 간 대조: 같은 날 <a href="../uco/2026-12-28.html" style="color:#1d4ed8;">UCO 리포트(12/28)</a>·<a href="../canola/2026-12-28.html" style="color:#1d4ed8;">카놀라 리포트(12/28)</a>와 대조했습니다 — 338조 UCO 50% 그대로, 연방관보 “section 338” 0건(12/21~12/28), 대미 합의 발표 없음, 1/1 위협은 시행 명령 없음, 경유 US$4.786/갤런, 카놀라 3월물 12/23 C$789.10으로 일치합니다. 원유는 두 리포트가 Brownfield 기준(12/23 US$81.27, 12/24 80.63), 이 리포트가 시세 이력 기준(81.29, 80.93)이어서 다르며 출처 차이입니다.<br>
+      · 일관성 점검: 제목·파일명·날짜(2026-12-28) · 단위(USD/CAD 소수 4자리, WTI·브렌트 US$/배럴, 금리차 bp) · USD 100만 달러 환산(1.4339 기준) · 52주 위치((1.4339−1.3515)/(1.4470−1.3515) = 86.3%) · 주간 변동((1.4339−1.4426)/1.4426 = −0.60%) · 1개월 변동((1.4339−1.4296)/1.4296 = +0.30%) · 브렌트 주간((90.80−90.02)/90.02 = +0.9%) · 내부 링크를 확인했습니다.
+    </div>
+  </div>
+
+  <!-- ── 출처 ── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-sources">🔗</div>
+      <div class="card-title">주요 출처 <span>Sources · 모든 환율 수치는 1차 출처 기준</span></div>
+    </div>
+    <div class="source-row"><div class="src-num">1</div><div>
+        <a class="src-link" href="https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=30" target="_blank">Bank of Canada Valet API — FXUSDCAD 일평균 참고환율</a>
+        <div class="src-meta">직전 12/18 <strong>1.4426</strong> · 12/21 <strong>1.4394</strong> · 12/22 <strong>1.4347</strong> · 12/23 <strong>1.4377</strong> · 12/24 <strong>1.4339</strong> · 52주 저점 <strong>1.3515</strong>(1/29) · 고점 <strong>1.4470</strong>(12/16) · 평균 <strong>1.3937</strong> · 11월 평균 <strong>1.4203</strong>(<a href="https://www.bankofcanada.ca/valet/observations/FXMUSDCAD/json?recent=14" target="_blank" style="color:#1d4ed8;">FXMUSDCAD</a>) · 12월* <strong>1.4342</strong>(18영업일) · Q4* <strong>1.4221</strong>(59영업일) · 2026 YTD <strong>1.3940</strong>(246영업일)</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">2</div><div>
+        <a class="src-link" href="https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/json?recent=20" target="_blank">Bank of Canada Valet API — 캐나다 2년물 국채 금리 · 기준금리</a>
+        <div class="src-meta">12/18 <strong>3.25%</strong> · 12/21 <strong>3.29%</strong> · 12/22 <strong>3.28%</strong> · 12/23 <strong>3.27%</strong> · 12/24 <strong>3.24%</strong> · 기준금리 <a href="https://www.bankofcanada.ca/valet/observations/V39079/json?recent=10" target="_blank" style="color:#1d4ed8;">V39079</a> <strong>2.75%</strong></div>
+    </div></div>
+    <div class="source-row"><div class="src-num">3</div><div>
+        <a class="src-link" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-yield-curve-rates" target="_blank">U.S. Treasury — 일별 국채 금리 (2년물)</a>
+        <div class="src-meta">12/18 <strong>4.81%</strong> · 12/21 <strong>4.86%</strong> · 12/22 <strong>4.85%</strong> · 12/23 <strong>4.86%</strong> · 12/24 <strong>4.85%</strong></div>
+    </div></div>
+    <div class="source-row"><div class="src-num">4</div><div>
+        <a class="src-link" href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026" target="_blank">U.S. Bureau of Economic Analysis — 11월 개인소득·지출 (12/23)</a>
+        <div class="src-meta">PCE 물가 전년 대비 3.8% · 근원 3.4% · 다음 발표 2027-01-28</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">5</div><div>
+        <a class="src-link" href="https://www150.statcan.gc.ca/n1/daily-quotidien/261223/dq261223a-eng.htm" target="_blank">캐나다 통계청 — 산업별 GDP, 2026년 10월 (12/23)</a>
+        <div class="src-meta">+0.2% · 석유·가스 채굴 +4.0% · 제조업 +1.3% · 도매 −1.9%</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">6</div><div>
+        <a class="src-link" href="https://www.bankofcanada.ca/2026/12/summary-of-governing-council-deliberations-fixed-announcement-date-of-december-9-2026/" target="_blank">Bank of Canada — 12월 9일 결정 회의 요약 (12/23 공개)</a>
+        <div class="src-meta">“분명한 합의”로 2.75% 인상 · 추가 조정 전 새 정보 확인</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">7</div><div>
+        <a class="src-link" href="https://www.kitco.com/news/off-the-wire/2026-12-24/canadian-dollar-edges-higher-clawing-back-some-its-annual-decline" target="_blank">로이터(Kitco 게재) — 캐나다달러 소폭 강세 (12/24)</a>
+        <div class="src-meta">장중 1.4310 · 연방 적자 · TD 의견 · 함께 보기: <a href="https://www.kitco.com/news/off-the-wire/2026-12-23/canadian-dollar-weakens-gdp-data-supports-bets-rate-hike-pause" target="_blank" style="color:#1d4ed8;">12/23 캐나다달러</a> · <a href="https://www.kitco.com/news/off-the-wire/2026-12-24/dollar-eyes-best-year-2022-yuan-rises-trade-truce" target="_blank" style="color:#1d4ed8;">12/24 미 달러</a> · <a href="https://www.kitco.com/news/off-the-wire/2026-12-24/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us" target="_blank" style="color:#1d4ed8;">12/24 다음 주 전망</a></div>
+    </div></div>
+    <div class="source-row"><div class="src-num">8</div><div>
+        <a class="src-link" href="https://www.fxstreet.com/analysis/canadian-dollar-faces-a-january-1-us-tariff-threat-of-50-on-vehicles-and-parts-202612231705" target="_blank">FXStreet — 1/1 자동차·부품 50% 관세 시한과 캐나다달러 (12/23)</a>
+        <div class="src-meta">행정명령 미서명 · 스코샤은행 의견 · 함께 보기: <a href="https://www.fxstreet.com/news/canadian-dollar-weakens-amid-fresh-geopolitical-tensions-hawkish-fed-outlook-202612281245" target="_blank" style="color:#1d4ed8;">FXStreet 12/28</a> · <a href="https://ca.finance.yahoo.com/news/carney-says-canada-u-trade-113000492.html" target="_blank" style="color:#1d4ed8;">Yahoo Canada 12/22 통상 협상</a> · <a href="https://tradingeconomics.com/canada/currency" target="_blank" style="color:#1d4ed8;">Trading Economics</a></div>
+    </div></div>
+    <div class="source-row"><div class="src-num">9</div><div>
+        <a class="src-link" href="https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854" target="_blank">CBC — 1/1 자동차·부품·철강 50% 관세 시한 분석 (12/28)</a>
+        <div class="src-meta">행정명령·포고 없음 · 시행 가능성 20%(전직 업계 임원) · 미국 대사의 시한 연기 언급</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">10</div><div>
+        <a class="src-link" href="https://www.canadianmortgagetrends.com/newsdesk/2026/12/28/every-interest-rate-move-is-live-macklem-tells-globe-and-mail/" target="_blank">블룸버그(CMT News 게재) — BOC 총재 인터뷰 (12/28)</a>
+        <div class="src-meta">“모든 금리 결정이 열려 있다”</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">11</div><div>
+        <a class="src-link" href="https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=@CL.1" target="_blank">유가 — WTI 근월물 일별 정산가 (CNBC 이력 @CL.1)</a>
+        <div class="src-meta">12/18 <strong>$81.25</strong> · 12/21 <strong>$81.94</strong> · 12/22 <strong>$84.34</strong> · 12/23 <strong>$81.29</strong> · 12/24 <strong>$80.93</strong> · 브렌트(<a href="https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=@LCO.1" target="_blank" style="color:#1d4ed8;">@LCO.1</a>) 12/18 $90.02 → 12/24 $90.80 · 대조: <a href="https://www.thestar.com.my/news/world/2026/12/23/crude-futures-settle-higher" target="_blank" style="color:#1d4ed8;">신화통신 12/22</a> · <a href="https://edgeconsultancykw.com/oil-update-24-december-2026/" target="_blank" style="color:#1d4ed8;">The Edge 12/24</a> · 장기 차트의 2017–2025년 WTI는 <a href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm" target="_blank" style="color:#1d4ed8;">EIA 현물</a> 연평균(지난 회차에서 확인한 값)</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">12</div><div>
+        <a class="src-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank">Federal Reserve — 회의 일정표</a>
+        <div class="src-meta">2027년 첫 회의 1월 26~27일</div>
+    </div></div>
+    <div class="source-row"><div class="src-num">13</div><div>
+        <a class="src-link" href="https://www.investing.com/news/forex-news/loonie-kicks-off-the-week-on-a-positive-note-amid-dip-in-the-us-dollar-5098757" target="_blank">Investing.com — 캐나다달러 강세 출발 (12/21)</a>
+        <div class="src-meta">달러지수 106.18 · 함께 보기: <a href="https://squawknews.com/news/1137038-us-dollar-weakens-against-canada-s-loonie-as-oil-prices-jump" target="_blank" style="color:#1d4ed8;">MT Newswires 12/22</a></div>
+    </div></div>
+    <div class="source-row"><div class="src-num">14</div><div>
+        <a class="src-link" href="../daily/2026-12-24.html">Green Oil 데일리 브리프 (12/22 ~ 12/25)</a>
+        <div class="src-meta">교차 확인용 · 미·중 휴전 · 경유 · 카놀라 · <a href="../daily/2026-12-22.html" style="color:#1d4ed8;">12/22</a> · <a href="../daily/2026-12-23.html" style="color:#1d4ed8;">12/23</a> · <a href="../daily/2026-12-25.html" style="color:#1d4ed8;">12/25</a> · 직전 FX 회차: <a href="./2026-12-21.html" style="color:#1d4ed8;">12/21</a></div>
+    </div></div>
+  </div>
+
+  <!-- ── 약자 풀이 ── -->
+  <div class="card" id="abbr-list">
+    <div class="card-header">
+      <div class="card-icon icon-sources">🔤</div>
+      <div class="card-title">약자 풀이 <span>본문 약자 옆 작은 번호 · 영문 원래 이름 · 한글 뜻 · 처음 나오는 곳에만 번호</span></div>
+    </div>
+    <div class="src-meta" style="line-height:1.8;padding:0 4px 6px;font-size:11.5px;color:#475569;">
+      <div id="abbr-1"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">1</span><strong>USD · CAD · US$ · C$</strong> — U.S. Dollar · 미국 달러 / Canadian Dollar · 캐나다 달러</div>
+      <div id="abbr-2"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">2</span><strong>WTI</strong> — West Texas Intermediate · 서부 텍사스산 원유(미국 기준 원유)</div>
+      <div id="abbr-3"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">3</span><strong>bp</strong> — basis point · 0.01%포인트</div>
+      <div id="abbr-4"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">4</span><strong>USD/CAD</strong> — 미국 달러 1달러를 사는 데 드는 캐나다 달러(숫자가 커지면 캐나다 달러 약세)</div>
+      <div id="abbr-5"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">5</span><strong>BOC</strong> — Bank of Canada · 캐나다 중앙은행</div>
+      <div id="abbr-6"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">6</span><strong>pip</strong> — percentage in point · 환율 최소 변동 단위(USD/CAD 0.0001)</div>
+      <div id="abbr-7"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">7</span><strong>AI</strong> — Artificial Intelligence · 인공지능(「AI 추론」= 이 리포트가 자료를 엮어 낸 판단)</div>
+      <div id="abbr-8"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">8</span><strong>PCE</strong> — Personal Consumption Expenditures · 미국 개인소비지출 물가지수(연준이 보는 물가 지표)</div>
+      <div id="abbr-9"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">9</span><strong>GDP</strong> — Gross Domestic Product · 국내총생산</div>
+      <div id="abbr-10"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">10</span><strong>UCO</strong> — Used Cooking Oil · 폐식용유</div>
+      <div id="abbr-11"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">11</span><strong>HS</strong> — Harmonized System · 국제 통일 상품분류(관세 품목 번호)</div>
+      <div id="abbr-12"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">12</span><strong>US 2Y · CA 2Y</strong> — 미국 2년물 · 캐나다 2년물 국채 금리</div>
+      <div id="abbr-13"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">13</span><strong>CBC</strong> — Canadian Broadcasting Corporation · 캐나다 공영방송</div>
+      <div id="abbr-14"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">14</span><strong>TD</strong> — Toronto-Dominion Bank · 토론토 도미니언 은행</div>
+      <div id="abbr-15"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">15</span><strong>YTD</strong> — Year to Date · 연초부터 지금까지</div>
+      <div id="abbr-16"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">16</span><strong>CME</strong> — Chicago Mercantile Exchange · 시카고상품거래소(FedWatch = 금리 선물로 계산한 연준 결정 확률)</div>
+      <div id="abbr-17"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">17</span><strong>ICE</strong> — Intercontinental Exchange · 인터콘티넨털 거래소</div>
+      <div id="abbr-18"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">18</span><strong>CUSMA · USMCA</strong> — Canada-United States-Mexico Agreement · 캐나다·미국·멕시코 무역협정(미국에서는 USMCA)</div>
+      <div id="abbr-19"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">19</span><strong>EIA</strong> — U.S. Energy Information Administration · 미국 에너지정보청</div>
+      <div id="abbr-20"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">20</span><strong>SOR</strong> — Statutory Orders and Regulations · 캐나다 법정 명령·규정 번호</div>
+      <div id="abbr-21"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">21</span><strong>ET</strong> — Eastern Time · 미국 동부 시간</div>
+      <div id="abbr-22"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">22</span><strong>API · CSV</strong> — Application Programming Interface · 자동 조회 창구 / Comma-Separated Values · 표 데이터 파일</div>
+      <div id="abbr-23"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">23</span><strong>CBP · CSMS</strong> — U.S. Customs and Border Protection · 미국 관세국경보호청 / Cargo Systems Messaging Service · 세관 화물 안내 공지</div>
+      <div id="abbr-24"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">24</span><strong>FXUSDCAD · FXMUSDCAD · BD.CDN.2YR.DQ.YLD · V39079</strong> — BOC 데이터 계열 코드 · 일별 USD/CAD 참고환율 / 월평균 USD/CAD / 캐나다 2년물 국채 일별 수익률 / BOC 기준금리</div>
+      <div id="abbr-25"><span style="display:inline-block;min-width:22px;color:#1d4ed8;font-weight:700;">25</span><strong>CL · LCO</strong> — CNBC 시세 코드 · WTI 근월물 / 브렌트유 근월물</div>
+    </div>
+  </div>
+
+<div class="footer">Green Oil Inc. · USD/CAD FX Intelligence Report · 2026.12.28 · 모든 USD/CAD 수치는 Bank of Canada 일평균 참고환율 기준(시장 종가·실시간 체결환율 아님)</div>
+
+</div>
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+function switchPeriod(id, btn) {
+  document.querySelectorAll('.period-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.period-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  // 비활성 패널은 display:none이라 차트가 0x0 캔버스에 그려진 채로 남습니다.
+  // 탭이 보이게 된 시점에 다시 크기를 잡아 주지 않으면 그래프가 찌그러져 보입니다.
+  document.querySelectorAll('#panel-' + id + ' canvas').forEach(c => {
+    const ch = Chart.getChart(c);
+    if (ch) ch.resize();
+  });
+}
+
+// ── Chart defaults ──
+Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#64748b';
+
+// ── Dual-axis chart: USD/CAD (left) + WTI (right) ──
+function makeChart(id, labels, cadData, wtiData) {
+  const ctx = document.getElementById(id).getContext('2d');
+  const gradCAD = ctx.createLinearGradient(0, 0, 0, 240);
+  gradCAD.addColorStop(0, 'rgba(29,78,216,0.12)');
+  gradCAD.addColorStop(1, 'rgba(29,78,216,0.00)');
+  return new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'USD/CAD',
+          data: cadData,
+          yAxisID: 'yCAD',
+          borderColor: '#1d4ed8', borderWidth: 2,
+          backgroundColor: gradCAD, fill: true,
+          tension: 0.35, spanGaps: true,
+          pointBackgroundColor: '#1d4ed8', pointRadius: 3, pointHoverRadius: 5
+        },
+        {
+          label: 'WTI (USD/bbl)',
+          data: wtiData,
+          yAxisID: 'yWTI',
+          borderColor: '#f59e0b', borderWidth: 2,
+          backgroundColor: 'transparent', fill: false,
+          tension: 0.35, spanGaps: true,
+          pointBackgroundColor: '#f59e0b', pointRadius: 3, pointHoverRadius: 5,
+          borderDash: [4, 3]
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          align: 'end',
+          labels: { boxWidth: 14, padding: 12, font: { size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              if (ctx.parsed.y === null) return null;
+              if (ctx.dataset.yAxisID === 'yCAD') return ' USD/CAD: ' + ctx.parsed.y.toFixed(4);
+              return ' WTI: $' + ctx.parsed.y.toFixed(2) + '/bbl';
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: '#f1f5f9' }, ticks: { maxRotation: 0 } },
+        yCAD: {
+          position: 'left',
+          grid: { color: '#f1f5f9' },
+          ticks: { callback: v => v.toFixed(4), color: '#1d4ed8', font: { size: 10 } },
+          title: { display: true, text: 'USD/CAD', color: '#1d4ed8', font: { size: 10 } }
+        },
+        yWTI: {
+          position: 'right',
+          grid: { drawOnChartArea: false },
+          ticks: { callback: v => '$' + v.toFixed(0), color: '#f59e0b', font: { size: 10 } },
+          title: { display: true, text: 'WTI ($/bbl)', color: '#f59e0b', font: { size: 10 } }
+        }
+      }
+    }
+  });
+}
+
+// ── Sub-chart: US 2Y − CA 2Y spread (bp) ──
+// 양수 = 미국 2년물이 캐나다보다 높음 → USD 강세·CAD 약세 압력 → USD/CAD 상승과 동행
+// 막대 위(음수는 아래)에 bp 숫자를 적는 작은 플러그인 — 숫자 없이는 높낮이 차이가 잘 안 보입니다
+const barValueLabels = {
+  id: 'barValueLabels',
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart;
+    ctx.save();
+    ctx.font = "600 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    ctx.fillStyle = '#334155';
+    ctx.textAlign = 'center';
+    chart.getDatasetMeta(0).data.forEach((bar, i) => {
+      const v = chart.data.datasets[0].data[i];
+      if (v == null) return;
+      const neg = v < 0;
+      ctx.textBaseline = neg ? 'top' : 'bottom';
+      ctx.fillText((v > 0 ? '+' : '') + v, bar.x, neg ? bar.y + 2 : bar.y - 2);
+    });
+    ctx.restore();
+  }
+};
+
+// y축을 0이 아니라 '가장 작은 값 바로 아래'에서 시작해 주간 몇 bp 차이도 막대 높이로 드러나게 합니다.
+// 음수가 섞인 구간(장기)은 범위에 0이 자연히 들어가므로 같은 식으로 둡니다.
+function spreadAxisRange(values) {
+  const v = values.filter(x => x != null);
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const pad = Math.max(2, Math.round((hi - lo) * 0.25));
+  return { min: Math.floor((lo - pad) / 5) * 5, max: Math.ceil((hi + pad) / 5) * 5 };
+}
+
+function makeSubChart(id, labels, spreadData) {
+  const ctx = document.getElementById(id).getContext('2d');
+  const range = spreadAxisRange(spreadData);
+  return new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'US 2Y − CA 2Y (bp)',
+        data: spreadData,
+        backgroundColor: spreadData.map(v => v >= 0 ? 'rgba(251,146,60,0.55)' : 'rgba(34,197,94,0.55)'),
+        borderColor:     spreadData.map(v => v >= 0 ? '#ea580c'              : '#16a34a'),
+        borderWidth: 1, borderRadius: 3
+      }]
+    },
+    plugins: [barValueLabels],
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 14 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y > 0 ? '+' : ''}${ctx.parsed.y}bp` } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 0 } },
+        y: {
+          min: range.min, max: range.max,
+          grid: { color: '#f1f5f9' },
+          ticks: { callback: v => v + 'bp', font: { size: 9 }, maxTicksLimit: 4 },
+          border: { dash: [3,3] }
+        }
+      }
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  CHART DATA — 전량 1차 출처 산출값 (2026-12-28 재산출, 이월 없음 · 2017–2025 WTI 연평균은 확정치 재사용)
+//  USD/CAD : Bank of Canada Valet API (FXUSDCAD) — 일별·월평균·연평균 모두 자체 산출 (11월 평균은 FXMUSDCAD 1.4203과 일치)
+//  WTI     : CNBC 근월물 이력(@CL.1) 일별 정산가와 그 월평균 · 장기 차트의 2017–2025만 EIA 현물 연평균
+//  금리차   : U.S. Treasury 일별 2년물 − BOC BD.CDN.2YR.DQ.YLD (양측 공표일만 매칭)
+// ══════════════════════════════════════════════════════════════
+
+// ── 주간 (12/21–12/24, 기준선 = 직전 참고환율 12/18) ──
+// 12/22 = WTI +3.3% → 1.4347(−0.0047) · 12/23 = 미국 근원 PCE 3.4%·유가 −3.6% → 1.4377(+0.0030)
+// 12/24 = 얇은 거래 속 미 달러 약세 → 1.4339(−0.0038, 12/9 이후 최저)
+const weeklyChart = makeChart('chartWeekly',
+  ['12/18 (금)', '12/21 (월)', '12/22 (화)', '12/23 (수)', '12/24 (목)'],
+  [1.4426, 1.4394, 1.4347, 1.4377, 1.4339],
+  [81.25, 81.94, 84.34, 81.29, 80.93]
+);
+
+makeSubChart('chartWeeklySub',
+  ['12/18', '12/21', '12/22', '12/23', '12/24'],
+  [156, 157, 157, 159, 161]
+);
+
+// ── 월간 (최근 1개월 이동 구간 11/24–12/24) ──
+makeChart('chartMonthly',
+  ['11/24', '11/25', '11/26', '11/27', '11/30', '12/1', '12/2', '12/3', '12/4', '12/7', '12/8', '12/9', '12/10', '12/11', '12/14', '12/15', '12/16', '12/17', '12/18', '12/21', '12/22', '12/23', '12/24'],
+  [1.4296, 1.4219, 1.4243, 1.4247, 1.4275, 1.4265, 1.4235, 1.4266, 1.4213, 1.4239, 1.4256, 1.4288, 1.4378, 1.4371, 1.4428, 1.4412, 1.4470, 1.4449, 1.4426, 1.4394, 1.4347, 1.4377, 1.4339],
+  [82.05, 83.68, null, 83.08, 82.40, 86.41, 86.99, 84.36, 83.15, 81.59, 82.29, 82.01, 81.91, 77.20, 77.52, 76.08, 78.34, 81.51, 81.25, 81.94, 84.34, 81.29, 80.93]
+);
+
+makeSubChart('chartMonthlySub',
+  ['11/24', '11/25', '11/26', '11/27', '11/30', '12/1', '12/2', '12/3', '12/4', '12/7', '12/8', '12/9', '12/10', '12/11', '12/14', '12/15', '12/16', '12/17', '12/18', '12/21', '12/22', '12/23', '12/24'],
+  [139, 137, null, 142, 144, 145, 142, 141, 141, 143, 148, 155, 159, 159, 158, 154, 158, 160, 156, 157, 157, 159, 161]
+);
+
+// ── 분기 (2026 월별 평균 · 12월*은 18영업일, 금리차 18영업일, WTI 18거래일) ──
+makeChart('chartQuarterly',
+  ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월*'],
+  [1.3778, 1.3651, 1.3717, 1.3751, 1.3723, 1.4040, 1.4107, 1.3898, 1.3962, 1.4135, 1.4203, 1.4342],
+  [60.26, 64.52, 91.00, 98.36, 98.03, 81.79, 78.86, 82.45, 95.69, 96.94, 86.61, 81.62]
+);
+
+makeSubChart('chartQuarterlySub',
+  ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월*'],
+  [97, 98, 95, 97, 106, 132, 138, 126, 137, 147, 143, 153]
+);
+
+// ── 연간 (2025.12–2026.12* 월별 평균) ──
+makeChart('chartAnnual',
+  ["'25 12월", "'26 1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월*"],
+  [1.3802, 1.3778, 1.3651, 1.3717, 1.3751, 1.3723, 1.4040, 1.4107, 1.3898, 1.3962, 1.4135, 1.4203, 1.4342],
+  [57.87, 60.26, 64.52, 91.00, 98.36, 98.03, 81.79, 78.86, 82.45, 95.69, 96.94, 86.61, 81.62]
+);
+
+makeSubChart('chartAnnualSub',
+  ["'25 12월", "'26 1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월*"],
+  [93, 97, 98, 95, 97, 106, 132, 138, 126, 137, 147, 143, 153]
+);
+
+// ── 장기 (연평균 2017–2026, 2026은 YTD 246영업일) ──
+// WTI 2017–2025는 EIA 현물 연평균, 2026*는 근월물 2026 YTD 평균(244거래일)
+makeChart('chartLongterm',
+  ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'],
+  [1.2986, 1.2957, 1.3269, 1.3415, 1.2535, 1.3013, 1.3497, 1.3698, 1.3978, 1.3940],
+  [50.80,  65.23,  56.99,  39.16,  68.14,  94.90,  77.58,  76.63,  65.39,  84.88]
+);
+
+makeSubChart('chartLongtermSub',
+  ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'],
+  [31, 54, 38, -12, -21, 9, 32, 70, 120, 122]
+);
+// ── PDF ──
+function downloadPDF() {
+  const btn = document.getElementById('pdfBtnLabel');
+  // 라이브러리가 안 불러와졌거나(확장 프로그램·네트워크 차단) 생성이 실패·지연되면
+  // 버튼이 '생성 중...'에 멈추지 않도록 브라우저 인쇄 창(PDF로 저장)으로 넘긴다
+  let settled = false, timer = null;
+  const finish = (print) => { if (settled) return; settled = true; clearTimeout(timer); restore(); if (print) window.print(); };
+  // 한 번도 열지 않은 탭의 차트 캔버스는 0x0으로 남아 있습니다.
+  // html2canvas가 DOM 복제 단계에서 이를 drawImage로 복사하다 예외를 던지므로
+  // (html2canvas의 ignoreElements로는 막지 못한다) 생성하는 동안만 1x1로 채우고 끝나면 되돌립니다.
+  const patched = [];
+  const restore = () => {
+    patched.forEach(([c, w, h]) => { c.width = w; c.height = h; });
+    btn.textContent = 'PDF 저장';
+  };
+  if (typeof html2pdf !== 'function') { finish(true); return; }
+  btn.textContent = '생성 중...';
+  document.querySelectorAll('canvas').forEach(c => {
+    if (c.width === 0 || c.height === 0) {
+      patched.push([c, c.width, c.height]);
+      c.width  = c.width  || 1;
+      c.height = c.height || 1;
+    }
+  });
+  timer = setTimeout(() => finish(true), 45000);
+  try {
+    html2pdf().set({
+      margin: [8, 8, 8, 8],
+      filename: 'GreenOil-FX-USD-CAD-2026-12-28.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: 'avoid-all' }
+    }).from(document.body).save()
+      .then(() => finish(false))
+      .catch((e) => { console.error('PDF 생성 실패', e); finish(true); });
+  } catch (e) { console.error('PDF 생성 실패', e); finish(true); }
+}
+
+// ── Live rate fetch ──
+// 정적 기준값 = 2026-12-24 BOC 참고환율 1.4339
+// 비교 기준(WEEK_OPEN) = 주간 시작 직전 참고환율 12/18 1.4426
+// Primary: @fawazahmed0/currency-api via jsDelivr CDN (CORS-safe)
+// Fallback: open.er-api.com
+// 실시간 소스가 참고환율보다 오래된 값을 반환하는 경우가 있어
+// 반환 날짜가 CONFIRMED_DATE보다 최신일 때만 헤드라인을 덮어씁니다.
+const WEEK_OPEN      = 1.4426;
+const CONFIRMED_RATE = 1.4339;
+const CONFIRMED_DATE = '2026-12-24';
+
+function renderRate(rate, dateStr, isLive) {
+  const badge  = document.getElementById('rateLiveBadge');
+  const main   = document.getElementById('rateMain');
+  const change = document.getElementById('rateChange');
+
+  const diff = rate - WEEK_OPEN;
+  const pct  = diff / WEEK_OPEN * 100;
+  const isUp = diff >= 0;
+
+  main.textContent   = rate.toFixed(4);
+  change.className   = 'rate-change ' + (isUp ? 'up' : 'down');
+  change.textContent = `${isUp ? '▲' : '▼'} ${Math.abs(diff).toFixed(4)} (${isUp ? '+' : ''}${pct.toFixed(2)}%) 12/18 대비 · CAD ${isUp ? '약세' : '강세'}`;
+  badge.textContent  = isLive ? `외부 API 참고값(체결환율 아님) · ${dateStr}` : `BOC 일평균 참고환율 · ${dateStr}`;
+}
+
+async function getRateFromCDN(dateTag) {
+  const url = `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateTag}/v1/currencies/usd.json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  const data = await res.json();
+  return { rate: data.usd.cad, date: data.date };
+}
+
+async function fetchLiveRate() {
+  // 기본 표시 = 12/24 BOC 참고환율
+  renderRate(CONFIRMED_RATE, CONFIRMED_DATE, false);
+
+  try {
+    const now = await getRateFromCDN('latest');
+    // 참고환율보다 오래된 값이면 무시 (소스 지연 시 헤드라인 왜곡 방지)
+    if (now.date > CONFIRMED_DATE) {
+      renderRate(now.rate, now.date, true);
+    }
+  } catch(e) {
+    try {
+      const res  = await fetch('https://open.er-api.com/v6/latest/USD');
+      const data = await res.json();
+      renderRate(data.rates.CAD, data.time_last_update_utc.slice(0,16), true);
+    } catch(e2) {
+      /* 참고환율 표시 유지 */
+    }
+  }
+}
+fetchLiveRate();
+
+// ── History for future nav-dots ──
+// HISTORY_START
+const REPORT_HISTORY = [
+  { date: '2026-12-28', file: './2026-12-28.html', label: '2026년 12/21–12/24 주' },
+  { date: '2026-12-21', file: './2026-12-21.html', label: '2026년 12/14–12/18 주' },
+  { date: '2026-12-14', file: './2026-12-14.html', label: '2026년 12/7–12/11 주' },
+  { date: '2026-12-07', file: './2026-12-07.html', label: '2026년 11/30–12/4 주' },
+  { date: '2026-11-30', file: './2026-11-30.html', label: '2026년 11/23–11/27 주' },
+  { date: '2026-11-23', file: './2026-11-23.html', label: '2026년 11/16–11/20 주' },
+  { date: '2026-11-16', file: './2026-11-16.html', label: '2026년 11/9–11/13 주' },
+  { date: '2026-11-09', file: './2026-11-09.html', label: '2026년 11/2–11/6 주' },
+  { date: '2026-11-02', file: './2026-11-02.html', label: '2026년 10/26–10/30 주' },
+  { date: '2026-10-26', file: './2026-10-26.html', label: '2026년 10/19–10/23 주' },
+  { date: '2026-10-19', file: './2026-10-19.html', label: '2026년 10/13–10/16 주' },
+  { date: '2026-10-12', file: './2026-10-12.html', label: '2026년 10/5–10/9 주' },
+  { date: '2026-10-05', file: './2026-10-05.html', label: '2026년 9/28–10/2 주' },
+  { date: '2026-09-28', file: './2026-09-28.html', label: '2026년 9/21–9/25 주' },
+  { date: '2026-09-21', file: './2026-09-21.html', label: '2026년 9/14–9/18 주' },
+  { date: '2026-09-14', file: './2026-09-14.html', label: '2026년 9/8–9/11 주' },
+  { date: '2026-09-07', file: './2026-09-07.html', label: '2026년 8/31–9/4 주' },
+  { date: '2026-08-31', file: './2026-08-31.html', label: '2026년 8/24–8/28 주' },
+  { date: '2026-08-24', file: './2026-08-24.html', label: '2026년 8/17–8/21 주' },
+  { date: '2026-08-17', file: './2026-08-17.html', label: '2026년 8/10–8/14 주' },
+  { date: '2026-08-10', file: './2026-08-10.html', label: '2026년 8/3–8/7 주' },
+  { date: '2026-08-03', file: './2026-08-03.html', label: '2026년 7/27–7/31 주' },
+  { date: '2026-07-28', file: './2026-07-28.html', label: '2026년 7/21–7/27 주' }
+];
+// HISTORY_END
+</script>
+</body>
+</html>
