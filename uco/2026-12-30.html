@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Oil UCO — 2026년 12/21 – 12/30</title>
+<style>
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: #f0f4f0;
+  color: #1c2e1c;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Report Switch Badge ── */
+.report-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.report-switch:hover { background: rgba(255,255,255,0.25); }
+.report-switch .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #fbbf24; flex-shrink: 0;
+}
+
+/* ── PDF Button ── */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.pdf-btn:hover { background: rgba(255,255,255,0.22); }
+.pdf-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Print styles ── */
+@media print {
+  .week-nav, .report-switch, .pdf-btn, .nav-dots { display: none !important; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: white; }
+  .container { padding: 0; }
+  .card { break-inside: avoid; }
+  a { text-decoration: none; color: inherit; }
+}
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #1a5c1a 0%, #2e8b2e 100%);
+  color: white;
+  padding: 18px 24px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.header-left h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 7px; }
+.header-left .sub { font-size: 11px; opacity: 0.75; margin-top: 3px; letter-spacing: 0.3px; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.updated-badge { font-size: 10px; opacity: 0.65; }
+
+/* ── Week Navigator ── */
+.week-nav {
+  background: white;
+  border-bottom: 1px solid #e0e8e0;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  background: none;
+  border: 1px solid #c8dcc8;
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e8b2e;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+.nav-btn:hover { background: #eaf4ea; border-color: #2e8b2e; }
+.nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+.nav-week-label { font-size: 14px; font-weight: 700; color: #1c2e1c; }
+.nav-week-sub { font-size: 10px; color: #999; }
+.nav-dots { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #d0e4d0; cursor: pointer; transition: background 0.15s;
+  display: block; text-decoration: none;
+}
+.nav-dot.active { background: #2e8b2e; }
+.nav-dot:hover { background: #7cb87c; }
+
+/* ── Container ── */
+.container { max-width: 920px; margin: 0 auto; padding: 18px 16px 32px; }
+
+/* ── Alert bar ── */
+/* ── One-line "Why" Summary (맨 위 한 줄 요약) ── */
+/* 방향 클래스: .up = 지표 상승(빨강) / .down = 지표 하락(파랑). 색을 직접 쓰지 말 것. */
+.why-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+.why-line.up   { border-color: #fecaca; border-left-color: #dc2626; background: linear-gradient(135deg, #fef2f2 0%, #fff7f7 100%); }
+.why-line.down { border-color: #bfdbfe; border-left-color: #1d4ed8; background: linear-gradient(135deg, #eff6ff 0%, #f7fbff 100%); }
+.why-move {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: white;
+  background: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.why-line.up   .why-move { background: #dc2626; }
+.why-line.down .why-move { background: #1d4ed8; }
+.why-text { font-size: 14px; line-height: 1.55; color: #1a2a4a; flex: 1; min-width: 240px; }
+.why-text strong { font-weight: 700; }
+.why-line.up   .why-text strong { color: #b91c1c; }
+.why-line.down .why-text strong { color: #1d4ed8; }
+@media (max-width: 560px) { .why-text { font-size: 13px; } }
+
+.alert-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  background: white; border-radius: 20px; padding: 5px 13px;
+  font-size: 11px; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.pill.red   { border-left: 3px solid #e53e3e; color: #c53030; }
+.pill.amber { border-left: 3px solid #d69e2e; color: #975a16; }
+.pill.green { border-left: 3px solid #38a169; color: #22543d; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.red   { background: #e53e3e; }
+.dot.amber { background: #d69e2e; }
+.dot.green { background: #38a169; }
+
+/* ── Card ── */
+.card { background: white; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card-header { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; padding-bottom: 10px; border-bottom: 1px solid #eaf2ea; }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.icon-summary { background: #edfaed; }
+.icon-canada  { background: #fff0f0; }
+.icon-export  { background: #eef2ff; }
+.icon-market  { background: #fff8ec; }
+.icon-risk    { background: #fff5f5; }
+.icon-sources { background: #f5f5f5; }
+.icon-prov    { background: #fff3e0; }
+.card-title { font-size: 14px; font-weight: 700; color: #1c2e1c; }
+.card-title span { font-size: 10px; font-weight: 400; color: #888; margin-left: 5px; }
+
+/* ── Two-col ── */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 620px) { .row2 { grid-template-columns: 1fr; } }
+
+/* ── Summary ── */
+.summary-list { list-style: none; }
+.summary-list li { padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid #f4f4f4; color: #2d3e2d; font-size: 13px; }
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before { content: '▸'; position: absolute; left: 0; top: 8px; color: #2e8b2e; font-size: 10px; }
+
+/* ── Sub-label ── */
+.sub-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #999; margin-bottom: 9px; }
+
+/* ── News item ── */
+.news-item { padding: 9px 0; border-bottom: 1px solid #f4f4f4; }
+.news-item:last-child { border-bottom: none; }
+a.news-item { text-decoration: none; color: inherit; display: block; border-radius: 7px; padding: 9px 8px; margin: 0 -8px; transition: background 0.15s; }
+a.news-item:hover { background: #edf6ed; }
+a.news-item .news-title::after { content: ' ↗'; font-size: 10px; color: #2e8b2e; opacity: 0.6; }
+.tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+.tag-cfr      { background: #e6f4ea; color: #137333; }
+.tag-carbon   { background: #e8f0fe; color: #1558d6; }
+.tag-prov     { background: #fce8e6; color: #c5221f; }
+.tag-prov-politics { background: #fce8e6; color: #c5221f; }
+.tag-eu       { background: #ede7f6; color: #5e35b1; }
+.tag-us       { background: #e8eaed; color: #3c4043; }
+.tag-market   { background: #fff3e0; color: #e65100; }
+.tag-cert     { background: #e0f7fa; color: #006064; }
+.tag-trade    { background: #fce4ec; color: #880e4f; }
+.tag-politics { background: #e8eaf6; color: #283593; }
+.news-title { font-size: 12px; font-weight: 600; color: #1c2e1c; margin-bottom: 2px; }
+.news-body  { font-size: 11px; color: #5a6e5a; line-height: 1.5; }
+
+/* ── Risk radar ── */
+.risk-grid { display: flex; flex-direction: column; gap: 10px; }
+.risk-col { border-radius: 9px; padding: 12px 16px; }
+.risk-col.red   { background: #fff5f5; border: 1px solid #fed7d7; }
+.risk-col.amber { background: #fffbf0; border: 1px solid #fefcbf; }
+.risk-col.green { background: #f0fff4; border: 1px solid #c6f6d5; }
+.risk-col-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.risk-col.red   .risk-col-title { color: #c53030; }
+.risk-col.amber .risk-col-title { color: #975a16; }
+.risk-col.green .risk-col-title { color: #22543d; }
+.risk-entry { font-size: 12px; color: #4a5568; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; }
+.risk-entry:last-child { border-bottom: none; }
+
+/* ── Sources ── */
+.source-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f4f4f4; align-items: flex-start; }
+.source-row:last-child { border-bottom: none; }
+.src-num { width: 20px; height: 20px; flex-shrink: 0; background: #eaf2ea; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #2e8b2e; margin-top: 1px; }
+.src-link { font-size: 12px; font-weight: 600; color: #1a6b3c; text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+.src-meta { font-size: 10px; color: #aaa; margin-top: 1px; }
+
+/* ── Empty ── */
+.empty { background: #f9f9f9; border-radius: 7px; padding: 14px; text-align: center; color: #bbb; font-size: 12px; font-style: italic; }
+
+/* ── Footer ── */
+.footer { text-align: center; font-size: 10px; color: #bbb; padding: 8px 0 4px; letter-spacing: 0.2px; }
+
+/* ── 10/14 작성 기준: 근거 표시·개정 상자·표 ── */
+.lb { display:inline-block; font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:4px; vertical-align:1px; white-space:nowrap; }
+.lb-fact { background:#e6f4ea; color:#137333; } .lb-prop { background:#e8f0fe; color:#1558d6; }
+.lb-ind { background:#fff3e0; color:#b45309; } .lb-anal { background:#f3e8ff; color:#6b21a8; } .lb-ai { background:#eef0f3; color:#475569; }
+.legend { font-size:11px; color:#5a6e5a; margin:0 0 12px; line-height:1.9; }
+.upd-box { background:#fffbeb; border:1px solid #fde68a; border-left:5px solid #d97706; border-radius:10px; padding:12px 15px; margin-bottom:12px; }
+.upd-title { font-weight:800; font-size:13px; color:#92400e; margin-bottom:4px; } .upd-body { font-size:12px; color:#4a3b14; line-height:1.65; }
+.upd-body a, .kv a, .item a, .short a, .act a { color:#1a6b3c; }
+ol.judge, ol.chg { margin:0 0 12px 18px; font-size:13px; color:#2d3e2d; } ol.judge li, ol.chg li { padding:4px 0; line-height:1.6; }
+table.act, table.kv { width:100%; border-collapse:collapse; font-size:12px; } .act th, .act td, .kv th, .kv td { border-bottom:1px solid #eef2ee; padding:8px 7px; vertical-align:top; text-align:left; line-height:1.6; }
+.act th { font-size:10.5px; color:#667; background:#f7faf7; } .kv th { width:96px; color:#2d3e2d; font-size:11.5px; white-space:nowrap; }
+.act.plan td:nth-child(2), .act.plan td:nth-child(3) { white-space:nowrap; }
+.act.review td:nth-child(1) { width:32%; } .act.review td:nth-child(2) { width:13%; white-space:nowrap; }
+@media (max-width:640px){ .act.plan td:nth-child(2), .act.plan td:nth-child(3), .act.review td:nth-child(2){ white-space:normal; } .kv th{ white-space:normal; width:70px; } }
+.note { font-size:11px; color:#777; margin-top:8px; line-height:1.6; }
+.item { padding:10px 0; border-bottom:1px solid #f1f1f1; } .item:last-child{ border-bottom:none; }
+.item-h { font-weight:700; font-size:12.5px; color:#1c2e1c; margin-bottom:4px; } .item p { font-size:12px; color:#4a5568; line-height:1.65; margin:4px 0; }
+ul.short { list-style:none; font-size:12px; color:#4a5568; } ul.short li { padding:6px 0; border-bottom:1px solid #f4f4f4; line-height:1.65; } ul.short li:last-child{ border-bottom:none; }
+.card { overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <h1>🌿 Green Oil Inc.</h1>
+    <div class="sub">주간 정책 &amp; 시장 인텔리전스 리포트 · Weekly Intelligence Report</div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pdf-btn" onclick="downloadPDF()">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="13" width="12" height="8" rx="1"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/></svg>
+        <span id="pdfBtnLabel">PDF 저장</span>
+      </button>
+      <a class="report-switch" href="../index.html">&#8592; 인덱스</a>
+      <a class="report-switch" href="../canola/2026-12-28.html"><span class="dot"></span>카놀라 리포트 →</a>
+    </div>
+    <div class="updated-badge">마지막 업데이트: 2026.12.30</div>
+  </div>
+</div>
+
+<div class="week-nav">
+  <a class="nav-btn disabled" href="#">&#8592; 최신</a>
+  <div class="nav-center">
+    <div class="nav-week-label">이번 주 · 2026년 12/21 – 12/30</div>
+    <div class="nav-week-sub">2026.12.30 기준</div>
+    <div class="nav-dots">
+<a class="nav-dot active" href="./2026-12-30.html" title=""></a>
+<a class="nav-dot" href="./2026-12-28.html" title=""></a>
+<a class="nav-dot" href="./2026-12-21.html" title=""></a>
+<a class="nav-dot" href="./2026-12-14.html" title=""></a>
+<a class="nav-dot" href="./2026-12-07.html" title=""></a>
+<a class="nav-dot" href="./2026-11-30.html" title=""></a>
+<a class="nav-dot" href="./2026-11-23.html" title=""></a>
+<a class="nav-dot" href="./2026-11-16.html" title=""></a>
+<a class="nav-dot" href="./2026-11-09.html" title=""></a>
+<a class="nav-dot" href="./2026-11-02.html" title=""></a>
+<a class="nav-dot" href="./2026-10-26.html" title=""></a>
+<a class="nav-dot" href="./2026-10-19.html" title=""></a>
+<a class="nav-dot" href="./2026-10-13.html" title=""></a>
+<a class="nav-dot" href="./2026-10-12.html" title=""></a>
+<a class="nav-dot" href="./2026-10-05.html" title=""></a>
+<a class="nav-dot" href="./2026-09-28.html" title=""></a>
+<a class="nav-dot" href="./2026-09-22.html" title=""></a>
+<a class="nav-dot" href="./2026-09-21.html" title=""></a>
+<a class="nav-dot" href="./2026-09-14.html" title=""></a>
+<a class="nav-dot" href="./2026-09-10.html" title=""></a>
+<a class="nav-dot" href="./2026-09-08.html" title=""></a>
+<a class="nav-dot" href="./2026-09-07.html" title=""></a>
+<a class="nav-dot" href="./2026-09-04.html" title=""></a>
+<a class="nav-dot" href="./2026-08-31.html" title=""></a>
+<a class="nav-dot" href="./2026-08-24.html" title=""></a>
+<a class="nav-dot" href="./2026-08-17.html" title=""></a>
+<a class="nav-dot" href="./2026-08-10.html" title=""></a>
+<a class="nav-dot" href="./2026-08-03.html" title=""></a>
+<a class="nav-dot" href="./2026-07-27.html" title=""></a>
+<a class="nav-dot" href="./2026-07-20.html" title=""></a>
+<a class="nav-dot" href="./2026-07-13.html" title=""></a>
+<a class="nav-dot" href="./2026-07-06.html" title=""></a>
+<a class="nav-dot" href="./2026-06-29.html" title=""></a>
+<a class="nav-dot" href="./2026-06-22.html" title=""></a>
+<a class="nav-dot" href="./2026-06-15.html" title=""></a>
+<a class="nav-dot" href="./2026-06-08.html" title=""></a>
+<a class="nav-dot" href="./2026-06-01.html" title=""></a>
+<a class="nav-dot" href="./2026-05-25.html" title=""></a>
+<a class="nav-dot" href="./2026-05-18.html" title=""></a>
+<a class="nav-dot" href="./2026-05-11.html" title=""></a>
+<a class="nav-dot" href="./2026-05-05.html" title=""></a>
+<a class="nav-dot" href="./2026-04-28.html" title=""></a>
+<a class="nav-dot" href="./2026-04-21.html" title=""></a>
+<a class="nav-dot" href="./2026-04-14.html" title=""></a>
+<a class="nav-dot" href="./2026-04-07.html" title=""></a>
+<a class="nav-dot" href="./2026-03-30.html" title=""></a>
+<a class="nav-dot" href="./2026-03-23.html" title=""></a>
+<a class="nav-dot" href="./2026-03-16.html" title=""></a>
+<a class="nav-dot" href="./2026-03-09.html" title=""></a>
+<a class="nav-dot" href="./2026-03-02.html" title=""></a>
+<a class="nav-dot" href="./2026-02-23.html" title=""></a>
+<a class="nav-dot" href="./2026-02-16.html" title=""></a>
+<a class="nav-dot" href="./2026-02-09.html" title=""></a>
+<a class="nav-dot" href="./2026-02-02.html" title=""></a>
+<a class="nav-dot" href="./2026-01-26.html" title=""></a>
+<a class="nav-dot" href="./2026-01-19.html" title=""></a>
+<a class="nav-dot" href="./2026-01-12.html" title=""></a>
+<a class="nav-dot" href="./2026-01-05.html" title=""></a>
+    </div>
+  </div>
+  <a class="nav-btn" href="./2026-12-28.html">이전 &#8594;</a>
+</div>
+
+<div class="container">
+<div class="legend">근거 표시: <span class="lb lb-fact">확정</span> 공식 원문으로 확인 · <span class="lb lb-prop">제안</span> 정부 제안·초안 · <span class="lb lb-ind">업계 요구</span> 단체·기업 요청 · <span class="lb lb-anal">분석가 의견</span> 시장 해설 · <span class="lb lb-ai">AI<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-1" style="color:#6b7f6b;text-decoration:none;">1</a></sup> 추론</span> 이 리포트의 판단</div>
+
+<!-- ── 맨 위 한 줄 요약: 왜 이렇게 움직였나 ── -->
+<div class="why-line up">
+  <div class="why-move">▲ D4<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-2" style="color:#6b7f6b;text-decoration:none;">2</a></sup> RIN<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-3" style="color:#6b7f6b;text-decoration:none;">3</a></sup> $1.73 &nbsp;(12/24) 주간 +2¢<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-4" style="color:#6b7f6b;text-decoration:none;">4</a></sup> · 월 $1.78 고점</div>
+  <div class="why-text"><strong>왜?</strong> 월요일 1.78달러까지 올랐다가 이틀 내린 뒤 마지막 거래일에 3¢ 되올라 두 주 연속 하락을 멈췄는데, 상원의원 10명의 재배분 확정 촉구(12/22)와 농업법 서명(12/23)은 받침이 됐지만 EPA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-5" style="color:#6b7f6b;text-decoration:none;">5</a></sup> 확정이 여전히 없고 대두유도 57.99¢로 지난주보다 낮아 상승 폭은 작았습니다(중개사는 등락 원인을 적지 않아, 원인은 같은 주 소식을 엮은 판단입니다).</div>
+</div>
+
+<div class="alert-bar">
+  <div class="pill red">  <div class="dot red"></div>  <span>2</span> 관심 요망</div>
+  <div class="pill amber"><div class="dot amber"></div><span>5</span> 모니터링 필요</div>
+  <div class="pill green"><div class="dot green"></div><span>3</span> 기회 요인</div>
+</div>
+
+<!-- ── 결정 요약 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-summary">📋</div>
+    <div class="card-title">이번 주 결정 요약 <span>판단 · 주요 변화 · 12/21 – 12/30</span></div>
+  </div>
+  <div class="sub-label">판단</div>
+  <ol class="judge">
+    <li>미국 UCO<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-6" style="color:#6b7f6b;text-decoration:none;">6</a></sup> 50% 추가관세(338조)는 그대로이고, 대미 합의 발표도 이번 주에 없었습니다. <span class="lb lb-fact">확정</span> 1/1 자동차·부품·철강 50% 위협은 시한을 이틀 앞둔 12/30 오전까지 시행 명령이 나오지 않았고, 전문가들은 실행 가능성을 낮게 봅니다. <span class="lb lb-anal">분석가 의견</span> 미국 수출길이 곧 열린다고 볼 근거는 아직 없습니다. <span class="lb lb-ai">AI 추론</span></li>
+    <li>국내에서는 반대로 수요가 커지는 숫자가 나왔습니다. 재생연료 공장의 「기타 원료」(식물성유 외) 투입이 10월 49,908톤으로 전년 같은 달(5,023톤)의 약 10배였습니다. <span class="lb lb-fact">확정</span> 다만 이 가운데 UCO가 얼마인지는 통계로 알 수 없습니다. <span class="lb lb-ai">AI 추론</span></li>
+    <li>미국향 UCO 가격 상한인 D4 RIN은 1.73달러로 2¢ 올랐습니다. <span class="lb lb-fact">확정</span> S&amp;P는 2027년 D4가 2달러를 웃돌고 미국 폐유지 원료 수요가 늘 것으로 봤습니다. <span class="lb lb-anal">분석가 의견</span> 전망대로 상한이 오르더라도 50% 관세가 있는 한 그 몫이 캐나다산에 온전히 오기는 어렵습니다. <span class="lb lb-ai">AI 추론</span></li>
+  </ol>
+  <div class="sub-label">주요 변화</div>
+  <ol class="chg">
+    <li><span class="lb lb-fact">확정</span> <strong>국내 공장 「기타 원료」 투입 급증 지속</strong> — 10월 49,908톤, 1~10월 누계 386,054톤(전년 같은 기간 42,655톤)(캐나다 통계청, 12/24 갱신). → <em>영향:</em> 국내 공장이 우지·UCO 같은 비식물성 원료를 쓰는 흐름이 한 달 더 이어졌습니다. <span class="lb lb-ai">AI 추론</span></li>
+    <li><span class="lb lb-ind">업계 요구</span> <strong>미 상원의원 10명, 재배분 연내 확정 촉구</strong>(12/22) · <span class="lb lb-fact">확정</span> <strong>5년 농업법 서명</strong>(12/23) — 의원들은 소규모 정유사 면제로 빠진 크레딧 7억 7천만 개의 전량 재배분을 요구했습니다. → <em>영향:</em> 확정되면 미국 바이오디젤 의무 수요와 D4에 받침이 되지만, EPA는 결정 시한을 정하지 않았습니다. <span class="lb lb-ai">AI 추론</span></li>
+    <li><span class="lb lb-anal">분석가 의견</span> <strong>S&amp;P, 미국 폐유지 원료 2027년 강세 전망</strong>(12/22) — 11월 평균 UCO 값을 휴스턴 68.711, 샌프란시스코 72.711 US¢/lb<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-7" style="color:#6b7f6b;text-decoration:none;">7</a></sup>로 공개했습니다. → <em>영향:</em> 그동안 찾지 못했던 미국 UCO 공개 시세의 기준점이 생겼습니다. <span class="lb lb-ai">AI 추론</span></li>
+  </ol>
+</div>
+
+<!-- ── 최대 현안 ── -->
+<div class="card" style="border-left:5px solid #dc2626;">
+  <div class="card-header">
+    <div class="card-icon icon-risk">🔴</div>
+    <div class="card-title">최대 현안 — 미국 UCO 50% 추가관세 <span>관세 변화 없음 · 합의 발표 없음</span></div>
+  </div>
+  <ul class="short">
+    <li><span class="lb lb-fact">확정</span> <strong>관세 자체는 변화 없음</strong> — 미국 연방관보(12/21~12/30 게재분)에 'section 338' 문서는 0건이고, 백악관 문서 목록에도 캐나다 관세 조정은 없습니다. UCO(HTSUS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-8" style="color:#6b7f6b;text-decoration:none;">8</a></sup> 1518.00.40) 50%는 그대로입니다.</li>
+    <li><span class="lb lb-anal">분석가 의견</span> <strong>1/1 자동차 관세 위협 — 시행 명령 아직 없음</strong> — 8월에 예고된 캐나다산 자동차·부품·철강 50% 관세는 넉 달이 지나도록 행정명령이나 포고가 나오지 않았습니다. 업계 전문가 여럿은 실행을 예상하지 않고, 한 전직 자동차 업계 임원은 가능성을 20%로 봤습니다. 주캐나다 미국 대사는 협상에 진전이 있으면 시한을 늦출 수 있다고 했습니다(<a href="https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854" target="_blank" rel="noopener noreferrer">CBC<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">9</sup> 12/28</a>). 온타리오 통상장관은 1월 3일 새 의회가 시작된 뒤 1월 대부분을 미국에 머물며 의원·주지사들을 설득하겠다고 밝혔습니다(<a href="https://cp24.com/politics/queens-park/2026/12/30/ontario-trade-minister-to-spend-most-of-january-in-us-for-tariff-talks" target="_blank" rel="noopener noreferrer">CP24 12/29</a>). <span class="lb lb-ai">AI 추론</span> UCO는 이 위협의 대상이 아니지만, 1/1에 실제로 시행되면 338조 협상도 함께 어려워질 수 있습니다.</li>
+    <li><strong>대미 협상</strong> — 12/18 총리의 「거의 다 왔지만 아직」 발언 뒤 새 합의나 문안 공개는 확인한 출처와 기간에서 발견되지 않았습니다. 상세: <a href="./2026-12-21.html">12/21 리포트</a>.</li>
+    <li>환급 구조(신청권자=원칙적으로 수출자, 19 CFR<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-10" style="color:#6b7f6b;text-decoration:none;">10</a></sup> §190.82)·캐나다향 상한(19 U.S.C. §1313(n)(2))·미국 세관 외국 수입자 규칙(2027-01-05 시행)·CUSMA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-11" style="color:#6b7f6b;text-decoration:none;">11</a></sup> 공동검토(2027-01-12)는 바뀌지 않았습니다. 상세: <a href="./2026-11-09.html">11/09 리포트</a>.</li>
+  </ul>
+</div>
+
+<!-- ── 국내 시장 ── -->
+<div class="card" style="border-left:5px solid #b91c1c;">
+  <div class="card-header">
+    <div class="card-icon icon-canada">🇨🇦</div>
+    <div class="card-title">국내 시장 — 수요처·제도·크레딧 <span>10월 원료 투입 새 통계 · 크레딧 새 값 없음</span></div>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-market">12/24 · 국내 통계</span> <span class="lb lb-fact">확정</span> 국내 재생연료 공장, 10월 「기타 원료」 49,908톤 투입 — 전년 같은 달의 약 10배</div>
+    <p><strong>사실:</strong> 캐나다 통계청이 12/24 갱신한 재생연료 공장 수급 표에서, 식물성유를 뺀 「기타 재생연료 원료」 투입은 10월 <strong>49,908톤</strong>이었습니다(9월 33,823톤, 전년 10월 5,023톤). 1~10월 누계는 386,054톤으로 전년 같은 기간 42,655톤의 약 9배입니다. 같은 달 공장이 새로 들여온 물량은 74,372톤, 월말 재고는 53,024톤이었습니다. 식물성유 투입은 136,002톤으로 9월(161,684톤)보다 줄었고, 에탄올 외 재생연료 생산은 157,930 m³<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-12" style="color:#6b7f6b;text-decoration:none;">12</a></sup>(전년 같은 달 145,530 m³)였습니다(<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008201" target="_blank" rel="noopener noreferrer">캐나다 통계청</a>, 누계는 월별 값을 더한 계산값).</p>
+    <p><strong>사업 영향:</strong> 10월에는 식물성유와 기타 원료를 합친 투입 가운데 기타 원료가 약 27%로, 9월 약 17%에서 높아졌습니다. 국내 공장이 비식물성 원료를 실제로 더 쓰고 있다는 신호입니다. 다만 이 항목에는 우지 등도 섞이고 수입분도 구분되지 않아, 국내 수거 UCO의 판매처가 그만큼 늘었다고 단정할 수는 없습니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="sub-label">기준 지표</div>
+  <table class="act">
+<tr><th>지표</th><th>값</th><th>관측 · 이번 주</th></tr>
+<tr><td>연방 CFR<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-13" style="color:#6b7f6b;text-decoration:none;">13</a></sup> 크레딧 평균값</td><td>C$<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-14" style="color:#6b7f6b;text-decoration:none;">14</a></sup>238.05 (11월) · 3분기 C$330.93</td><td>2026-11-30 집계, 12/7 게시 · 새 값 없음 (<a href="https://data-donnees.az.ec.gc.ca/data/climate/products/clean-fuel-regulations-credit-market-reporting?lang=en" target="_blank" rel="noopener noreferrer">캐나다 환경부</a>)</td></tr>
+<tr><td>BC<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-15" style="color:#6b7f6b;text-decoration:none;">15</a></sup> LCFS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-16" style="color:#6b7f6b;text-decoration:none;">16</a></sup> 크레딧 평균값</td><td>C$191.82 (11월) · 1~11월 C$163.97</td><td>2026년 11월분 · 새 값 없음 (<a href="https://www2.gov.bc.ca/gov/content/industry/electricity-alternative-energy/transportation-energies/renewable-low-carbon-fuels/credit-market" target="_blank" rel="noopener noreferrer">BC 정부</a>)</td></tr>
+<tr><td>국내 공장 「기타 원료」 투입</td><td><strong>49,908톤 (10월)</strong> · 1~10월 386,054톤</td><td>2026-10 관측, 12/24 갱신 · <strong>새 값</strong> (<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008201" target="_blank" rel="noopener noreferrer">캐나다 통계청 표 25-10-0082-01</a>)</td></tr>
+<tr><td>캐나다 → 미국 HS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-17" style="color:#6b7f6b;text-decoration:none;">17</a></sup> 1518 수출</td><td>16,916톤 (9월) · 전년 같은 달 25,373톤</td><td>2026-09 관측 · 새 값 없음, 10월분 미공개 (<a href="https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=124&amp;period=202609&amp;cmdCode=1518&amp;flowCode=X" target="_blank" rel="noopener noreferrer">UN<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">18</sup> Comtrade</a>)</td></tr>
+<tr><td>국내 시설 가동 상태</td><td>UCO를 받는다고 공시한 대형 공장은 여전히 1곳</td><td>이번 주 가동·중단·원료 변경 발표 없음</td></tr>
+  </table>
+  <div class="sub-label">시설·제도</div>
+  <ul class="short">
+    <li><span class="lb lb-fact">확정</span> <strong>기준선 보완 — Tidewater 프린스조지(BC)</strong> — 이번 주 소식이 아니라 기준선에 빠졌던 11/12 공시입니다. 3분기 하루 평균 3,411배럴로 가동률 114%(기준선의 2분기 값은 111%)였고, 하루 6,500배럴 규모 SAF<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-19" style="color:#6b7f6b;text-decoration:none;">19</a></sup> 사업의 최종투자결정 목표는 2027년 상반기로 미뤄졌습니다(<a href="https://finance.yahoo.com/news/tidewater-renewables-ltd-announces-third-120000691.html" target="_blank" rel="noopener noreferrer">회사 공시 11/12</a>). <span class="lb lb-ai">AI 추론</span> UCO를 받는다고 공시한 공장이 정격 이상으로 돌고 있어, 단기에 추가로 받을 여력은 크지 않을 수 있습니다.</li>
+    <li><strong>그 밖의 시설은 변화 없음</strong> — Imperial 스트래스코나·Braya 컴바이챈스·Sunoco 버나비·ADM 로이드민스터·Verbio 웰랜드 등은 확인한 출처와 기간에서 새 발표가 발견되지 않았습니다. 해밀턴 바이오디젤 공장이 실제로 재가동했다는 보도도 찾지 못했습니다. 상세: <a href="../special/2026-12-22-domestic-uco-market.html">기준선 리포트(12/22)</a>.</li>
+    <li><span class="lb lb-fact">확정</span> <strong>연료 제도는 변화 없음, 주변 탄소 정책은 완화(12/30 관보)</strong> — CFR 개정안(캐나다 생산 연료 크레딧 배수)은 의견수렴 중이고 주별 의무 비율 변경도 발견되지 않았습니다. 다만 연방정부는 대형 배출시설의 산업 탄소가격을 2026년 톤당 C$95, 2030년 C$115로 낮췄습니다(<a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors275-eng.html" target="_blank" rel="noopener noreferrer">SOR/2026-275</a>). <span class="lb lb-ai">AI 추론</span> CFR 크레딧은 별도 시장이라 국내 UCO 수요가 바로 줄지는 않습니다.</li>
+  </ul>
+</div>
+
+<!-- ── 시세 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-market">📊</div>
+    <div class="card-title">시세 — D4 소폭 반등, 미국 UCO 공개 시세 확인 <span>RIN 12/24까지 · 선물 12/29까지 · 경유 12/28 관측</span></div>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-market">12/21–12/24 · RIN</span> <span class="lb lb-fact">확정</span> D4 RIN 1.78 → 1.745 → 1.70 → 1.73달러(주간 +2¢)</div>
+    <p><strong>사실:</strong> PFL<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-20" style="color:#6b7f6b;text-decoration:none;">20</a></sup> 주간 요약에 따르면 D4 RIN 종가는 월 1.78(+7¢) → 화 1.745(−3.5¢) → 수 1.70(−4.5¢) → 마지막 거래일 <strong>1.73 US$/RIN</strong>(+3¢)입니다. D6는 1.46 → 1.45 → 1.40 → 1.435달러(주간 +5.5¢), 캘리포니아 LCFS 크레딧은 99.00달러/톤(주간 −0.75)입니다. 중개사는 거래가 뜸한 짧은 주였다고 적었고 등락 원인은 적지 않았습니다(<a href="https://pflpetroleum.com/reports/wp-content/uploads/2026/12/PFL_RIN_RECAP_V6_2026_12_28.pdf" target="_blank" rel="noopener noreferrer">PFL 주간 요약 12/21~12/25</a>, 중개사 시장 종가).</p>
+    <p><strong>사업 영향:</strong> D4는 미국 정제사가 UCO에 지불할 수 있는 값의 상한을 좌우합니다. 두 주 연속 하락은 멈췄지만 연휴의 얇은 거래라 방향이 바뀌었다고 보기는 이릅니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-market">12/22 · 폐유지</span> <span class="lb lb-anal">분석가 의견</span> S&amp;P: 미국 폐유지 원료 2027년 강세 — UCO 11월 평균 휴스턴 68.711¢/lb</div>
+    <p><strong>사실:</strong> S&amp;P Global은 12/22 전망 기사에서 미국 바이오디젤·재생디젤 원료 수요가 2027년 466억 lb로 10.2% 늘고, 2027년 D4 RIN은 2달러를 웃돌 것으로 봤습니다. 11월 평균 UCO 값은 휴스턴 <strong>68.711</strong>, 샌프란시스코 <strong>72.711 US¢/lb</strong>, 우지는 시카고 68.342 US¢/lb였습니다(시세 평가 기관의 월평균). UCO 수요는 수입에 힘입어 2027년 약 10억 lb로 늘고, 아시아와 캐나다산 유입이 공급을 넓히고 있다고 적었습니다(<a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/122226-commodities-2027-us-waste-feedstock-market-eyes-higher-2027-demand-supported-by-policy" target="_blank" rel="noopener noreferrer">S&amp;P Global 12/22</a>).</p>
+    <p><strong>사업 영향:</strong> 휴스턴 평균값은 톤당 약 1,515 US$입니다(1톤 = 2,204.62 lb 환산). 이 값은 미국 도착 시장의 시세이며 캐나다 출발가나 관세 부담을 반영한 값이 아닙니다. 지난주 같은 기관을 인용한 보도는 미국의 UCO 수입 수요가 7~8월 이후 약해졌다고 했으므로, 이번 전망은 2027년을 내다본 의견으로 보는 것이 맞습니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-market">12/24–12/29 · 선물·경유·우지</span> <span class="lb lb-fact">확정</span> 대두유 58.43¢ · 원유 78.93달러 · 경유 4.708달러(9주 연속 하락) · 우지 63.00달러</div>
+    <p><strong>사실:</strong> CBOT<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-21" style="color:#6b7f6b;text-decoration:none;">21</a></sup> 대두유 1월물은 12/24 57.99에서 12/29 <strong>58.43 US¢/lb</strong>로 올라 12/18(58.44) 수준을 되찾았습니다. 2월물 원유는 12/24 80.63달러에서 12/29 <strong>US$78.93/배럴</strong>로 내렸습니다(<a href="https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-24-2026/" target="_blank" rel="noopener noreferrer">Brownfield 12/24</a>, <a href="https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-29-2026/" target="_blank" rel="noopener noreferrer">12/29</a>). 미국 경유 소매 전국 평균은 <strong>US$4.708/갤런</strong>(12/28 관측, 주간 −7.8¢)입니다. 하락 폭은 전주(−22.9¢)보다 크게 줄었습니다(<a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener noreferrer">EIA<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">22</sup> 12/29 발표</a>).</p>
+    <p><strong>우지·그리스:</strong> USDA<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-23" style="color:#6b7f6b;text-decoration:none;">23</a></sup> 일일 보고(12/29 정정본)에 표백용 우지 20대분이 시카고 도착가 <strong>63.00 US$/cwt<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-24" style="color:#6b7f6b;text-decoration:none;">24</a></sup></strong>로 실렸습니다(<a href="https://www.ams.usda.gov/mnreports/ams_2837.pdf" target="_blank" rel="noopener noreferrer">USDA AMS<sup style="font-size:9px;line-height:0;margin-left:1px;color:#6b7f6b;">25</sup> 일일 보고</a>). 앞선 12/21~12/25 주간 보고에는 우지 거래 없이 초이스 화이트 그리스 1건(42.00 US$/cwt)만 있었습니다(<a href="https://www.ams.usda.gov/mnreports/ams_2839.pdf" target="_blank" rel="noopener noreferrer">주간 보고</a>).</p>
+    <p><strong>사업 영향:</strong> 경유 값이 계속 내리면 재생디젤의 판매가도 함께 눌려, 정제사가 원료에 쓸 수 있는 돈이 줄어드는 쪽입니다. 우지는 재생디젤 원료로 UCO와 경쟁하지만, 한 번의 거래라 UCO 값으로 바로 옮겨 볼 수는 없습니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+
+</div>
+
+<!-- ── 이번 주 변화 상세 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-export">📈</div>
+    <div class="card-title">이번 주 변화 상세 — 미국 정책·유럽·중국 <span>사실 → 사업 영향</span></div>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-us">12/22 · 미국 정책</span> <span class="lb lb-ind">업계 요구</span> 미 상원의원 10명, EPA에 재배분 규칙 연내 확정 촉구</div>
+    <p><strong>사실:</strong> 공화·민주 양당 상원의원 10명이 12/22 서한에서, 소규모 정유사 면제로 빠진 2025년분 크레딧 7억 7천만 개를 전량 다시 나누는 규칙을 연말 전에 확정하라고 요구했습니다. EPA는 결정 시한을 정하지 않았고, 재배분하면 2026년분 이행 마감(2027-03-31)을 늦춰야 할 수 있다고 밝힌 상태입니다. 11월에는 앨라배마·루이지애나 주지사가 반대로 의무 완화를 청원했습니다(<a href="https://hydrocarbonprocessing.com/news/2026/12/us-senators-press-epa-to-reallocate-biofuel-volumes-lost-to-refinery-waivers/" target="_blank" rel="noopener noreferrer">Hydrocarbon Processing</a>). 미국 바이오디젤 업계 단체는 12/24 서한을 지지하며, 멈췄던 공장들이 다시 돌고 있다고 했습니다(<a href="https://www.biobased-diesel.com/post/clean-fuels-applauds-senate-letter-urging-us-epa-to-finalize-sre-reallocation-rule" target="_blank" rel="noopener noreferrer">Biobased Diesel Daily 12/24</a>).</p>
+    <p><strong>사업 영향:</strong> 전량 재배분이 확정되면 의무 수요가 늘어 D4와 UCO 가격 상한에 받침이 됩니다. 확정이 해를 넘기면 이 불확실성이 이어집니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-us">12/23 · 미국 정책</span> <span class="lb lb-fact">확정</span> 미국 5년 농업법 대통령 서명</div>
+    <p><strong>사실:</strong> 지난주 상원을 통과한 농업법이 12/23 서명됐습니다(<a href="https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/" target="_blank" rel="noopener noreferrer">백악관 12/23</a>). <span class="lb lb-ind">업계 요구</span> 업계 설명으로는 SAF가 USDA 에너지 사업의 「선진 바이오연료」 정의와 바이오정제소 대출 보증·보조금 대상에 들어갔고(<a href="https://www.biobased-diesel.com/post/president-trump-signs-5-year-farm-bill-into-law" target="_blank" rel="noopener noreferrer">Biobased Diesel Daily 12/24</a>), 렌더링 업계가 농업 지원 사업에 처음 명시됐습니다(<a href="https://www.biobased-diesel.com/post/new-farm-bill-marks-historic-milestone-for-rendering-industry" target="_blank" rel="noopener noreferrer">북미 렌더링 협회 발표 12/22</a>). 법 조문은 직접 대조하지 못했습니다.</p>
+    <p><strong>사업 영향:</strong> SAF 설비 지원은 중장기 폐유지 수요에 받침이 되지만, 미국 수거·렌더링 업체의 투자 여력도 커져 북미 원료 확보 경쟁은 세질 수 있습니다. 45Z<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-26" style="color:#6b7f6b;text-decoration:none;">26</a></sup>나 UCO 관세를 바꾸는 법은 아닙니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-us">12/23 · 45Z</span> <span class="lb lb-fact">확정</span> 미국 에너지부, 45Z 배출량 계산 모형 12월판 게시 — UCO 항목 변경 없음</div>
+    <p><strong>사실:</strong> 45Z 공제액을 정하는 배출량 계산 모형 45ZCF-GREET<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-27" style="color:#6b7f6b;text-decoration:none;">27</a></sup>의 2026년 12월판이 나왔습니다(<a href="https://www.energy.gov/cmei/greet" target="_blank" rel="noopener noreferrer">에너지부 페이지, 12/23 수정</a>). 변경 내역은 가금·육우 분뇨 가스와 밀 전분·수수 에탄올 경로 추가이고 UCO 항목은 없습니다(<a href="https://www.energy.gov/documents/45zcf-greet-changelog-december-2026" target="_blank" rel="noopener noreferrer">변경 내역</a>). 사용 설명서는 IRS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-28" style="color:#6b7f6b;text-decoration:none;">28</a></sup> Notice 2026-53에 따라 캐나다·멕시코산이 아닌 수입 UCO로 만든 연료를 제한하는 주석을 그대로 두고 있습니다(<a href="https://www.energy.gov/documents/45zcf-greet-december-2026-user-manual" target="_blank" rel="noopener noreferrer">사용 설명서</a>).</p>
+    <p><strong>사업 영향:</strong> 세법에서 캐나다산 UCO가 갖는 자리는 유지됩니다. 최종규칙이 아니라 계산 도구의 갱신이며, 50% 관세와는 별개입니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-market">12/23–12/29 · 미·중 통상</span> <span class="lb lb-fact">확정</span> 미국·중국 무역 휴전 2027-07-10까지 6개월 연장</div>
+    <p><strong>사실:</strong> 2027-01-10 끝날 예정이던 휴전이 6개월 연장됐습니다. 미국이 12/23 발표하고 중국 상무부가 12/24 확인했습니다. 다만 의회를 통과한 반도체 수출통제 법안에 대해 중국은 맞대응 가능성을 경고했고(<a href="https://www.cbc.ca/news/world/us-china-truce-extended-9.7474448" target="_blank" rel="noopener noreferrer">CBC 12/24</a>), 미국 대통령은 12/27 서명 없이 발효되게 두겠다고 말했습니다(<a href="https://www.fxstreet.com/news/canadian-dollar-weakens-amid-fresh-geopolitical-tensions-hawkish-fed-outlook-202612281245" target="_blank" rel="noopener noreferrer">FXStreet 12/28</a>). <span class="lb lb-anal">분석가 의견</span> 이런 갈등 속에서도 중국이 미국산 대두를 70만 톤 넘게 샀다고 거래업자 3명을 인용해 보도됐습니다(<a href="https://whbl.com/2026/12/29/exclusive-chinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill/" target="_blank" rel="noopener noreferrer">로이터 12/29</a>). 중국 정부는 확인하지 않았습니다.</p>
+    <p><strong>사업 영향:</strong> 중국산 UCO의 미국행 조건이 1월에 갑자기 바뀔 위험은 줄었습니다. 휴전이 깨지면 중국산 물량이 유럽 등 다른 시장으로 더 몰려 EU<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-29" style="color:#6b7f6b;text-decoration:none;">29</a></sup>향 가격 경쟁이 거세질 수 있습니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-eu">12/18 발표 · 12/23 보도 · 유럽 규제</span> <span class="lb lb-prop">제안</span> EU, 항공 연료 규정(ReFuelEU) 손질 착수 — SAF 목표는 유지</div>
+    <p><strong>사실:</strong> EU 집행위가 항공 연료 규정의 간소화 개정을 위한 의견수렴을 시작했습니다(마감 2027-01-25). 2025년 EU 공항의 SAF 공급은 110만 톤, 2.8%로 첫 의무 목표 2%를 넘었고, 개정에서도 SAF 목표는 지킨다고 밝혔습니다. 유럽항공안전청은 실물이 공급된 곳과 실적을 청구하는 곳을 나누는 장부 거래 방식을 단계적으로 도입하자는 보고서를 냈습니다(<a href="https://www.biobased-diesel.com/post/european-commission-seeks-feedback-for-refueleu-aviation-targeted-revision" target="_blank" rel="noopener noreferrer">Biobased Diesel Daily 12/23</a>).</p>
+    <p><strong>사업 영향:</strong> 의무 목표가 유지되므로 UCO를 포함한 SAF 원료의 유럽 수요 기반은 바뀌지 않습니다. 장부 거래가 허용되면 SAF가 특정 공항 근처에서 만들어질 필요가 줄어 원료 흐름이 달라질 수 있습니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+  <div class="item">
+    <div class="item-h"><span class="tag tag-market">12/22 · 유럽 판매망</span> <span class="lb lb-fact">확정</span> 유럽 재생디젤 생산사, 독일 등 4개국 주유소 318곳 인수 완료</div>
+    <p><strong>사실:</strong> 이탈리아에서 바이오 정제소 두 곳을 운영하는 회사가 독일·덴마크·오스트리아·스위스 주유소 318곳 인수를 마쳤습니다. 100% 재생 원료로 만든 재생디젤을 유럽 1,700여 곳에서 팔고 있습니다(<a href="https://www.biobased-diesel.com/post/enilive-completes-acquisition-of-318-fuel-stations-in-europe-from-prax" target="_blank" rel="noopener noreferrer">Biobased Diesel Daily 12/23</a>).</p>
+    <p><strong>사업 영향:</strong> 재생디젤 판매망이 독일·덴마크까지 넓어져 유럽 폐유지 원료 수요에 중장기 받침이 될 수 있습니다. <span class="lb lb-ai">AI 추론</span></p>
+  </div>
+
+</div>
+
+<!-- ── 캐나다 정치 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-prov">🏛️</div>
+    <div class="card-title">캐나다 정치 <span>산업 탄소가격 인하 · 전기차 판매 의무 폐지 · CFR 변경 없음</span></div>
+  </div>
+  <ul class="short">
+    <li><span class="lb lb-fact">확정</span> <strong>연방 — 산업 탄소가격 인하(12/30 관보)</strong> — 대형 배출시설의 초과배출 부담금을 이산화탄소 환산 톤당 2026년 C$95, 2027~2029년 C$100, 2030년 C$115, 2040년 C$140으로 정했습니다. 5월에 바꾼 전국 기준 가격을 법령에 반영한 것이며, 연방 제도가 적용되는 매니토바·프린스에드워드아일랜드·유콘·누나부트의 시설이 대상입니다(<a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors275-eng.html" target="_blank" rel="noopener noreferrer">SOR/2026-275</a>).</li>
+    <li><span class="lb lb-fact">확정</span> <strong>연방 — 전기차 판매 의무 폐지(12/30 관보)</strong> — 신차 가운데 무공해차 비율을 2026년식 20%, 2030년식 60%, 2035년식부터 100%로 정한 요건을 없앴습니다(<a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors273-eng.html" target="_blank" rel="noopener noreferrer">SOR/2026-273</a>). <span class="lb lb-ai">AI 추론</span> 승용차·경트럭 대상이라 경유 대체 연료 수요와는 직접 연결되지 않습니다. 두 조치 모두 CFR을 바꾸지는 않지만, 연방 저탄소 정책의 강도가 낮아지는 방향입니다.</li>
+    <li><span class="lb lb-fact">확정</span> <strong>연방·온타리오 — CCUS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-30" style="color:#6b7f6b;text-decoration:none;">30</a></sup> 투자세액공제 지역에 온타리오 추가(12/21)</strong> — 온타리오 기업도 탄소 포집·저장 투자에 환급형 연방 세액공제를 받을 길이 열렸습니다(<a href="https://www.canada.ca/en/environment-climate-change/news/2026/12/carbon-capture-utilization-and-storage-ccus-projects-in-ontario-to-be-eligible-for-investment-tax-credits.html" target="_blank" rel="noopener noreferrer">캐나다 환경부 12/21</a>). <span class="lb lb-ai">AI 추론</span> 정유·화학 설비의 탈탄소 수단이 늘어나는 것이며, 바이오연료 원료 수요와는 직접 연결되지 않습니다.</li>
+    <li><span class="lb lb-prop">제안</span> <strong>연방·사스카추완 — 전력 부문 온실가스 규제 동등성 협정안(12/26 관보)</strong> — 연방 규정 대신 주 규정을 적용하는 2027년 협정안이 공개돼 60일간 의견을 받습니다(<a href="https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/notice-avis-eng.html" target="_blank" rel="noopener noreferrer">Canada Gazette Part I 12/26</a>). <span class="lb lb-ai">AI 추론</span> 전력 생산자 대상이라 CFR과는 별개입니다.</li>
+    <li><span class="lb lb-fact">확정</span> <strong>사스카추완 — 모 주총리 「조기 선거 없음」(12/24)</strong> — 4년 임기를 채우고 선거를 치르겠다고 했습니다. 캐나다산 카놀라 제품 등에 대한 중국의 관세 인하 합의는 11월에 2028년 말까지 연장됐다고 보도됐습니다(<a href="https://globalnews.ca/news/12202810/moe-says-no-early-election-planned-as-sask-party-starts-lining-up-candidates/" target="_blank" rel="noopener noreferrer">Global News 12/24</a>). <span class="lb lb-ai">AI 추론</span> 주정부의 연료 정책 기조가 단기에 바뀔 정치 일정은 없는 셈입니다.</li>
+    <li><strong>연방 보수당·앨버타·매니토바·온타리오·퀘벡·BC의 CFR·바이오연료·UCO 발표</strong>는 확인한 출처(CBC 정치·비즈니스·주별 뉴스 피드 12/21~12/30, 웹 검색, 데일리 브리프 기록)에서 발견되지 않았습니다. BC 새 정부의 LCFS 처리 방향도 아직 나오지 않았습니다.</li>
+  </ul>
+</div>
+
+<!-- ── 변화 없는 감시 항목 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-canada">⭐</div>
+    <div class="card-title">변화 없는 감시 항목 <span>한 줄 · 상세는 직전 리포트</span></div>
+  </div>
+  <ul class="short">
+    <li><strong>⭐ 45Z 최종규칙</strong> — 미국 연방관보(12/21~12/30 게재분)와 12/31 공개열람 목록에 관련 문서가 없습니다. 「12월 말」 지연 보도(11/30) 뒤 새 일정 보도도 발견되지 않았습니다. 이번 주에는 계산 모형만 갱신됐습니다(위 「변화 상세」). 캐나다산 UCO 적격 근거는 IRS Notice 2026-53 §4.02(2)입니다. 상세: <a href="./2026-12-07.html">12/07 리포트</a>, <a href="./2026-10-13.html">10/13 리포트</a></li>
+    <li><strong>⭐ CFR 개정안</strong> — 10/31 관보 Part I 게재 뒤 의견수렴 중(2027-01-14 마감)입니다. <a href="https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/index-eng.html" target="_blank" rel="noopener noreferrer">12/26 Part I 호</a>에 CFR 고시는 없고, <a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/index-eng.html" target="_blank" rel="noopener noreferrer">12/30 Part II 호</a>에도 없습니다. 상세: <a href="./2026-11-02.html">11/02 리포트</a></li>
+    <li><strong>EPA 재배분 확정·주지사 면제 청원</strong> — 상원의원 서한 외에 결정은 없습니다. 상세: <a href="./2026-12-07.html">12/07 리포트</a></li>
+    <li><strong>EU의 중국·싱가포르산 SAF 반덤핑</strong> — 수입 등록 시작(12/18) 뒤 새 결정은 발견되지 않았습니다. 상세: <a href="./2026-12-21.html">12/21 리포트</a></li>
+  </ul>
+</div>
+
+<!-- ── 리스크 레이더 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-risk">⚡</div>
+    <div class="card-title">리스크 &amp; 기회 레이더 <span>Action Radar · 12/21 – 12/30</span></div>
+  </div>
+  <div class="risk-grid">
+    <div class="risk-col red">
+      <div class="risk-col-title">🔴 관심 요망</div>
+      <div class="risk-entry">미국 UCO 50% 추가관세 유지 — 대미 합의 발표 없음, 1/1 자동차·부품·철강 50% 위협은 시행 명령 없이 시한 이틀 전</div>
+      <div class="risk-entry">D4 RIN 1.73달러(주간 +2¢) — 반등은 작고, 상한을 끌어올릴 EPA 재배분 확정은 여전히 없음</div>
+    </div>
+    <div class="risk-col amber">
+      <div class="risk-col-title">🟡 모니터링 필요</div>
+      <div class="risk-entry">⭐ 45Z 최종규칙 미게재(「12월 말」 보도, 12/30 게재분까지 없음) · ⭐ CFR 개정안 의견수렴 중(2027-01-14 마감)</div>
+      <div class="risk-entry">미국·중국 무역 휴전 2027-07-10까지 연장, 반도체 수출통제 법안에 중국이 맞대응을 경고했지만 12/29 미국산 대두 대량 구매 보도로 우려는 일부 완화</div>
+      <div class="risk-entry">캐나다 연방 산업 탄소가격 인하·전기차 판매 의무 폐지(12/30 관보) — CFR과는 별개지만 저탄소 정책의 강도가 낮아지는 신호</div>
+      <div class="risk-entry">미국 농업법의 렌더링 지원(업계 설명) — 미국 수거·렌더링 업체의 투자 여력이 커지면 북미 원료 확보 경쟁이 세질 수 있음</div>
+      <div class="risk-entry">국내 공장의 「기타 원료」 증가분이 UCO인지 우지인지는 통계로 구분되지 않음</div>
+    </div>
+    <div class="risk-col green">
+      <div class="risk-col-title">🟢 기회 요인</div>
+      <div class="risk-entry">국내 재생연료 공장의 「기타 원료」 투입 10월 49,908톤(전년 같은 달 5,023톤) — 국내 비식물성 원료 수요 확대</div>
+      <div class="risk-entry">S&amp;P 전망: 2027년 미국 폐유지 원료 시장 강세, UCO 수요 약 10억 lb로 증가(수입 주도, 캐나다산 언급)</div>
+      <div class="risk-entry">EU 항공 연료 규정 개정 착수 — SAF 의무 목표는 유지, 2025년 실적 2.8%로 첫 목표 2% 초과</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 검증 기록 ── -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-sources">🧾</div>
+    <div class="card-title">검증 기록 <span>검색 범위 · 확인 시각 · 일관성 검사</span></div>
+  </div>
+  <ul class="short">
+    <li><strong>보고 기간</strong> — 2026-12-21(월)~12-30(수) 오전. 확인 시각은 12/28 오전 10시~오후 3시 50분과 12/30 오전 9시 이후(토론토 기준)입니다. D4 RIN은 중개사 주간 요약이 12/24 종가까지라 그 값을 씁니다.</li>
+    <li><strong>미국 연방관보 API<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-31" style="color:#6b7f6b;text-decoration:none;">31</a></sup></strong> — 게재일 12/21~12/30, 어구 '45Z'·'renewable fuel'·'used cooking oil'·'clean fuel production'·'section 338'·'small refinery' 각 0건. 'biodiesel' 1건은 대형 트럭 엔진 배출 규정(12/29 게재)으로 UCO 원료나 의무 혼합과 관련이 없습니다. 12/31 게재 예정 공개열람 75건의 제목에도 해당 문서는 없었습니다.</li>
+    <li><strong>국내 지표</strong> — 캐나다 통계청 표는 내려받은 파일의 갱신 시각이 12/24 오전 8시 30분이고, 1~9월 누계가 기준선(336,146톤)과 같아 과거 값 수정이 없음을 확인한 뒤 10월을 더했습니다. 캐나다 환경부 크레딧 자료는 12/7 게시된 11월분, BC 정부 자료도 11월분이 최신입니다. UN Comtrade의 2026년 10월 조회 결과는 0건이었습니다(12/30 재확인).</li>
+    <li><strong>시세</strong> — PFL 원문은 D4·D6의 마지막 종가를 「금요일」로 적었지만 같은 글에 성탄절 휴장도 적혀 있어 「마지막 거래일」로 표기했습니다. 일별 등락을 더하면 주간 +2¢와 맞습니다. 미국 경유는 EIA 발표 페이지에서 직접 확인했습니다.</li>
+    <li><strong>확인하지 못한 것</strong> — 상원의원 서한 원문, 농업법의 SAF·렌더링 조문, EU 집행위 의견수렴 공고 원문은 열지 않고 매체·업계 설명으로 표시했습니다. 캐나다 도착가 기준의 UCO 공개 시세는 이번에도 찾지 못했습니다.</li>
+    <li><strong>주총리 확인</strong> — 사스카추완 모는 이번 주 기사로 확인했습니다. 다른 주는 이번 주 본문 확인 기사가 없어 이름을 쓰지 않았습니다.</li>
+    <li><strong>제외한 소식</strong> — 캐나다 재무부의 2027년 차량 세금 한도와 예산 세제 의견수렴(12/22), 플라스틱 등록부·철도 요율 고시(12/26), 미국의 쿠바 공격과 외교 반응(12/28), 바이오매스 항공유 기술 계약(12/29), 미국 정유소의 자유무역지대 신청(12/23, 폐유지 원료 없음), 인도·브라질·호주 연료 소식은 UCO와 직접 관련이 확인되지 않아 뺐습니다.</li>
+    <li><strong>바이어 익명</strong> — 거래 상대가 될 수 있는 회사 이름은 쓰지 않았습니다. 국내 시장 섹션의 공장 이름은 공개된 시설을 가리키는 것이며 거래 관계를 뜻하지 않습니다.</li>
+    <li><strong>일관성 검사</strong> — 제목·파일명·날짜(2026-12-30)·기간(12/21–12/30)·단위·계산·링크를 확인했습니다. 12/28 카놀라·FX<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-32" style="color:#6b7f6b;text-decoration:none;">32</a></sup> 리포트와 데일리 브리프(12/22~12/30)를 대조했습니다. 338조(UCO 50% 유지, 합의 발표 없음)·45Z(최종규칙 없음, 계산 모형 12월판)·CFR(의견수렴 중, 2027-01-14)·RFS<sup style="font-size:9px;line-height:0;margin-left:1px;"><a href="#abbr-33" style="color:#6b7f6b;text-decoration:none;">33</a></sup> 재배분(확정 없음)·1/1 위협(시행 명령 없음) 상태가 일치합니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon icon-sources">🔗</div>
+    <div class="card-title">출처 <span>Sources · 발행일 개별 확인</span></div>
+  </div>
+  <div class="source-row"><div class="src-num">1</div><div><a class="src-link" href="https://pflpetroleum.com/reports/wp-content/uploads/2026/12/PFL_RIN_RECAP_V6_2026_12_28.pdf" target="_blank" rel="noopener noreferrer">PFL Weekly RIN Recap — December 21 to December 25, 2026</a><div class="src-meta">Progressive Fuels Limited (PFL) · 2026-12-28</div></div></div>
+  <div class="source-row"><div class="src-num">2</div><div><a class="src-link" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008201" target="_blank" rel="noopener noreferrer">Table 25-10-0082-01 — Renewable fuel plant supply and disposition (2026년 10월분)</a><div class="src-meta">Statistics Canada · 2026-12-24 갱신</div></div></div>
+  <div class="source-row"><div class="src-num">3</div><div><a class="src-link" href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/122226-commodities-2027-us-waste-feedstock-market-eyes-higher-2027-demand-supported-by-policy" target="_blank" rel="noopener noreferrer">COMMODITIES 2027: US waste feedstock market eyes higher 2027 demand, supported by policy</a><div class="src-meta">S&amp;P Global · 2026-12-22</div></div></div>
+  <div class="source-row"><div class="src-num">4</div><div><a class="src-link" href="https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-24-2026/" target="_blank" rel="noopener noreferrer">Closing Grain and Livestock Futures: December 24, 2026</a><div class="src-meta">Brownfield Ag News · 2026-12-24</div></div></div>
+  <div class="source-row"><div class="src-num">5</div><div><a class="src-link" href="https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-29-2026/" target="_blank" rel="noopener noreferrer">Closing Grain and Livestock Futures: December 29, 2026</a><div class="src-meta">Brownfield Ag News · 2026-12-29</div></div></div>
+  <div class="source-row"><div class="src-num">6</div><div><a class="src-link" href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener noreferrer">Gasoline and Diesel Fuel Update (12/28 관측)</a><div class="src-meta">U.S. Energy Information Administration · 2026-12-29</div></div></div>
+  <div class="source-row"><div class="src-num">7</div><div><a class="src-link" href="https://www.ams.usda.gov/mnreports/ams_2839.pdf" target="_blank" rel="noopener noreferrer">Weekly Tallow &amp; Protein Report (12/21~12/25분)</a><div class="src-meta">USDA AMS · 2026-12-28</div></div></div>
+  <div class="source-row"><div class="src-num">8</div><div><a class="src-link" href="https://www.ams.usda.gov/mnreports/ams_2837.pdf" target="_blank" rel="noopener noreferrer">USDA Tallow &amp; Protein Report 일일(12/29 정정본)</a><div class="src-meta">USDA AMS · 2026-12-29</div></div></div>
+  <div class="source-row"><div class="src-num">9</div><div><a class="src-link" href="https://hydrocarbonprocessing.com/news/2026/12/us-senators-press-epa-to-reallocate-biofuel-volumes-lost-to-refinery-waivers/" target="_blank" rel="noopener noreferrer">U.S. Senators press EPA to reallocate biofuel volumes lost to refinery waivers</a><div class="src-meta">Hydrocarbon Processing · 2026-12 (서한 12/22)</div></div></div>
+  <div class="source-row"><div class="src-num">10</div><div><a class="src-link" href="https://www.biobased-diesel.com/post/clean-fuels-applauds-senate-letter-urging-us-epa-to-finalize-sre-reallocation-rule" target="_blank" rel="noopener noreferrer">Clean Fuels applauds Senate letter urging US EPA to finalize SRE-reallocation rule</a><div class="src-meta">Biobased Diesel Daily · 2026-12-24</div></div></div>
+  <div class="source-row"><div class="src-num">11</div><div><a class="src-link" href="https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/" target="_blank" rel="noopener noreferrer">Fact Sheet: President Donald J. Trump Signs the Farm Bill into Law</a><div class="src-meta">The White House · 2026-12-23</div></div></div>
+  <div class="source-row"><div class="src-num">12</div><div><a class="src-link" href="https://www.biobased-diesel.com/post/president-trump-signs-5-year-farm-bill-into-law" target="_blank" rel="noopener noreferrer">President Trump signs 5-year farm bill into law</a><div class="src-meta">Biobased Diesel Daily · 2026-12-24</div></div></div>
+  <div class="source-row"><div class="src-num">13</div><div><a class="src-link" href="https://www.biobased-diesel.com/post/new-farm-bill-marks-historic-milestone-for-rendering-industry" target="_blank" rel="noopener noreferrer">New farm bill marks historic milestone for rendering industry</a><div class="src-meta">Biobased Diesel Daily · 2026-12-22</div></div></div>
+  <div class="source-row"><div class="src-num">14</div><div><a class="src-link" href="https://www.energy.gov/cmei/greet" target="_blank" rel="noopener noreferrer">GREET — 45ZCF-GREET (December 2026)</a><div class="src-meta">U.S. Department of Energy · 2026-12-23 수정</div></div></div>
+  <div class="source-row"><div class="src-num">15</div><div><a class="src-link" href="https://www.energy.gov/documents/45zcf-greet-changelog-december-2026" target="_blank" rel="noopener noreferrer">45ZCF-GREET Change Log (Rev. Dec. 2026)</a><div class="src-meta">U.S. Department of Energy · 2026-12</div></div></div>
+  <div class="source-row"><div class="src-num">16</div><div><a class="src-link" href="https://www.energy.gov/documents/45zcf-greet-december-2026-user-manual" target="_blank" rel="noopener noreferrer">45ZCF-GREET User Manual (December 2026)</a><div class="src-meta">U.S. Department of Energy · 2026-12</div></div></div>
+  <div class="source-row"><div class="src-num">17</div><div><a class="src-link" href="https://www.fxstreet.com/news/canadian-dollar-weakens-amid-fresh-geopolitical-tensions-hawkish-fed-outlook-202612281245" target="_blank" rel="noopener noreferrer">Canadian Dollar weakens amid fresh geopolitical tensions, hawkish Fed outlook</a><div class="src-meta">FXStreet · 2026-12-28</div></div></div>
+  <div class="source-row"><div class="src-num">18</div><div><a class="src-link" href="https://www.cbc.ca/news/world/us-china-truce-extended-9.7474448" target="_blank" rel="noopener noreferrer">U.S. and China agree to extend their trade truce for 6 months</a><div class="src-meta">CBC News · 2026-12-24</div></div></div>
+  <div class="source-row"><div class="src-num">19</div><div><a class="src-link" href="https://www.biobased-diesel.com/post/european-commission-seeks-feedback-for-refueleu-aviation-targeted-revision" target="_blank" rel="noopener noreferrer">European Commission seeks feedback for ReFuelEU aviation targeted revision</a><div class="src-meta">Biobased Diesel Daily · 2026-12-23</div></div></div>
+  <div class="source-row"><div class="src-num">20</div><div><a class="src-link" href="https://www.biobased-diesel.com/post/enilive-completes-acquisition-of-318-fuel-stations-in-europe-from-prax" target="_blank" rel="noopener noreferrer">Acquisition of 318 fuel stations in Europe completed</a><div class="src-meta">Biobased Diesel Daily · 2026-12-23</div></div></div>
+  <div class="source-row"><div class="src-num">21</div><div><a class="src-link" href="https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854" target="_blank" rel="noopener noreferrer">U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians</a><div class="src-meta">CBC News · 2026-12-28</div></div></div>
+  <div class="source-row"><div class="src-num">22</div><div><a class="src-link" href="https://whbl.com/2026/12/29/exclusive-chinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill/" target="_blank" rel="noopener noreferrer">China scoops up US soybeans, nears 25-million-ton purchase target</a><div class="src-meta">Reuters(WHBL 전재) · 2026-12-29</div></div></div>
+  <div class="source-row"><div class="src-num">23</div><div><a class="src-link" href="https://cp24.com/politics/queens-park/2026/12/30/ontario-trade-minister-to-spend-most-of-january-in-us-for-tariff-talks" target="_blank" rel="noopener noreferrer">Ontario trade minister to spend most of January in U.S. for tariff talks</a><div class="src-meta">CP24 · 2026-12-29</div></div></div>
+  <div class="source-row"><div class="src-num">24</div><div><a class="src-link" href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors275-eng.html" target="_blank" rel="noopener noreferrer">Order Amending Schedule 4 to the Greenhouse Gas Pollution Pricing Act (SOR/2026-275)</a><div class="src-meta">Canada Gazette, Part II · 2026-12-30</div></div></div>
+  <div class="source-row"><div class="src-num">25</div><div><a class="src-link" href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors273-eng.html" target="_blank" rel="noopener noreferrer">Regulations Amending the Passenger Automobile and Light Truck Greenhouse Gas Emission Regulations (SOR/2026-273)</a><div class="src-meta">Canada Gazette, Part II · 2026-12-30</div></div></div>
+  <div class="source-row"><div class="src-num">26</div><div><a class="src-link" href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/index-eng.html" target="_blank" rel="noopener noreferrer">Canada Gazette, Part II — 2026-12-30 호 목차</a><div class="src-meta">Canada Gazette · 2026-12-30</div></div></div>
+  <div class="source-row"><div class="src-num">27</div><div><a class="src-link" href="https://www.canada.ca/en/environment-climate-change/news/2026/12/carbon-capture-utilization-and-storage-ccus-projects-in-ontario-to-be-eligible-for-investment-tax-credits.html" target="_blank" rel="noopener noreferrer">CCUS projects in Ontario to be eligible for investment tax credits</a><div class="src-meta">Environment and Climate Change Canada · 2026-12-21</div></div></div>
+  <div class="source-row"><div class="src-num">28</div><div><a class="src-link" href="https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/notice-avis-eng.html" target="_blank" rel="noopener noreferrer">Canada Gazette, Part I, Vol. 160 No. 52 — Government Notices</a><div class="src-meta">Canada Gazette · 2026-12-26</div></div></div>
+  <div class="source-row"><div class="src-num">29</div><div><a class="src-link" href="https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/index-eng.html" target="_blank" rel="noopener noreferrer">Canada Gazette, Part I — 2026-12-26 호 목차</a><div class="src-meta">Canada Gazette · 2026-12-26</div></div></div>
+  <div class="source-row"><div class="src-num">30</div><div><a class="src-link" href="https://globalnews.ca/news/12202810/moe-says-no-early-election-planned-as-sask-party-starts-lining-up-candidates/" target="_blank" rel="noopener noreferrer">Moe says no early election planned as Sask. Party starts lining up candidates</a><div class="src-meta">Global News · 2026-12-24</div></div></div>
+  <div class="source-row"><div class="src-num">31</div><div><a class="src-link" href="https://data-donnees.az.ec.gc.ca/data/climate/products/clean-fuel-regulations-credit-market-reporting?lang=en" target="_blank" rel="noopener noreferrer">Clean Fuel Regulations — Credit Market Reporting (11월분, 기준 지표)</a><div class="src-meta">Environment and Climate Change Canada · 2026-12-07</div></div></div>
+  <div class="source-row"><div class="src-num">32</div><div><a class="src-link" href="https://www2.gov.bc.ca/gov/content/industry/electricity-alternative-energy/transportation-energies/renewable-low-carbon-fuels/credit-market" target="_blank" rel="noopener noreferrer">BC LCFS credit market data (11월분, 기준 지표)</a><div class="src-meta">Government of BC · 2026-12</div></div></div>
+  <div class="source-row"><div class="src-num">33</div><div><a class="src-link" href="https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=124&amp;period=202609&amp;cmdCode=1518&amp;flowCode=X" target="_blank" rel="noopener noreferrer">UN Comtrade — Canada exports, HS 1518 (2026-09, 기준 지표)</a><div class="src-meta">United Nations · 2026-12-28 조회</div></div></div>
+  <div class="source-row"><div class="src-num">34</div><div><a class="src-link" href="https://finance.yahoo.com/news/tidewater-renewables-ltd-announces-third-120000691.html" target="_blank" rel="noopener noreferrer">Tidewater Renewables third quarter 2026 results (기준선 보완)</a><div class="src-meta">회사 공시(Yahoo Finance 전재) · 2026-11-12</div></div></div>
+</div>
+
+<!-- ── 약자 풀이 ── -->
+<div style="background:#f8faf8;border:1px solid #e0e8e0;border-radius:10px;padding:12px 15px;margin:12px 0;font-size:12.5px;line-height:1.75;color:#3d3d3d;">
+  <div style="font-weight:700;color:#1c2e1c;margin-bottom:6px;">약자 풀이 — 본문 약자 옆 번호가 아래 번호입니다(영문 원래 이름 · 한글 뜻). 처음 나오는 곳에만 번호를 달았습니다.</div>
+    <div id="abbr-1"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">1</span><strong>AI</strong> — Artificial Intelligence · 인공지능(「AI 추론」= 이 리포트가 자료를 엮어 낸 판단)</div>
+    <div id="abbr-2"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">2</span><strong>D4 / D6</strong> — RIN 종류 코드 · D4 = 바이오매스 기반 디젤(Biomass-based Diesel: 바이오디젤·재생디젤, UCO가 원료로 쓰이는 쪽), D6 = 일반 재생연료(Renewable Fuel: 주로 옥수수 에탄올)</div>
+    <div id="abbr-3"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">3</span><strong>RIN</strong> — Renewable Identification Number · 재생연료 식별번호. 재생연료를 만들면 생기고, 정유사가 RFS 의무를 채우는 데 쓰는 크레딧</div>
+    <div id="abbr-4"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">4</span><strong>US$ · ¢</strong> — 미국 달러 · 센트</div>
+    <div id="abbr-5"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">5</span><strong>EPA</strong> — Environmental Protection Agency · 미국 환경보호청</div>
+    <div id="abbr-6"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">6</span><strong>UCO</strong> — Used Cooking Oil · 폐식용유</div>
+    <div id="abbr-7"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">7</span><strong>lb</strong> — pound · 파운드(약 0.454kg)</div>
+    <div id="abbr-8"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">8</span><strong>HTSUS</strong> — Harmonized Tariff Schedule of the United States · 미국 관세 품목 분류표(1518 = UCO가 속한 동식물성 유지 품목)</div>
+    <div id="abbr-9"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">9</span><strong>CBC</strong> — Canadian Broadcasting Corporation · 캐나다 공영방송</div>
+    <div id="abbr-10"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">10</span><strong>19 CFR</strong> — Code of Federal Regulations, Title 19 · 미국 연방규정집 제19편(관세). 위 캐나다 CFR과 다른 말입니다</div>
+    <div id="abbr-11"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">11</span><strong>CUSMA / USMCA</strong> — Canada-United States-Mexico Agreement / United States-Mexico-Canada Agreement · 캐나다·미국·멕시코 무역협정</div>
+    <div id="abbr-12"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">12</span><strong>m³</strong> — cubic metre · 세제곱미터(1,000리터)</div>
+    <div id="abbr-13"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">13</span><strong>CFR</strong> — Clean Fuel Regulations · 캐나다 청정연료규정. 아래 19 CFR과 다른 말입니다</div>
+    <div id="abbr-14"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">14</span><strong>C$</strong> — Canadian Dollar · 캐나다 달러</div>
+    <div id="abbr-15"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">15</span><strong>BC</strong> — British Columbia · 브리티시컬럼비아주</div>
+    <div id="abbr-16"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">16</span><strong>LCFS</strong> — Low Carbon Fuel Standard · 저탄소연료기준(캘리포니아·오리건·BC의 탄소 크레딧 제도)</div>
+    <div id="abbr-17"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">17</span><strong>HS</strong> — Harmonized System · 국제 통일 상품분류(HS 1518 = 화학 변성·식용 부적합 동식물성 유지, UCO보다 넓은 품목)</div>
+    <div id="abbr-18"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">18</span><strong>UN</strong> — United Nations · 국제연합</div>
+    <div id="abbr-19"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">19</span><strong>SAF</strong> — Sustainable Aviation Fuel · 지속가능항공유</div>
+    <div id="abbr-20"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">20</span><strong>PFL</strong> — Progressive Fuels Limited · 프로그레시브 퓨얼스 리미티드(미국 연료·RIN·LCFS 크레딧 중개사, D4 RIN 시세 출처)</div>
+    <div id="abbr-21"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">21</span><strong>CBOT</strong> — Chicago Board of Trade · 시카고상품거래소(대두유 선물 시장)</div>
+    <div id="abbr-22"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">22</span><strong>EIA</strong> — U.S. Energy Information Administration · 미국 에너지정보청</div>
+    <div id="abbr-23"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">23</span><strong>USDA</strong> — U.S. Department of Agriculture · 미국 농무부</div>
+    <div id="abbr-24"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">24</span><strong>cwt</strong> — hundredweight · 100파운드(약 45.4kg)</div>
+    <div id="abbr-25"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">25</span><strong>AMS</strong> — Agricultural Marketing Service · 미국 농무부 농산물유통국</div>
+    <div id="abbr-26"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">26</span><strong>45Z</strong> — Internal Revenue Code Section 45Z · 미국 내국세법 45Z조 청정연료 생산 세액공제</div>
+    <div id="abbr-27"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">27</span><strong>45ZCF-GREET</strong> — Greenhouse gases, Regulated Emissions, and Energy use in Technologies · 45Z 공제용 연료 배출량 계산 모형</div>
+    <div id="abbr-28"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">28</span><strong>IRS</strong> — Internal Revenue Service · 미국 국세청</div>
+    <div id="abbr-29"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">29</span><strong>EU</strong> — European Union · 유럽연합</div>
+    <div id="abbr-30"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">30</span><strong>CCUS</strong> — Carbon Capture, Utilization and Storage · 탄소 포집·활용·저장</div>
+    <div id="abbr-31"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">31</span><strong>API</strong> — Application Programming Interface · 자동 조회 창구</div>
+    <div id="abbr-32"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">32</span><strong>FX</strong> — Foreign Exchange · 환율</div>
+    <div id="abbr-33"><span style="display:inline-block;min-width:22px;color:#92400e;font-weight:700;">33</span><strong>RFS</strong> — Renewable Fuel Standard · 미국 재생연료 의무 혼합 제도</div>
+</div>
+
+<div class="footer">Green Oil Inc. Internal Use Only &nbsp;·&nbsp; Powered by Claude AI &nbsp;·&nbsp; <a href="../index.html" style="color:#bbb;">← 인덱스</a></div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPDF() {
+  const btn = document.getElementById('pdfBtnLabel');
+  const reset = () => { btn.textContent = 'PDF 저장'; };
+  // 라이브러리가 안 불러와졌거나(확장 프로그램·네트워크 차단) 생성이 실패·지연되면
+  // 버튼이 '생성 중...'에 멈추지 않도록 브라우저 인쇄 창(PDF로 저장)으로 넘긴다
+  let settled = false;
+  const fallback = () => { if (settled) return; settled = true; reset(); window.print(); };
+  if (typeof html2pdf !== 'function') { fallback(); return; }
+  btn.textContent = '생성 중...';
+  const timer = setTimeout(fallback, 45000);
+  try {
+    html2pdf().set({
+      margin: [8, 8, 8, 8],
+      filename: 'GreenOil-UCO-2026-12-30.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: 'avoid-all' }
+    }).from(document.body).save()
+      .then(() => { clearTimeout(timer); if (!settled) { settled = true; reset(); } })
+      .catch((e) => { clearTimeout(timer); console.error('PDF 생성 실패', e); fallback(); });
+  } catch (e) { clearTimeout(timer); console.error('PDF 생성 실패', e); fallback(); }
+}
+</script>
+</body>
+</html>

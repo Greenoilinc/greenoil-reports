@@ -359,6 +359,394 @@ a.news-item { text-decoration: none; color: inherit; display: block; }
 const REPORT_HISTORY = /* HISTORY_START */
 [
   {
+    "generatedAt": "2026-12-30T09:30:00-05:00",
+    "why_line": {
+      "direction": "up",
+      "move": "▲ D4 RIN $1.73 &nbsp;(12/24) 주간 +2¢ · 월 $1.78 고점",
+      "why": "월요일 1.78달러까지 올랐다가 이틀 내린 뒤 마지막 거래일에 3¢ 되올라 두 주 연속 하락을 멈췄는데, 상원의원 10명의 재배분 확정 촉구(12/22)와 농업법 서명(12/23)은 받침이 됐지만 EPA 확정이 여전히 없고 대두유도 57.99¢로 지난주보다 낮아 상승 폭은 작았습니다(중개사는 등락 원인을 적지 않아, 원인은 같은 주 소식을 엮은 판단입니다)."
+    },
+    "summary": [
+      "판단: ① 미국 UCO 50% 관세는 그대로이고 대미 합의 발표도 없습니다(1/1 자동차 50% 위협은 시한 이틀 전까지 시행 명령 없음). [확정·분석가 의견] ② 국내 재생연료 공장의 '기타 원료' 투입은 10월 49,908톤으로 전년 같은 달의 약 10배입니다(UCO 몫은 구분 불가). [확정·AI 추론] ③ D4 RIN 1.73달러(+2¢), S&P는 2027년 2달러 상회를 전망했습니다. [확정·분석가 의견]",
+      "변화 1: [확정] 국내 공장 '기타 원료' 투입 10월 49,908톤 · 1~10월 386,054톤(전년 42,655톤) (캐나다 통계청 12/24).",
+      "변화 2: [업계 요구·확정] 미 상원의원 10명 EPA 재배분 연내 확정 촉구(12/22, 크레딧 7억 7천만 개) · 미국 5년 농업법 서명(12/23).",
+      "변화 3: [분석가 의견] S&P 미국 폐유지 원료 2027년 강세 전망 — UCO 11월 평균 휴스턴 68.711 · 샌프란시스코 72.711 US¢/lb."
+    ],
+    "canada": [
+      {
+        "tag": "carbon",
+        "tagLabel": "12/30 연방",
+        "headline": "[확정] 산업 탄소가격 인하 — 2026년 톤당 C$95, 2030년 C$115",
+        "summary": "연방 제도 적용 지역의 대형 시설 대상이며 CFR과는 별개입니다.",
+        "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors275-eng.html"
+      },
+      {
+        "tag": "politics",
+        "tagLabel": "12/30 연방",
+        "headline": "[확정] 전기차 판매 의무 폐지",
+        "summary": "승용차·경트럭 대상, 경유 대체 연료 수요와 직접 연결되지 않습니다.",
+        "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors273-eng.html"
+      },
+      {
+        "tag": "politics",
+        "tagLabel": "12/28 대미 통상",
+        "headline": "[분석가 의견] 1/1 자동차·부품·철강 50% 위협 — 시행 명령 아직 없음",
+        "summary": "전문가들은 실행 가능성을 낮게 보며, 미 대사는 시한 연기 가능성을 언급했습니다.",
+        "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854"
+      },
+      {
+        "tag": "politics",
+        "tagLabel": "12/21 연방",
+        "headline": "[확정] CCUS 투자세액공제 지정 지역에 온타리오 추가",
+        "summary": "바이오연료 원료 수요와 직접 연결되지는 않습니다.",
+        "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/carbon-capture-utilization-and-storage-ccus-projects-in-ontario-to-be-eligible-for-investment-tax-credits.html"
+      },
+      {
+        "tag": "prov-politics",
+        "tagLabel": "12/26 사스카추완",
+        "headline": "[제안] 연방·사스카추완 전력 온실가스 동등성 협정안 공개",
+        "summary": "60일 의견수렴, CFR과는 별개입니다.",
+        "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/notice-avis-eng.html"
+      },
+      {
+        "tag": "prov-politics",
+        "tagLabel": "12/24 사스카추완",
+        "headline": "[확정] 모 주총리 '조기 선거 없음'",
+        "summary": "4년 임기를 채우겠다고 밝혔습니다.",
+        "url": "https://globalnews.ca/news/12202810/moe-says-no-early-election-planned-as-sask-party-starts-lining-up-candidates/"
+      }
+    ],
+    "domestic": [
+      {
+        "tag": "domestic",
+        "tagLabel": "국내 시장",
+        "headline": "[확정] 국내 재생연료 공장 '기타 원료' 투입 10월 49,908톤",
+        "summary": "전년 같은 달 5,023톤의 약 10배입니다. 우지·UCO 구분과 수입분 구분은 되지 않습니다.",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008201"
+      }
+    ],
+    "domestic_indicators": [
+      {
+        "name": "CFR 크레딧 값",
+        "value": "C$238.05 (11월 평균)",
+        "observed": "2026-11-30",
+        "url": "https://data-donnees.az.ec.gc.ca/data/climate/products/clean-fuel-regulations-credit-market-reporting?lang=en",
+        "new_this_week": false
+      },
+      {
+        "name": "BC LCFS 크레딧 값",
+        "value": "C$191.82 (11월 평균)",
+        "observed": "2026-11-30",
+        "url": "https://www2.gov.bc.ca/gov/content/industry/electricity-alternative-energy/transportation-energies/renewable-low-carbon-fuels/credit-market",
+        "new_this_week": false
+      },
+      {
+        "name": "국내 공장 기타 원료 투입",
+        "value": "49,908 t (10월)",
+        "observed": "2026-10-31",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008201",
+        "new_this_week": true
+      },
+      {
+        "name": "캐나다→미국 HS 1518 수출",
+        "value": "16,916 t (9월)",
+        "observed": "2026-09-30",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=124&period=202609&cmdCode=1518&flowCode=X",
+        "new_this_week": false
+      }
+    ],
+    "export": [
+      {
+        "tag": "us",
+        "tagLabel": "12/22 미국 정책",
+        "headline": "[업계 요구] 상원의원 10명, EPA 재배분 규칙 연내 확정 촉구",
+        "summary": "면제로 빠진 크레딧 7억 7천만 개 전량 재배분 요구, EPA 결정 시한은 없습니다.",
+        "url": "https://hydrocarbonprocessing.com/news/2026/12/us-senators-press-epa-to-reallocate-biofuel-volumes-lost-to-refinery-waivers/"
+      },
+      {
+        "tag": "us",
+        "tagLabel": "12/23 미국 정책",
+        "headline": "[확정] 미국 5년 농업법 서명",
+        "summary": "SAF·렌더링 지원 조항은 업계 설명이며 조문은 미확인입니다.",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/"
+      },
+      {
+        "tag": "us",
+        "tagLabel": "12/23 45Z",
+        "headline": "[확정] 45Z 배출량 계산 모형 12월판 게시 — UCO 항목 변경 없음",
+        "summary": "최종규칙은 아직 없습니다.",
+        "url": "https://www.energy.gov/documents/45zcf-greet-changelog-december-2026"
+      },
+      {
+        "tag": "trade",
+        "tagLabel": "12/24 미·중",
+        "headline": "[확정] 미국·중국 무역 휴전 2027-07-10까지 연장",
+        "summary": "반도체 수출통제 갈등은 남아 있고, 12/29 중국의 미국산 대두 70만 톤 이상 구매가 보도됐습니다.",
+        "url": "https://www.cbc.ca/news/world/us-china-truce-extended-9.7474448"
+      },
+      {
+        "tag": "eu",
+        "tagLabel": "12/23 유럽 규제",
+        "headline": "[제안] EU 항공 연료 규정 개정 의견수렴 — SAF 목표 유지",
+        "summary": "2025년 SAF 2.8%, 마감 2027-01-25입니다.",
+        "url": "https://www.biobased-diesel.com/post/european-commission-seeks-feedback-for-refueleu-aviation-targeted-revision"
+      }
+    ],
+    "market": [
+      {
+        "tag": "market",
+        "tagLabel": "12/21–12/24 RIN",
+        "headline": "[확정] D4 RIN 1.78 → 1.745 → 1.70 → 1.73달러(주간 +2¢)",
+        "summary": "D6 1.435(+5.5¢), CA LCFS 99.00(−0.75).",
+        "url": "https://pflpetroleum.com/reports/wp-content/uploads/2026/12/PFL_RIN_RECAP_V6_2026_12_28.pdf"
+      },
+      {
+        "tag": "market",
+        "tagLabel": "12/22 폐유지",
+        "headline": "[분석가 의견] S&P 미국 폐유지 2027년 강세 전망",
+        "summary": "UCO 11월 평균 휴스턴 68.711·샌프란시스코 72.711 US¢/lb.",
+        "url": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/122226-commodities-2027-us-waste-feedstock-market-eyes-higher-2027-demand-supported-by-policy"
+      },
+      {
+        "tag": "market",
+        "tagLabel": "12/29 시세",
+        "headline": "[확정] 대두유 58.43¢ · 원유 2월물 78.93달러",
+        "summary": "경유 소매 4.708달러(12/28 관측, EIA) · 우지 63.00 US$/cwt(12/29).",
+        "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-29-2026/"
+      },
+      {
+        "tag": "market",
+        "tagLabel": "12/22 유럽 판매망",
+        "headline": "[확정] 유럽 재생디젤 생산사, 4개국 주유소 318곳 인수 완료",
+        "summary": "재생디젤 판매처 유럽 1,700여 곳입니다.",
+        "url": "https://www.biobased-diesel.com/post/enilive-completes-acquisition-of-318-fuel-stations-in-europe-from-prax"
+      }
+    ],
+    "risks": {
+      "red": [
+        "미국 UCO 50% 추가관세 유지 — 대미 합의 발표 없음, 1/1 자동차·부품·철강 50% 위협은 시행 명령 없이 시한 이틀 전",
+        "D4 RIN 1.73달러(주간 +2¢) — 반등은 작고, 상한을 끌어올릴 EPA 재배분 확정은 여전히 없음"
+      ],
+      "amber": [
+        "⭐ 45Z 최종규칙 미게재(「12월 말」 보도, 12/30 게재분까지 없음) · ⭐ CFR 개정안 의견수렴 중(2027-01-14 마감)",
+        "미국·중국 무역 휴전 2027-07-10까지 연장, 반도체 수출통제 법안에 중국이 맞대응을 경고했지만 12/29 미국산 대두 대량 구매 보도로 우려는 일부 완화",
+        "캐나다 연방 산업 탄소가격 인하·전기차 판매 의무 폐지(12/30 관보) — CFR과는 별개지만 저탄소 정책의 강도가 낮아지는 신호",
+        "미국 농업법의 렌더링 지원(업계 설명) — 미국 수거·렌더링 업체의 투자 여력이 커지면 북미 원료 확보 경쟁이 세질 수 있음",
+        "국내 공장의 「기타 원료」 증가분이 UCO인지 우지인지는 통계로 구분되지 않음"
+      ],
+      "green": [
+        "국내 재생연료 공장의 「기타 원료」 투입 10월 49,908톤(전년 같은 달 5,023톤) — 국내 비식물성 원료 수요 확대",
+        "S&P 전망: 2027년 미국 폐유지 원료 시장 강세, UCO 수요 약 10억 lb로 증가(수입 주도, 캐나다산 언급)",
+        "EU 항공 연료 규정 개정 착수 — SAF 의무 목표는 유지, 2025년 실적 2.8%로 첫 목표 2% 초과"
+      ]
+    },
+    "sources": [
+      {
+        "title": "PFL Weekly RIN Recap — December 21 to December 25, 2026",
+        "url": "https://pflpetroleum.com/reports/wp-content/uploads/2026/12/PFL_RIN_RECAP_V6_2026_12_28.pdf",
+        "outlet": "Progressive Fuels Limited (PFL)",
+        "date": "2026-12-28"
+      },
+      {
+        "title": "Table 25-10-0082-01 — Renewable fuel plant supply and disposition (2026년 10월분)",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008201",
+        "outlet": "Statistics Canada",
+        "date": "2026-12-24"
+      },
+      {
+        "title": "COMMODITIES 2027: US waste feedstock market eyes higher 2027 demand, supported by policy",
+        "url": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/122226-commodities-2027-us-waste-feedstock-market-eyes-higher-2027-demand-supported-by-policy",
+        "outlet": "S&P Global",
+        "date": "2026-12-22"
+      },
+      {
+        "title": "Closing Grain and Livestock Futures: December 24, 2026",
+        "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-24-2026/",
+        "outlet": "Brownfield Ag News",
+        "date": "2026-12-24"
+      },
+      {
+        "title": "Closing Grain and Livestock Futures: December 29, 2026",
+        "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-29-2026/",
+        "outlet": "Brownfield Ag News",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Gasoline and Diesel Fuel Update (12/28 관측)",
+        "url": "https://www.eia.gov/petroleum/gasdiesel/",
+        "outlet": "U.S. Energy Information Administration",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Weekly Tallow & Protein Report (12/21~12/25분)",
+        "url": "https://www.ams.usda.gov/mnreports/ams_2839.pdf",
+        "outlet": "USDA AMS",
+        "date": "2026-12-28"
+      },
+      {
+        "title": "USDA Tallow & Protein Report 일일(12/29 정정본)",
+        "url": "https://www.ams.usda.gov/mnreports/ams_2837.pdf",
+        "outlet": "USDA AMS",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "U.S. Senators press EPA to reallocate biofuel volumes lost to refinery waivers",
+        "url": "https://hydrocarbonprocessing.com/news/2026/12/us-senators-press-epa-to-reallocate-biofuel-volumes-lost-to-refinery-waivers/",
+        "outlet": "Hydrocarbon Processing",
+        "date": "2026-12"
+      },
+      {
+        "title": "Clean Fuels applauds Senate letter urging US EPA to finalize SRE-reallocation rule",
+        "url": "https://www.biobased-diesel.com/post/clean-fuels-applauds-senate-letter-urging-us-epa-to-finalize-sre-reallocation-rule",
+        "outlet": "Biobased Diesel Daily",
+        "date": "2026-12-24"
+      },
+      {
+        "title": "Fact Sheet: President Donald J. Trump Signs the Farm Bill into Law",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/",
+        "outlet": "The White House",
+        "date": "2026-12-23"
+      },
+      {
+        "title": "President Trump signs 5-year farm bill into law",
+        "url": "https://www.biobased-diesel.com/post/president-trump-signs-5-year-farm-bill-into-law",
+        "outlet": "Biobased Diesel Daily",
+        "date": "2026-12-24"
+      },
+      {
+        "title": "New farm bill marks historic milestone for rendering industry",
+        "url": "https://www.biobased-diesel.com/post/new-farm-bill-marks-historic-milestone-for-rendering-industry",
+        "outlet": "Biobased Diesel Daily",
+        "date": "2026-12-22"
+      },
+      {
+        "title": "GREET — 45ZCF-GREET (December 2026)",
+        "url": "https://www.energy.gov/cmei/greet",
+        "outlet": "U.S. Department of Energy",
+        "date": "2026-12-23"
+      },
+      {
+        "title": "45ZCF-GREET Change Log (Rev. Dec. 2026)",
+        "url": "https://www.energy.gov/documents/45zcf-greet-changelog-december-2026",
+        "outlet": "U.S. Department of Energy",
+        "date": "2026-12"
+      },
+      {
+        "title": "45ZCF-GREET User Manual (December 2026)",
+        "url": "https://www.energy.gov/documents/45zcf-greet-december-2026-user-manual",
+        "outlet": "U.S. Department of Energy",
+        "date": "2026-12"
+      },
+      {
+        "title": "Canadian Dollar weakens amid fresh geopolitical tensions, hawkish Fed outlook",
+        "url": "https://www.fxstreet.com/news/canadian-dollar-weakens-amid-fresh-geopolitical-tensions-hawkish-fed-outlook-202612281245",
+        "outlet": "FXStreet",
+        "date": "2026-12-28"
+      },
+      {
+        "title": "U.S. and China agree to extend their trade truce for 6 months",
+        "url": "https://www.cbc.ca/news/world/us-china-truce-extended-9.7474448",
+        "outlet": "CBC News",
+        "date": "2026-12-24"
+      },
+      {
+        "title": "European Commission seeks feedback for ReFuelEU aviation targeted revision",
+        "url": "https://www.biobased-diesel.com/post/european-commission-seeks-feedback-for-refueleu-aviation-targeted-revision",
+        "outlet": "Biobased Diesel Daily",
+        "date": "2026-12-23"
+      },
+      {
+        "title": "Acquisition of 318 fuel stations in Europe completed",
+        "url": "https://www.biobased-diesel.com/post/enilive-completes-acquisition-of-318-fuel-stations-in-europe-from-prax",
+        "outlet": "Biobased Diesel Daily",
+        "date": "2026-12-23"
+      },
+      {
+        "title": "U.S. auto sector dreads Trump's 'catastrophic' Jan. 1 tariffs — just like Canadians",
+        "url": "https://www.cbc.ca/news/world/analysis-trump-auto-tariffs-doubling-canada-us-manufacturing-9.7474854",
+        "outlet": "CBC News",
+        "date": "2026-12-28"
+      },
+      {
+        "title": "China scoops up US soybeans, nears 25-million-ton purchase target",
+        "url": "https://whbl.com/2026/12/29/exclusive-chinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill/",
+        "outlet": "Reuters(WHBL 전재)",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Ontario trade minister to spend most of January in U.S. for tariff talks",
+        "url": "https://cp24.com/politics/queens-park/2026/12/30/ontario-trade-minister-to-spend-most-of-january-in-us-for-tariff-talks",
+        "outlet": "CP24",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Order Amending Schedule 4 to the Greenhouse Gas Pollution Pricing Act (SOR/2026-275)",
+        "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors275-eng.html",
+        "outlet": "Canada Gazette, Part II",
+        "date": "2026-12-30"
+      },
+      {
+        "title": "Regulations Amending the Passenger Automobile and Light Truck Greenhouse Gas Emission Regulations (SOR/2026-273)",
+        "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors273-eng.html",
+        "outlet": "Canada Gazette, Part II",
+        "date": "2026-12-30"
+      },
+      {
+        "title": "Canada Gazette, Part II — 2026-12-30 호 목차",
+        "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/index-eng.html",
+        "outlet": "Canada Gazette",
+        "date": "2026-12-30"
+      },
+      {
+        "title": "CCUS projects in Ontario to be eligible for investment tax credits",
+        "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/carbon-capture-utilization-and-storage-ccus-projects-in-ontario-to-be-eligible-for-investment-tax-credits.html",
+        "outlet": "Environment and Climate Change Canada",
+        "date": "2026-12-21"
+      },
+      {
+        "title": "Canada Gazette, Part I, Vol. 160 No. 52 — Government Notices",
+        "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/notice-avis-eng.html",
+        "outlet": "Canada Gazette",
+        "date": "2026-12-26"
+      },
+      {
+        "title": "Canada Gazette, Part I — 2026-12-26 호 목차",
+        "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-26/html/index-eng.html",
+        "outlet": "Canada Gazette",
+        "date": "2026-12-26"
+      },
+      {
+        "title": "Moe says no early election planned as Sask. Party starts lining up candidates",
+        "url": "https://globalnews.ca/news/12202810/moe-says-no-early-election-planned-as-sask-party-starts-lining-up-candidates/",
+        "outlet": "Global News",
+        "date": "2026-12-24"
+      },
+      {
+        "title": "Clean Fuel Regulations — Credit Market Reporting (11월분, 기준 지표)",
+        "url": "https://data-donnees.az.ec.gc.ca/data/climate/products/clean-fuel-regulations-credit-market-reporting?lang=en",
+        "outlet": "Environment and Climate Change Canada",
+        "date": "2026-12-07"
+      },
+      {
+        "title": "BC LCFS credit market data (11월분, 기준 지표)",
+        "url": "https://www2.gov.bc.ca/gov/content/industry/electricity-alternative-energy/transportation-energies/renewable-low-carbon-fuels/credit-market",
+        "outlet": "Government of BC",
+        "date": "2026-12"
+      },
+      {
+        "title": "UN Comtrade — Canada exports, HS 1518 (2026-09, 기준 지표)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=124&period=202609&cmdCode=1518&flowCode=X",
+        "outlet": "United Nations",
+        "date": "2026-12-28"
+      },
+      {
+        "title": "Tidewater Renewables third quarter 2026 results (기준선 보완)",
+        "url": "https://finance.yahoo.com/news/tidewater-renewables-ltd-announces-third-120000691.html",
+        "outlet": "회사 공시(Yahoo Finance 전재)",
+        "date": "2026-11-12"
+      }
+    ]
+  },
+  {
     "generatedAt": "2026-12-28T08:07:00-05:00",
     "why_line": {
       "direction": "up",
